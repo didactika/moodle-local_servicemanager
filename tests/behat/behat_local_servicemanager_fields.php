@@ -41,6 +41,7 @@ class behat_local_servicemanager_fields extends behat_base {
      */
     protected function type_in_suggesting_field(string $field, string $value) {
         $input = $this->find_field($field);
+        $this->execute_js_on_node($input, '{{ELEMENT}}.scrollIntoView({block: "center", behavior: "instant"});');
         $input->click();
         behat_base::type_keys($this->getSession(), str_split($value));
         $holder = $input->getParent()->getParent();
