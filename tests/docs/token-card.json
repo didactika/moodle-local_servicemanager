@@ -1,0 +1,38 @@
+{
+  "name": "token-card",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Library catalogue\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": [
+    "[data-region=access]"
+  ],
+  "padding": {
+    "top": 40,
+    "right": 16,
+    "bottom": 16,
+    "left": 12
+  },
+  "callouts": [
+    {
+      "selector": "[data-region=make-token] button, [data-action=make-token]",
+      "side": "left"
+    }
+  ]
+}

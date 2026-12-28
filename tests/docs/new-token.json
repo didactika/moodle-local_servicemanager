@@ -1,0 +1,42 @@
+{
+  "name": "new-token",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Library catalogue\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=make-token]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .modal-footer"
+    },
+    {
+      "action": "pause",
+      "ms": 600
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": ".modal.show .modal-content",
+  "callouts": [
+    {
+      "selector": ".modal.show .modal-footer .btn-primary, .modal.show .modal-footer .btn-danger >> nth=0",
+      "side": "left"
+    }
+  ]
+}

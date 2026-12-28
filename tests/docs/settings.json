@@ -1,0 +1,25 @@
+{
+  "name": "settings",
+  "path": "/admin/settings.php?section=local_servicemanager_settings&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 2000
+  },
+  "crop": [
+    "#adminsettings"
+  ],
+  "padding": {
+    "top": 0,
+    "right": 16,
+    "bottom": 16,
+    "left": 16
+  }
+}

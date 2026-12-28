@@ -1,0 +1,58 @@
+{
+  "name": "import-result",
+  "path": "/local/servicemanager/pages/import.php?lang={lang}",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#fitem_id_importfile input[name=importfilechoose]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".file-picker input[type=file]"
+    },
+    {
+      "action": "upload",
+      "selector": ".file-picker input[type=file]",
+      "file": "data/sv.library.yaml"
+    },
+    {
+      "action": "click",
+      "selector": ".file-picker .fp-upload-btn"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#fitem_id_importfile a:has-text(\"sv.library.yaml\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#id_submitbutton"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=import-items]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#page-header h1",
+    ".lsm header",
+    "[data-region=summary]",
+    "[data-region=import-items]"
+  ],
+  "padding": 32
+}

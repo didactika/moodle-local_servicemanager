@@ -1,0 +1,61 @@
+{
+  "name": "schema-page",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Admissions CRM\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 2400
+  },
+  "crop": [
+    "[data-region=cards]"
+  ],
+  "padding": 36,
+  "callouts": [
+    {
+      "selector": "[data-region=details]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=details] .card-header .d-flex >> nth=-1",
+      "side": "top"
+    },
+    {
+      "selector": "[data-region=functions]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=resources]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=health]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=access]",
+      "side": "right"
+    },
+    {
+      "selector": "[data-region=role]",
+      "side": "right"
+    }
+  ]
+}

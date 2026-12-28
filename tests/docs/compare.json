@@ -1,0 +1,83 @@
+{
+  "name": "compare",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row]:has-text(\"sv.admissions\") a[href*=\"history.php\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=versions]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=version-check] >> nth=2"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=version-check] >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=compare-bar]"
+    },
+    {
+      "action": "pause",
+      "ms": 600
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=compare-bar] button[type=submit]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=change-summary]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1800
+  },
+  "crop": [
+    "[data-region=change-summary]",
+    "[data-region=diff-tools]",
+    "[data-region=change-navigator]"
+  ],
+  "padding": {
+    "top": 8,
+    "right": 16,
+    "bottom": 16,
+    "left": 44
+  },
+  "callouts": [
+    {
+      "selector": "[data-region=change-summary]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=diff-tools]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=diff-split]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=change-navigator]",
+      "side": "left"
+    }
+  ]
+}

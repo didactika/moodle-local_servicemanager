@@ -1,0 +1,104 @@
+{
+  "name": "create-basics",
+  "path": "/local/servicemanager/pages/create.php?mode=guided&lang={lang}",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1500
+  },
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_schemaid",
+      "value": "sv.timetable"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_name",
+      "value": "Timetable export"
+    },
+    {
+      "action": "fill",
+      "selector": "#fitem_id_functions input[type=text]",
+      "value": "core_course_get_courses"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#fitem_id_functions .form-autocomplete-suggestions [role=option]:has-text(\"core_course_get_courses\")"
+    },
+    {
+      "action": "click",
+      "selector": "#fitem_id_functions .form-autocomplete-suggestions [role=option]:has-text(\"core_course_get_courses\") >> nth=0"
+    },
+    {
+      "action": "click",
+      "selector": "#fitem_id_functions input[type=text]"
+    },
+    {
+      "action": "press",
+      "key": "Control+a"
+    },
+    {
+      "action": "press",
+      "key": "Backspace"
+    },
+    {
+      "action": "pause",
+      "ms": 2500
+    },
+    {
+      "action": "press",
+      "key": "Escape"
+    },
+    {
+      "action": "click",
+      "selector": "#id_maintainer"
+    },
+    {
+      "action": "waitForHidden",
+      "selector": "#fitem_id_functions .form-autocomplete-suggestions"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "pause",
+      "ms": 1500
+    }
+  ],
+  "crop": [
+    "#id_schemaid",
+    "#fitem_id_name",
+    "#fitem_id_functions",
+    "#id_submitbutton",
+    "#fitem_id_generatetoken, #id_generatetoken"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_schemaid",
+      "side": "right"
+    },
+    {
+      "selector": "#id_name",
+      "side": "right"
+    },
+    {
+      "selector": "#fitem_id_functions .form-autocomplete-selection",
+      "side": "right"
+    },
+    {
+      "selector": "#id_generatetoken",
+      "side": "right"
+    },
+    {
+      "selector": "#id_submitbutton",
+      "side": "bottom"
+    }
+  ],
+  "padding": 40
+}

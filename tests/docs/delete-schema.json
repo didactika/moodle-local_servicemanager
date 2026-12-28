@@ -1,0 +1,42 @@
+{
+  "name": "delete-schema",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Student portal\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=details] a[href*=\"delete.php\"], [data-region=details] [data-action=delete] >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .modal-footer"
+    },
+    {
+      "action": "pause",
+      "ms": 600
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": ".modal.show .modal-content",
+  "callouts": [
+    {
+      "selector": ".modal.show .modal-footer .btn-primary",
+      "side": "left"
+    }
+  ]
+}

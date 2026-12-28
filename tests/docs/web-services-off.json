@@ -1,0 +1,24 @@
+{
+  "name": "web-services-off",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": "[data-region=summary]",
+  "callouts": [
+    {
+      "selector": "[data-region=ws-status] [data-region=ws-toggle] button",
+      "side": "bottom"
+    },
+    {
+      "selector": "[data-region=protocol] button:has-text(\"REST\")",
+      "side": "bottom"
+    }
+  ],
+  "padding": 40
+}

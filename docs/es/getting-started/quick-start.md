@@ -1,35 +1,45 @@
 ---
 title: Inicio rápido
-summary: Active los servicios web y cree un servicio con su propio usuario, rol y token en cinco minutos.
+summary: Habilite los servicios web y cree un servicio con su propio usuario, rol y token.
 order: 20
 ---
 
-## Antes de empezar
+Necesita ser administrador del sitio. Los menús del plugin están en **Administración del sitio > Servidor > Gestor de servicios web**.
 
-1. En **Administración del sitio → Servidor → Servicios web → Resumen**, active los servicios web y active un protocolo (REST es el habitual). El panel muestra el estado de los servicios del sitio, y de cada protocolo, junto a su título, de modo que puede comprobarlo allí.
-2. Su cuenta necesita la capacidad `local/servicemanager:manage` (un administrador la tiene) para crear esquemas, y `local/servicemanager:view` para verlos.
+## Habilitar los servicios web
 
-## Cree el esquema
+Abra el **Panel de control**. La segunda línea del resumen dice si los servicios web del sitio responden. Si no lo hacen:
 
-1. Abra **Administración del sitio → Servidor → Web Service Manager → Panel**.
-2. Pulse **Nuevo esquema**, arriba a la derecha del panel.
-3. En **Formulario guiado**, complete:
-   - **ID del esquema**: un nombre corto que no cambia, como `crm.sync`.
-   - **Nombre**, y la **Versión** si desea una (si se deja vacía es 1.0.0 y el plugin la sube por usted más adelante).
-   - **Funciones requeridas**: empiece a escribir, por ejemplo `core_user`, y elija entre las sugerencias.
-4. Deje activada la opción **Generar token automáticamente** y pulse **Crear esquema**.
+![La línea de servicios web del panel, con los servicios deshabilitados](asset:es/web-services-off.png)
 
-![El formulario guiado](asset:create-guided.webp)
+1. Pulse **Habilitar los servicios web**.
+2. Pulse **REST**, el protocolo que usa la mayoría de los consumidores.
 
-## Copie el token
+Los dos ajustes son de todo el sitio, no solo de este plugin.
 
-Se abre la página del esquema con un recuadro verde que contiene el token. **Cópielo ahora: se muestra una sola vez.** Si lo pierde, la [página del esquema](page:guides/schema-page) tiene un botón con una llave que crea uno nuevo: pide confirmación en una ventana y muestra allí mismo el nuevo token, pequeño y con un botón para copiarlo.
+## Crear el esquema
 
-## Qué se creó
+Pulse **Nuevo esquema**. En el **Formulario guiado**:
 
-En la página del esquema, **Recursos aprovisionados** lista el usuario del servicio, el rol y el servicio externo, con un enlace a cada uno. El rol tiene solo las capacidades que necesitan las funciones que eligió. Llame al servicio con el token:
+![El formulario guiado con un esquema relleno](asset:es/create-basics.png)
+
+1. Escriba el **ID del esquema**, un nombre corto que no cambia, con letras, números y puntos.
+2. Escriba el **Nombre**.
+3. En **Funciones requeridas**, escriba parte del nombre de una función y elija entre las sugerencias.
+4. Deje marcado **Generar token automáticamente**.
+5. Pulse **Crear esquema**.
+
+La página del esquema se abre con el token en un recuadro verde. **Cópielo ahora: se muestra una sola vez.** Si lo pierde, [cree uno nuevo](page:guides/administrators/replace-a-token).
+
+## Qué se ha creado
+
+En la página del esquema, **Recursos creados** enumera el usuario de servicio, el rol y el servicio externo, con un enlace a cada uno.
+
+![El usuario de servicio, el rol y el servicio externo de un esquema](asset:es/resources.png)
+
+El rol tiene las capacidades que necesitan las funciones que eligió. Llame al servicio con el token, sustituyendo `YOUR_TOKEN` y usando una de las funciones del esquema:
 
 ```bash
-curl "https://su.moodle/webservice/rest/server.php" \
-  -d wstoken=SU_TOKEN -d wsfunction=core_webservice_get_site_info -d moodlewsrestformat=json
+curl "https://your.moodle/webservice/rest/server.php" \
+  -d wstoken=YOUR_TOKEN -d wsfunction=core_course_get_courses -d moodlewsrestformat=json
 ```

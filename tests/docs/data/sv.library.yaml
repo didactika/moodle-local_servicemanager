@@ -1,0 +1,7 @@
+meta:
+  id: "sv.library"
+  name: "Library catalogue"
+  version: "1.0.0"
+definition:
+  functions:
+    - core_course_get_courses
