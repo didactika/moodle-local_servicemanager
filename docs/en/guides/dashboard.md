@@ -4,7 +4,7 @@ summary: The state of the web services, the health of the schemas, search, filte
 order: 10
 ---
 
-The dashboard lists the schemas and tells you whether the web services of the site answer. You reach it from **Site administration > Server > Web Service Manager > Dashboard**. It needs `local/servicemanager:view`; the buttons that change something appear only with `local/servicemanager:manage`.
+The dashboard lists the schemas and tells you whether the web services of the site answer. You reach it from **Site administration > Server > Web Service Manager > Dashboard**. It needs `local/servicemanager:view` or `local/servicemanager:manage`; the buttons that change something appear only with `local/servicemanager:manage`.
 
 ![The dashboard, with its parts numbered](asset:en/dashboard.png)
 

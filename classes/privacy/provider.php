@@ -23,14 +23,18 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_servicemanager\schema\schema_extractor;
+use local_servicemanager\schema\yaml_parser;
 
 /**
  * Privacy provider for local_servicemanager.
  *
  * The plugin keeps a version history of every service schema change. Each history
- * record stores the id of the user who made the change ("changedby"), which is the
- * only personal data held by the plugin. Everything else (schema definitions, health
- * logs, provisioned web service accounts) is site-level configuration data.
+ * record stores the id of the user who made the change ("changedby"), and each schema
+ * the id of its web service account. The definitions of the schemas and of their
+ * versions can list email addresses of users in "additional_users": those are declared
+ * and exported, but not deleted, as that would rewrite the schema and its history.
+ * Health logs are site-level configuration data.
  *
  * @package    local_servicemanager
  * @author     Eduardo Estrada <me@e2rd0.com>
@@ -56,6 +60,7 @@ class provider implements
                 'version' => 'privacy:metadata:local_servicemanager_history:version',
                 'change_reason' => 'privacy:metadata:local_servicemanager_history:change_reason',
                 'timecreated' => 'privacy:metadata:local_servicemanager_history:timecreated',
+                'yaml_content' => 'privacy:metadata:local_servicemanager_history:yaml_content',
             ],
             'privacy:metadata:local_servicemanager_history'
         );
@@ -64,6 +69,7 @@ class provider implements
             'local_servicemanager_schemas',
             [
                 'userid' => 'privacy:metadata:local_servicemanager_schemas:userid',
+                'yaml_content' => 'privacy:metadata:local_servicemanager_schemas:yaml_content',
             ],
             'privacy:metadata:local_servicemanager_schemas'
         );
@@ -87,6 +93,7 @@ class provider implements
         if (
             $DB->record_exists('local_servicemanager_history', ['changedby' => $userid])
             || $DB->record_exists('local_servicemanager_schemas', ['userid' => $userid])
+            || self::schemas_listing((string) $DB->get_field('user', 'email', ['id' => $userid]))
         ) {
             $contextlist->add_system_context();
         }
@@ -100,6 +107,8 @@ class provider implements
      * @param userlist $userlist The userlist containing the list of users who have data in this context.
      */
     public static function get_users_in_context(userlist $userlist) {
+        global $DB;
+
         $context = $userlist->get_context();
 
         if ($context->contextlevel != CONTEXT_SYSTEM) {
@@ -115,6 +124,11 @@ class provider implements
                   FROM {local_servicemanager_schemas}
                  WHERE userid IS NOT NULL";
         $userlist->add_from_sql('userid', $sql, []);
+
+        foreach (array_chunk(self::all_listed_addresses(), 100) as $chunk) {
+            [$insql, $inparams] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED);
+            $userlist->add_from_sql('id', "SELECT id FROM {user} WHERE deleted = 0 AND LOWER(email) {$insql}", $inparams);
+        }
     }
 
     /**
@@ -174,6 +188,25 @@ class provider implements
                     (object) ['schemas' => $schemadata]
                 );
             }
+
+            $listing = self::schemas_listing((string) $user->email);
+            if (!empty($listing)) {
+                $listingdata = [];
+                foreach ($listing as $entry) {
+                    $listingdata[] = (object) [
+                        'schema_id' => $entry['schema_id'],
+                        'name' => $entry['name'],
+                        'email' => $user->email,
+                        'current' => transform::yesno($entry['current']),
+                        'versions' => $entry['versions'],
+                    ];
+                }
+
+                writer::with_context($context)->export_data(
+                    [get_string('privacy:additionalusers', 'local_servicemanager')],
+                    (object) ['schemas' => $listingdata]
+                );
+            }
         }
     }
 
@@ -181,7 +214,8 @@ class provider implements
      * Delete all data for all users in the specified context.
      *
      * The version history snapshots themselves are site data about the schemas, so they
-     * are retained; only the personal "changedby" author reference is anonymised.
+     * are retained; only the personal "changedby" author reference is anonymised. The
+     * addresses listed in the definitions are not removed.
      *
      * @param \context $context The specific context to delete data for.
      */
@@ -198,6 +232,8 @@ class provider implements
 
     /**
      * Delete all user data for the specified user, in the specified contexts.
+     *
+     * The addresses listed in the definitions are not removed.
      *
      * @param approved_contextlist $contextlist The approved contexts and user information to delete information for.
      */
@@ -239,5 +275,90 @@ class provider implements
 
         [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
         $DB->set_field_select('local_servicemanager_schemas', 'userid', null, "userid {$insql}", $inparams);
+    }
+
+    /**
+     * The schemas whose definition, current or of any version, lists an address as additional user.
+     *
+     * @param string $email The address, compared without regard to case.
+     * @return array By schema record id: 'schema_id', 'name', 'current' (bool) and 'versions' (string[]).
+     */
+    private static function schemas_listing(string $email): array {
+        global $DB;
+
+        $email = \core_text::strtolower($email);
+        if ($email === '') {
+            return [];
+        }
+
+        $found = [];
+        $schemas = $DB->get_records('local_servicemanager_schemas', null, 'id', 'id, schema_id, name, yaml_content');
+        foreach ($schemas as $schema) {
+            if (in_array($email, self::listed_addresses($schema->yaml_content), true)) {
+                $found[$schema->id] = [
+                    'schema_id' => $schema->schema_id,
+                    'name' => $schema->name,
+                    'current' => true,
+                    'versions' => [],
+                ];
+            }
+        }
+
+        $versions = $DB->get_recordset('local_servicemanager_history', null, 'id', 'id, schemaid, version, yaml_content');
+        foreach ($versions as $version) {
+            $schema = $schemas[$version->schemaid] ?? null;
+            if (!$schema || !in_array($email, self::listed_addresses($version->yaml_content), true)) {
+                continue;
+            }
+            $found[$schema->id] = $found[$schema->id] ?? [
+                'schema_id' => $schema->schema_id,
+                'name' => $schema->name,
+                'current' => false,
+                'versions' => [],
+            ];
+            $found[$schema->id]['versions'][] = $version->version;
+        }
+        $versions->close();
+
+        return $found;
+    }
+
+    /**
+     * Every address that a schema or one of its versions lists as additional user.
+     *
+     * @return string[] The addresses in lower case, each once.
+     */
+    private static function all_listed_addresses(): array {
+        global $DB;
+
+        $addresses = [];
+        foreach (['local_servicemanager_schemas', 'local_servicemanager_history'] as $table) {
+            $records = $DB->get_recordset($table, null, '', 'id, yaml_content');
+            foreach ($records as $record) {
+                foreach (self::listed_addresses($record->yaml_content) as $address) {
+                    $addresses[$address] = $address;
+                }
+            }
+            $records->close();
+        }
+
+        return array_values($addresses);
+    }
+
+    /**
+     * The addresses a stored definition lists as additional users.
+     *
+     * @param string $yamlcontent Stored YAML content.
+     * @return string[] The addresses in lower case; none when the definition cannot be read.
+     */
+    private static function listed_addresses(string $yamlcontent): array {
+        try {
+            $data = (new yaml_parser())->parse_stored($yamlcontent) ?? [];
+            $addresses = array_filter(schema_extractor::additional_users($data), 'is_string');
+        } catch (\Throwable $e) {
+            return [];
+        }
+
+        return array_values(array_filter(array_map([\core_text::class, 'strtolower'], $addresses)));
     }
 }

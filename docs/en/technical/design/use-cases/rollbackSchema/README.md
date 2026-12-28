@@ -21,10 +21,10 @@ Analysis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 | --- | --- | --- |
 | `rollback_schema::execute` | web service | `classes/external/rollback_schema.php:60` |
 | `pages/history.php` | page | `pages/history.php:66` |
-| `history_manager::rollback` | method | `classes/schema/history_manager.php:129` |
+| `history_manager::rollback` | method | `classes/schema/history_manager.php:148` |
 | `manager::restore_schema` | method | `classes/schema/manager.php:102` |
 | `version_policy::check_rollback` | method | `classes/schema/version_policy.php:53` |
-| `provisioner::reconcile` | method | `classes/schema/provisioner.php:135` |
+| `provisioner::reconcile` | method | `classes/schema/provisioner.php:137` |
 | `askRollback` | AMD module | `amd/src/history.js:233` |
 
 ## Sequence

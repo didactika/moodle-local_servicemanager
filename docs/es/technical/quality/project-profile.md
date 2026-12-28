@@ -12,7 +12,7 @@ sourceOfTruth: code
 | Proyecto | `local_servicemanager` |
 | Idioma de la documentación | Inglés y español |
 | Sentido | código -> documentación |
-| Versión | 1.2.2 (`version.php:33`) |
+| Versión | 1.2.3 (`version.php:33`) |
 
 ## Objetivo del proyecto
 

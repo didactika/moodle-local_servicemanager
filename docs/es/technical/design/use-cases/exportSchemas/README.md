@@ -20,7 +20,7 @@ Análisis: [README](../../../analysis/use-cases/exportSchemas/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `pages/export.php` | página | `pages/export.php:57` |
-| `pages/bulk_action.php` | página | `pages/bulk_action.php:87` |
+| `pages/bulk_action.php` | página | `pages/bulk_action.php:90` |
 | `manager::get_all_schemas` | método | `classes/schema/manager.php:156` |
 
 ## Secuencia

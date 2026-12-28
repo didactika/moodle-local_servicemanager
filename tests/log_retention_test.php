@@ -102,4 +102,16 @@ final class log_retention_test extends \advanced_testcase {
 
         $this->assertSame(2, $DB->count_records('local_servicemanager_logs', ['schemaid' => $schema->id]));
     }
+
+    /**
+     * The cleanup of checks is scheduled once a day.
+     */
+    public function test_the_cleanup_is_scheduled_once_a_day(): void {
+        $tasks = \core\task\manager::load_default_scheduled_tasks_for_component('local_servicemanager');
+        $cleanups = array_values(array_filter($tasks, static fn($task): bool => $task instanceof task\cleanup_logs));
+
+        $this->assertCount(1, $cleanups);
+        $this->assertSame('2', $cleanups[0]->get_hour());
+        $this->assertNotSame('*', $cleanups[0]->get_minute());
+    }
 }

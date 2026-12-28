@@ -23,11 +23,11 @@ Análisis: [README](../../../analysis/use-cases/editSchema/README.md)
 | `pages/edit.php` | página | `pages/edit.php:33` |
 | `guided_schema_form::values_from_yaml` | formulario | `classes/form/guided_schema_form.php:287` |
 | `update_schema::execute` | servicio web | `classes/external/update_schema.php:58` |
-| `manager::says_the_same` | método | `classes/schema/manager.php:404` |
+| `manager::says_the_same` | método | `classes/schema/manager.php:402` |
 | `manager::apply_update` | método | `classes/schema/manager.php:310` |
 | `version_resolver::resolve` | método | `classes/schema/version_resolver.php:94` |
-| `provisioner::reconcile` | método | `classes/schema/provisioner.php:135` |
-| `provisioner::deauthorize_removed_users` | método | `classes/schema/provisioner.php:167` |
+| `provisioner::reconcile` | método | `classes/schema/provisioner.php:137` |
+| `provisioner::deauthorize_removed_users` | método | `classes/schema/provisioner.php:174` |
 
 ## Secuencia
 

@@ -40,7 +40,7 @@ Cómo se hace: [El panel](page:guides/dashboard).
 
 ## Precondiciones
 
-- El administrador tiene `moodle/site:config`; el panel necesita también `local/servicemanager:view`.
+- El administrador tiene `moodle/site:config`; el panel necesita también `local/servicemanager:view` o `local/servicemanager:manage`.
 
 ## Postcondiciones
 

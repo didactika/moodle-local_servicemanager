@@ -7,7 +7,7 @@ actor "Sistema" as A
 participant "cleanup_logs" as task
 database "local_servicemanager_logs" as db
 
-A -> task : cada minuto
+A -> task : una vez al día
 alt limpieza activada
   task -> db : cuenta y elimina las antiguas
   task --> A : registro de la tarea

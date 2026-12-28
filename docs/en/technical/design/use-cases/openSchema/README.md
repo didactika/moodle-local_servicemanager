@@ -19,7 +19,7 @@ Analysis: [README](../../../analysis/use-cases/openSchema/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `pages/view.php` | page | `pages/view.php:43` |
+| `pages/view.php` | page | `pages/view.php:45` |
 | `schema_page::for_schema` | method | `classes/output/schema_page.php:71` |
 | `health_page::summary` | method | `classes/output/health_page.php:155` |
 | `manager::is_enabled` | method | `classes/schema/manager.php:232` |

@@ -46,14 +46,14 @@ Cómo se hace: [Versiones y comparación](page:guides/versions-and-comparison).
 ## Postcondiciones
 
 - Éxito: el esquema, su rol, su servicio, sus funciones y sus usuarios adicionales son los de la versión elegida.
-- Fallo: el esquema se queda como estaba y un mensaje lo indica; una copia de seguridad ya hecha se queda en el historial.
+- Fallo: el esquema se queda como estaba y un mensaje lo indica; no se conserva ninguna copia de seguridad.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
 | 1 | Selecciona **Revertir** en una versión. | Pide confirmación. |
-| 2 | Confirma. | Conserva el estado que deja cuando no es el más reciente del historial (RN-006). |
+| 2 | Confirma. | Anota el estado que deja, para conservarlo si la reversión sale bien y no es el más reciente del historial (RN-006). |
 | 3 |  | Comprueba el YAML de esa versión con el sitio (RN-002), lo devuelve al esquema con su número (RN-007) y ajusta los recursos, incluidos los usuarios adicionales (RN-012). |
 | 4 |  | Muestra el historial con la nueva versión actual, sin una fila para la propia reversión. |
 
@@ -63,14 +63,14 @@ Cómo se hace: [Versiones y comparación](page:guides/versions-and-comparison).
 | --- | --- | --- | --- | --- |
 | A1 | 2 | El responsable cancela. | No cambia nada. | Fin |
 | A2 | 2 | La versión no es de este esquema, o ya no existe. | La rechaza. | Paso 1 |
-| A3 | 3 | La versión ya no es válida en este sitio: falta una función crítica o un rol. | La rechaza; la copia del paso 2 se queda. | Paso 1 |
+| A3 | 3 | La versión ya no es válida en este sitio: falta una función crítica o un rol. | La rechaza; no se conserva ninguna copia. | Paso 1 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
 | RN-002 | Una función crítica que el sitio no tiene, una función repetida y un rol que no existe son errores: el esquema no se guarda. Una función opcional, un plugin, una capacidad o un usuario adicional que no se encuentra solo avisa. |
-| RN-006 | Una reversión conserva primero el estado que deja, salvo que ese estado sea la versión más reciente del historial. |
+| RN-006 | Una reversión que sale bien conserva el estado que deja, salvo que ese estado sea la versión más reciente del historial. |
 | RN-007 | Solo una reversión lleva un esquema a una versión inferior. |
 | RN-012 | Los usuarios adicionales están autorizados en el servicio. Quien se quita de la lista pierde la autorización, también con una importación o una reversión; quien se autorizó a mano en Moodle la conserva, y el usuario del servicio también. |
 

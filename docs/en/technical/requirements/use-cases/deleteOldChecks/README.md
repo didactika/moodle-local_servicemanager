@@ -34,7 +34,7 @@ interface: api
 
 ## Context
 
-A scheduled task runs every minute and deletes the checks older than 30 days, unless the settings say otherwise.
+A scheduled task runs once a day and deletes the checks older than 30 days, unless the settings say otherwise.
 
 How it is done: [Settings](page:reference/settings).
 

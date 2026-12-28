@@ -28,4 +28,4 @@ En **Administración del sitio > Servidor > Tareas programadas**. Las horas por 
 | Comprobación de estado de los esquemas de servicio (`\local_servicemanager\task\health_check`) | Cada día a las 07:00 | [Comprueba cada esquema habilitado](page:guides/health-checks) y envía el informe. |
 | Validación programada de esquemas (`\local_servicemanager\task\scheduled_validation_task`) | Cada día a las 03:00 | Escribe lo que encuentra en el registro de la tarea. |
 | Limpiar versiones antiguas de esquemas (`\local_servicemanager\task\version_cleanup_task`) | Cada día a las 02:00 | Aplica la retención de versiones. |
-| Limpieza de registros de esquemas de servicio (`\local_servicemanager\task\cleanup_logs`) | Cada minuto | Aplica la retención de los registros de comprobación. |
+| Limpieza de registros de esquemas de servicio (`\local_servicemanager\task\cleanup_logs`) | Una vez al día, en un minuto al azar a partir de las 02:00 | Aplica la retención de los registros de comprobación. |

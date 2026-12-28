@@ -26,13 +26,13 @@ manager -> manager : next (A3), same (A4)
 alt A1 not valid or another ID
   manager --> page : error
 else valid
-  manager -> db : keeps the version
   manager -> provisioner : reconcile()
   opt A5 something is gone
     provisioner -> provisioner : creates it again
   end
   provisioner --> manager : warnings
   manager -> db : updates the schema
+  manager -> db : keeps the version
   page --> A : page of the schema
 end
 

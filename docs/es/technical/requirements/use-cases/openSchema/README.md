@@ -40,7 +40,7 @@ Cómo se hace: [La página del esquema](page:guides/schema-page).
 
 ## Precondiciones
 
-- La persona o la cuenta de la integración tiene `local/servicemanager:view`.
+- La persona tiene `local/servicemanager:view` o `local/servicemanager:manage`; la cuenta de la integración tiene `local/servicemanager:view`.
 
 ## Postcondiciones
 

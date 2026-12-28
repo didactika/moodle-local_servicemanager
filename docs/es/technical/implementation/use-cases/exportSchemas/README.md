@@ -20,7 +20,7 @@ Diseño: [README](../../../design/use-cases/exportSchemas/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `pages/export.php` | página | `pages/export.php:57` | sí |
-| `pages/bulk_action.php` | página | `pages/bulk_action.php:87` | sí |
+| `pages/bulk_action.php` | página | `pages/bulk_action.php:90` | sí |
 | `manager::get_all_schemas` | método | `classes/schema/manager.php:156` | sí |
 
 ## Pruebas

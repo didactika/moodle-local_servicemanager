@@ -18,7 +18,7 @@ state "rollbackSchema" as rollbackSchema {
   Confirming -down[bold]-> owned : Responsable: confirma
   owned -right[dashed]-> ChoosingVersion : error: [no es de este esquema] A2
   owned -down[bold]-> GoingBack : [de este esquema]
-  GoingBack -down[bold]-> restored : Sistema: copia, YAML y recursos
+  GoingBack -down[bold]-> restored : Sistema: YAML, recursos y copia
   restored -left[dashed]-> ChoosingVersion : error: [ya no es válida] A3
   restored -down[bold]-> HistoryShown : [restaurada]
   HistoryShown -down[bold]-> [*]

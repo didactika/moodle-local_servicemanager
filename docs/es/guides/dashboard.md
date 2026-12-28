@@ -4,7 +4,7 @@ summary: El estado de los servicios web, la salud de los esquemas, la búsqueda,
 order: 10
 ---
 
-El panel enumera los esquemas y le dice si los servicios web del sitio responden. Se llega desde **Administración del sitio > Servidor > Gestor de servicios web > Panel de control**. Necesita `local/servicemanager:view`; los botones que cambian algo solo aparecen con `local/servicemanager:manage`.
+El panel enumera los esquemas y le dice si los servicios web del sitio responden. Se llega desde **Administración del sitio > Servidor > Gestor de servicios web > Panel de control**. Necesita `local/servicemanager:view` o `local/servicemanager:manage`; los botones que cambian algo solo aparecen con `local/servicemanager:manage`.
 
 ![El panel, con sus partes numeradas](asset:es/dashboard.png)
 

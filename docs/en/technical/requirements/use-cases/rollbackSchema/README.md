@@ -46,14 +46,14 @@ How it is done: [Versions and comparison](page:guides/versions-and-comparison).
 ## Postconditions
 
 - Success: the schema, its role, its service, its functions and its additional users are those of the chosen version.
-- Failure: the schema stays as it was and a message says so; a backup already made stays in the history.
+- Failure: the schema stays as it was and a message says so; no backup is kept.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
 | 1 | Selects **Rollback** on a version. | Asks for confirmation. |
-| 2 | Confirms. | Keeps the state it leaves when it is not the newest one of the history (RN-006). |
+| 2 | Confirms. | Notes the state it leaves, to keep it if the rollback succeeds and it is not the newest one of the history (RN-006). |
 | 3 |  | Checks the YAML of that version against the site (RN-002), gives it back to the schema with its number (RN-007) and brings the resources in line, the additional users included (RN-012). |
 | 4 |  | Shows the history with the new current version, without a row for the rollback itself. |
 
@@ -63,14 +63,14 @@ How it is done: [Versions and comparison](page:guides/versions-and-comparison).
 | --- | --- | --- | --- | --- |
 | A1 | 2 | The maintainer cancels. | Changes nothing. | End |
 | A2 | 2 | The version is not of this schema, or no longer exists. | Refuses it. | Step 1 |
-| A3 | 3 | The version is no longer valid on this site: a critical function or a role is gone. | Refuses it; the backup of step 2 stays. | Step 1 |
+| A3 | 3 | The version is no longer valid on this site: a critical function or a role is gone. | Refuses it; no backup is kept. | Step 1 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
 | RN-002 | A critical function that the site does not have, a function listed twice and a role that does not exist are errors: the schema is not saved. An optional function, a plugin, a capability or an additional user that is not found only warns. |
-| RN-006 | A rollback first keeps the state it leaves, unless that state is the newest version of the history. |
+| RN-006 | A rollback that succeeds keeps the state it leaves, unless that state is the newest version of the history. |
 | RN-007 | Only a rollback takes a schema to a lower version. |
 | RN-012 | The additional users are authorised on the service. Whoever is removed from the list loses it, also with an import or a rollback; whoever was authorised by hand in Moodle keeps it, and so does the service user. |
 

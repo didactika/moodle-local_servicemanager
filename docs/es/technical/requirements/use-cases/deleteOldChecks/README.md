@@ -34,7 +34,7 @@ interface: api
 
 ## Contexto
 
-Una tarea programada se ejecuta cada minuto y elimina las comprobaciones de más de 30 días, salvo que los ajustes indiquen otra cosa.
+Una tarea programada se ejecuta una vez al día y elimina las comprobaciones de más de 30 días, salvo que los ajustes indiquen otra cosa.
 
 Cómo se hace: [Ajustes](page:reference/settings).
 
