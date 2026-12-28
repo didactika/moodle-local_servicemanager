@@ -6,5 +6,18 @@
     "en": "Provisions and manages web services from version-controlled YAML schemas: it creates the service user, role, capabilities, external service and token.",
     "es": "Aprovisiona y gestiona servicios web a partir de esquemas YAML versionados: crea el usuario del servicio, el rol, las capacidades, el servicio externo y el token."
   },
-  "directory": { "published": "auto", "url": null }
+  "directory": { "published": "auto", "url": null },
+  "redirects": {
+    "guides/create-a-schema": "guides/administrators/create-a-schema",
+    "guides/edit-a-schema": "guides/administrators/edit-a-schema",
+    "guides/import-and-export": "guides/administrators/import-and-export"
+  },
+  "standard": {
+    "actors": ["administrators", "developers"],
+    "paths": { "getting-started/first-steps": "getting-started/quick-start", "reference/web-services": "reference/webservices" },
+    "external": ["technical"],
+    "brand": "didactika",
+    "languages": ["en", "es"],
+    "base": "origin/MOODLE_400_STABLE"
+  }
 }
