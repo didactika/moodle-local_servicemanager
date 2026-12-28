@@ -5,6 +5,14 @@ All notable changes to the Web Service Manager plugin will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.2.5-m400] - 2026-12-28
+
+### Fixed
+
+- The text of a warning reads on its yellow tint: its contrast reaches the 4.5:1 that WCAG 2 AA asks for.
+
 ## [1.2.4-m400] - 2026-12-28
 
 ### Changed
