@@ -81,6 +81,7 @@ class dashboard_page implements react_component_renderable, \renderable {
             'strings' => page_text::strings(),
             'canManage' => $canmanage,
             'sesskey' => sesskey(),
+            'timezone' => \core_date::get_user_timezone(),
             'urls' => [
                 'create' => $this->url('create.php', ['mode' => 'guided']),
                 'createYaml' => $this->url('create.php', ['mode' => 'yaml']),

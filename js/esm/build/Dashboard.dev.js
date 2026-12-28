@@ -20,6 +20,7 @@ import Summary, { HEALTH } from "./components/dashboard/Summary";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import { Dialog, Empty, FloatBar, Icon, Pager, SearchBox, TableBox } from "./ds/ui";
 import { DateMenu, FilterGroup, StatusMenu } from "./ds/Filters";
+import { dayFormatter } from "./ds/dates";
 import { createText } from "./engine/text";
 import { postForm } from "./engine/post";
 import { useBulkSelection } from "./hooks/useBulkSelection";
@@ -41,7 +42,7 @@ const DocsMenu = /* @__PURE__ */ __name(({ urls, text }) => {
         children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "docs", text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-            lineNumber: 44,
+            lineNumber: 45,
             columnNumber: 13
           }),
           " ",
@@ -52,18 +53,18 @@ const DocsMenu = /* @__PURE__ */ __name(({ urls, text }) => {
       true,
       {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 42,
+        lineNumber: 43,
         columnNumber: 9
       }
     ),
     /* @__PURE__ */ jsxDEV("ul", { className: `dropdown-menu dropdown-menu-end${menu.open ? " show" : ""}`, children: [
       /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", { className: "dropdown-item", href: urls.documentation, children: text("docs_schema_reference") }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 47,
+        lineNumber: 48,
         columnNumber: 17
       }) }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 47,
+        lineNumber: 48,
         columnNumber: 13
       }),
       /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", { className: "dropdown-item", href: urls.manual, target: "_blank", rel: "noreferrer", children: [
@@ -71,16 +72,16 @@ const DocsMenu = /* @__PURE__ */ __name(({ urls, text }) => {
         " ",
         /* @__PURE__ */ jsxDEV(Icon, { name: "i/externallink", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 49,
+          lineNumber: 50,
           columnNumber: 46
         })
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 48,
+        lineNumber: 49,
         columnNumber: 17
       }) }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 48,
+        lineNumber: 49,
         columnNumber: 13
       }),
       /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", { className: "dropdown-item", href: urls.moodleDocs, target: "_blank", rel: "noreferrer", children: [
@@ -88,26 +89,26 @@ const DocsMenu = /* @__PURE__ */ __name(({ urls, text }) => {
         " ",
         /* @__PURE__ */ jsxDEV(Icon, { name: "i/externallink", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 52,
+          lineNumber: 53,
           columnNumber: 39
         })
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 51,
+        lineNumber: 52,
         columnNumber: 17
       }) }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 51,
+        lineNumber: 52,
         columnNumber: 13
       })
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 46,
+      lineNumber: 47,
       columnNumber: 9
     })
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-    lineNumber: 41,
+    lineNumber: 42,
     columnNumber: 12
   });
 }, "DocsMenu");
@@ -118,7 +119,8 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
   const [deleting, setDeleting] = useState(false);
   const withoutStatus = useMemo(() => {
     const state = { ...list.state, status: "" };
-    return schemas.filter((row) => matches(findable(row), state));
+    const dayOf = dayFormatter(props.timezone);
+    return schemas.filter((row) => matches(findable(row), state, dayOf));
   }, [schemas, list.state.query, list.state.from, list.state.to]);
   const counts = useMemo(() => countBy(withoutStatus), [withoutStatus]);
   const chosen = list.state.status ? list.state.status.split(",") : [];
@@ -141,7 +143,7 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
       onClick: list.reset,
       children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/reload", text }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 82,
+        lineNumber: 84,
         columnNumber: 9
       })
     },
@@ -149,7 +151,7 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
     false,
     {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 80,
+      lineNumber: 82,
       columnNumber: 25
     }
   );
@@ -161,85 +163,85 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
       /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-3", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "icon-box", children: /* @__PURE__ */ jsxDEV(Icon, { name: "plug", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 94,
+          lineNumber: 96,
           columnNumber: 52
         }) }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 94,
+          lineNumber: 96,
           columnNumber: 25
         }),
         /* @__PURE__ */ jsxDEV("p", { className: "text-muted mb-0", children: text("dashboard_subtitle") }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 95,
+          lineNumber: 97,
           columnNumber: 25
         })
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 93,
+        lineNumber: 95,
         columnNumber: 21
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", children: [
         /* @__PURE__ */ jsxDEV(DocsMenu, { urls, text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 98,
+          lineNumber: 100,
           columnNumber: 25
         }),
         /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-secondary", href: urls.exportAll, children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "t/download", text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-            lineNumber: 100,
+            lineNumber: 102,
             columnNumber: 29
           }),
           " ",
           text("export_all")
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 99,
+          lineNumber: 101,
           columnNumber: 25
         }),
         canManage && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-secondary", href: urls.import, children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "i/import", text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-            lineNumber: 103,
+            lineNumber: 105,
             columnNumber: 29
           }),
           " ",
           text("import_schemas")
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 102,
+          lineNumber: 104,
           columnNumber: 39
         }),
         canManage && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-primary", href: urls.create, children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "t/add", text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-            lineNumber: 106,
+            lineNumber: 108,
             columnNumber: 29
           }),
           " ",
           text("new_schema")
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 105,
+          lineNumber: 107,
           columnNumber: 39
         })
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 97,
+        lineNumber: 99,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 92,
+      lineNumber: 94,
       columnNumber: 17
     }) }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 91,
+      lineNumber: 93,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(Summary, { counts: allCounts, ws: wsStatus, sesskey: props.sesskey, text }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 112,
+      lineNumber: 114,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
@@ -247,7 +249,7 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
         /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-grow-1", children: [
           /* @__PURE__ */ jsxDEV(SearchBox, { value: list.state.query, onChange: (query) => list.set({ query }), label: text("filter_name"), text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-            lineNumber: 117,
+            lineNumber: 119,
             columnNumber: 25
           }),
           /* @__PURE__ */ jsxDEV(FilterGroup, { count: applied, text, reset: resetButton, children: [
@@ -264,7 +266,7 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
               false,
               {
                 fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-                lineNumber: 119,
+                lineNumber: 121,
                 columnNumber: 29
               }
             ),
@@ -274,6 +276,7 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
                 label: text("schema_modified"),
                 from: list.state.from,
                 to: list.state.to,
+                timezone: props.timezone,
                 text,
                 onChange: (from, to) => list.set({ from, to })
               },
@@ -281,28 +284,28 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
               false,
               {
                 fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-                lineNumber: 126,
+                lineNumber: 128,
                 columnNumber: 29
               }
             )
           ] }, void 0, true, {
             fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-            lineNumber: 118,
+            lineNumber: 120,
             columnNumber: 25
           })
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 116,
+          lineNumber: 118,
           columnNumber: 21
         }),
         /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-shrink-0", children: resetButton }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 135,
+          lineNumber: 138,
           columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 115,
+        lineNumber: 117,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV(TableBox, { busy: false, empty: page.total === 0 && /* @__PURE__ */ jsxDEV(
@@ -318,7 +321,7 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 139,
+          lineNumber: 142,
           columnNumber: 67
         }
       ), children: /* @__PURE__ */ jsxDEV(
@@ -334,12 +337,12 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 146,
+          lineNumber: 149,
           columnNumber: 21
         }
       ) }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 139,
+        lineNumber: 142,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV(
@@ -355,109 +358,109 @@ const Dashboard = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 149,
+          lineNumber: 152,
           columnNumber: 17
         }
       )
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 114,
+      lineNumber: 116,
       columnNumber: 13
     }),
     props.truncated && /* @__PURE__ */ jsxDEV("p", { className: "text-muted small text-center", children: text("list_truncated", schemas.length) }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 152,
+      lineNumber: 155,
       columnNumber: 33
     }),
     canManage && /* @__PURE__ */ jsxDEV(FloatBar, { count: selection.chosen.size, label: text("core_actions"), onClear: selection.clear, text, children: [
       selection.actions.enable && /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-secondary btn-sm", onClick: () => act("enable"), children: [
         /* @__PURE__ */ jsxDEV(Icon, { name: "t/show", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 156,
+          lineNumber: 159,
           columnNumber: 21
         }),
         " ",
         text("bulk_enable")
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 155,
+        lineNumber: 158,
         columnNumber: 46
       }),
       selection.actions.disable && /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-secondary btn-sm", onClick: () => act("disable"), children: [
         /* @__PURE__ */ jsxDEV(Icon, { name: "t/hide", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 159,
+          lineNumber: 162,
           columnNumber: 21
         }),
         " ",
         text("bulk_disable")
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 158,
+        lineNumber: 161,
         columnNumber: 47
       }),
       /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-secondary btn-sm", onClick: () => act("export"), children: [
         /* @__PURE__ */ jsxDEV(Icon, { name: "t/download", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 162,
+          lineNumber: 165,
           columnNumber: 21
         }),
         " ",
         text("bulk_export")
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 161,
+        lineNumber: 164,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-danger btn-sm", onClick: () => act("delete"), children: [
         /* @__PURE__ */ jsxDEV(Icon, { name: "t/delete", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-          lineNumber: 165,
+          lineNumber: 168,
           columnNumber: 21
         }),
         " ",
         text("bulk_delete")
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 164,
+        lineNumber: 167,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 154,
+      lineNumber: 157,
       columnNumber: 27
     }),
     deleting && /* @__PURE__ */ jsxDEV(Dialog, { title: text("bulk_delete"), onClose: () => setDeleting(false), text, footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
       /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setDeleting(false), children: text("core_cancel") }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 170,
+        lineNumber: 173,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", onClick: () => send("delete", [...selection.chosen]), children: text("bulk_delete") }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-        lineNumber: 171,
+        lineNumber: 174,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 169,
+      lineNumber: 172,
       columnNumber: 117
     }), children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text("bulk_delete_confirm") }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 173,
+      lineNumber: 176,
       columnNumber: 17
     }) }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-      lineNumber: 169,
+      lineNumber: 172,
       columnNumber: 26
     })
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-    lineNumber: 90,
+    lineNumber: 92,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/local/servicemanager/js/esm/src/Dashboard.tsx",
-    lineNumber: 89,
+    lineNumber: 91,
     columnNumber: 12
   });
 }, "Dashboard");

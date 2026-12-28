@@ -17,6 +17,7 @@ import Summary, {HEALTH} from './components/dashboard/Summary';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import {Dialog, Empty, FloatBar, Icon, Pager, SearchBox, TableBox} from './ds/ui';
 import {DateMenu, FilterGroup, StatusMenu} from './ds/Filters';
+import {dayFormatter} from './ds/dates';
 import {createText} from './engine/text';
 import {postForm} from './engine/post';
 import {useBulkSelection} from './hooks/useBulkSelection';
@@ -64,7 +65,8 @@ const Dashboard = (props: DashboardProps) => {
     // The statuses count the rows of the search and the dates, so each one says what it would leave.
     const withoutStatus = useMemo(() => {
         const state: ListState = {...list.state, status: ''};
-        return schemas.filter((row) => matches(findable(row), state));
+        const dayOf = dayFormatter(props.timezone);
+        return schemas.filter((row) => matches(findable(row), state, dayOf));
     }, [schemas, list.state.query, list.state.from, list.state.to]);
     const counts = useMemo(() => countBy(withoutStatus), [withoutStatus]);
     const chosen = list.state.status ? list.state.status.split(',') : [];
@@ -127,6 +129,7 @@ const Dashboard = (props: DashboardProps) => {
                                 label={text('schema_modified')}
                                 from={list.state.from}
                                 to={list.state.to}
+                                timezone={props.timezone}
                                 text={text}
                                 onChange={(from, to) => list.set({from, to})}
                             />

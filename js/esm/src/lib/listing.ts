@@ -91,36 +91,33 @@ export const stateQuery = (state: ListState, perpage: number): string => {
 };
 
 /**
- * The start of the day a date field names, in Unix time.
+ * A day of the range, when what was written is one.
  *
  * @param day The date, such as 2026-10-13.
- * @param end True for the last second of the day.
- * @returns Seconds since 1970, or null when there is no date.
+ * @returns The same date, or an empty text when there is no date.
  */
-const dayTime = (day: string, end: boolean): number | null => {
-    if (!day) {
-        return null;
-    }
-    const start = new Date(day + 'T00:00:00').getTime() / 1000;
-    return Number.isNaN(start) ? null : start + (end ? 86399 : 0);
-};
+const boundDay = (day: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) ? day : '');
 
 /**
  * Whether a row is what was asked for.
  *
  * @param row The row.
  * @param state What was asked.
+ * @param dayOf Writes the day that a moment falls on in the time zone of the person.
  * @returns True when the row is shown.
  */
-export const matches = (row: Findable, state: ListState): boolean => {
+export const matches = (row: Findable, state: ListState, dayOf: (date: Date) => string): boolean => {
     // The status may name several, separated by commas: the row is shown when it has any of them.
     if (state.status && !state.status.split(',').includes(row.status ?? '')) {
         return false;
     }
-    const from = dayTime(state.from, false);
-    const to = dayTime(state.to, true);
-    if ((from !== null && row.at < from) || (to !== null && row.at > to)) {
-        return false;
+    const from = boundDay(state.from);
+    const to = boundDay(state.to);
+    if (from || to) {
+        const day = dayOf(new Date(row.at * 1000));
+        if ((from && day < from) || (to && day > to)) {
+            return false;
+        }
     }
     const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
     if (words.length === 0) {

@@ -73,6 +73,7 @@ class history_page implements react_component_renderable, \renderable {
 
         return (object) [
             'strings' => page_text::strings(),
+            'timezone' => \core_date::get_user_timezone(),
             'schemaId' => $id,
             'schemaName' => $this->schema->name,
             'currentVersion' => $this->schema->version,

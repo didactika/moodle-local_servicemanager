@@ -62,6 +62,8 @@ export interface DashboardProps {
     strings: Record<string, string>;
     canManage: boolean;
     sesskey: string;
+    /** Name of the time zone of the person, which the days of the filters are counted in. */
+    timezone: string;
     urls: {
         create: string; createYaml: string; import: string; exportAll: string; bulkAction: string; documentation: string;
         dashboard: string; manual: string; moodleDocs: string;
@@ -202,6 +204,8 @@ export interface HistoryRow {
 /** Properties of the history of a schema. */
 export interface HistoryProps {
     strings: Record<string, string>;
+    /** Name of the time zone of the person, which the days of the filters are counted in. */
+    timezone: string;
     schemaId: number;
     schemaName: string;
     currentVersion: string;

@@ -24,6 +24,7 @@ import Icon from "./components/common/Icon";
 import PageHeader from "./components/common/PageHeader";
 import { Empty, Pager as DsPager, SearchBox as DsSearch, TableBox } from "./ds/ui";
 import { DateMenu, FilterGroup } from "./ds/Filters";
+import { dayFormatter } from "./ds/dates";
 import CompareBar from "./components/history/CompareBar";
 import VersionList from "./components/history/VersionList";
 import { createText } from "./engine/text";
@@ -42,7 +43,10 @@ const History = /* @__PURE__ */ __name((props) => {
   const list = useListState(perPageOptions[0], perPageOptions);
   const [chosen, setChosen] = useState(/* @__PURE__ */ new Set());
   const [tooMany, setTooMany] = useState(false);
-  const found = useMemo(() => rows.filter((row) => matches(findable(row), list.state)), [rows, list.state.query, list.state.from, list.state.to]);
+  const found = useMemo(() => {
+    const dayOf = dayFormatter(props.timezone);
+    return rows.filter((row) => matches(findable(row), list.state, dayOf));
+  }, [rows, list.state.query, list.state.from, list.state.to]);
   const page = paginate(found, list.state.page, list.state.perpage);
   const asking = list.state.query !== "" || list.state.from !== "" || list.state.to !== "";
   const resetButton = /* @__PURE__ */ jsxDEV(
@@ -56,7 +60,7 @@ const History = /* @__PURE__ */ __name((props) => {
       onClick: list.reset,
       children: /* @__PURE__ */ jsxDEV(Icon, { name: "rotate" }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-        lineNumber: 55,
+        lineNumber: 59,
         columnNumber: 9
       })
     },
@@ -64,7 +68,7 @@ const History = /* @__PURE__ */ __name((props) => {
     false,
     {
       fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-      lineNumber: 53,
+      lineNumber: 57,
       columnNumber: 25
     }
   );
@@ -110,7 +114,7 @@ const History = /* @__PURE__ */ __name((props) => {
           text("history_current", currentVersion)
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-          lineNumber: 97,
+          lineNumber: 101,
           columnNumber: 27
         })
       },
@@ -118,13 +122,13 @@ const History = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-        lineNumber: 95,
+        lineNumber: 99,
         columnNumber: 13
       }
     ),
     rows.length === 0 ? /* @__PURE__ */ jsxDEV(EmptyState, { icon: "clock-rotate-left", title: text("history_empty_title"), text: text("no_history") }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-      lineNumber: 101,
+      lineNumber: 105,
       columnNumber: 19
     }) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
       /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
@@ -132,7 +136,7 @@ const History = /* @__PURE__ */ __name((props) => {
           /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-grow-1", children: [
             /* @__PURE__ */ jsxDEV(DsSearch, { value: list.state.query, onChange: (query) => list.set({ query }), label: text("filter_version"), text }, void 0, false, {
               fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-              lineNumber: 106,
+              lineNumber: 110,
               columnNumber: 33
             }),
             /* @__PURE__ */ jsxDEV(FilterGroup, { count: list.state.from || list.state.to ? 1 : 0, text, reset: resetButton, children: /* @__PURE__ */ jsxDEV(
@@ -141,6 +145,7 @@ const History = /* @__PURE__ */ __name((props) => {
                 label: text("history_date"),
                 from: list.state.from,
                 to: list.state.to,
+                timezone: props.timezone,
                 text,
                 onChange: (from, to) => list.set({ from, to })
               },
@@ -148,33 +153,33 @@ const History = /* @__PURE__ */ __name((props) => {
               false,
               {
                 fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-                lineNumber: 108,
+                lineNumber: 112,
                 columnNumber: 37
               }
             ) }, void 0, false, {
               fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-              lineNumber: 107,
+              lineNumber: 111,
               columnNumber: 33
             })
           ] }, void 0, true, {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 105,
+            lineNumber: 109,
             columnNumber: 29
           }),
           /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-shrink-0", children: resetButton }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 112,
+            lineNumber: 117,
             columnNumber: 29
           })
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-          lineNumber: 104,
+          lineNumber: 108,
           columnNumber: 25
         }),
         /* @__PURE__ */ jsxDEV("form", { action: urls.compare, method: "get", className: "servicemanager-history", children: [
           /* @__PURE__ */ jsxDEV("input", { type: "hidden", name: "id", value: props.schemaId }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 117,
+            lineNumber: 122,
             columnNumber: 29
           }),
           /* @__PURE__ */ jsxDEV(TableBox, { busy: false, empty: page.rows.length === 0 && /* @__PURE__ */ jsxDEV(
@@ -190,26 +195,26 @@ const History = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-              lineNumber: 118,
+              lineNumber: 123,
               columnNumber: 85
             }
           ), children: /* @__PURE__ */ jsxDEV(VersionList, { rows: page.rows, chosen, onToggle: toggle, onRollback: setRollingBack, text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 120,
+            lineNumber: 125,
             columnNumber: 33
           }) }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 118,
+            lineNumber: 123,
             columnNumber: 29
           }),
           chosen.size > 0 && /* @__PURE__ */ jsxDEV(CompareBar, { chosen, needed: TO_COMPARE, tooMany, onClear: clear, text }, void 0, false, {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 122,
+            lineNumber: 127,
             columnNumber: 49
           })
         ] }, void 0, true, {
           fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-          lineNumber: 116,
+          lineNumber: 121,
           columnNumber: 25
         }),
         /* @__PURE__ */ jsxDEV(
@@ -225,13 +230,13 @@ const History = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-            lineNumber: 124,
+            lineNumber: 129,
             columnNumber: 25
           }
         )
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-        lineNumber: 103,
+        lineNumber: 107,
         columnNumber: 21
       }),
       /* @__PURE__ */ jsxDEV("p", { className: "text-muted small mb-0", children: [
@@ -240,12 +245,12 @@ const History = /* @__PURE__ */ __name((props) => {
         text("compare_hint")
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-        lineNumber: 127,
+        lineNumber: 132,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-      lineNumber: 102,
+      lineNumber: 106,
       columnNumber: 19
     }),
     /* @__PURE__ */ jsxDEV(
@@ -264,17 +269,17 @@ const History = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-        lineNumber: 130,
+        lineNumber: 135,
         columnNumber: 13
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-    lineNumber: 93,
+    lineNumber: 97,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/local/servicemanager/js/esm/src/History.tsx",
-    lineNumber: 92,
+    lineNumber: 96,
     columnNumber: 12
   });
 }, "History");
