@@ -39,25 +39,14 @@ class version_rows {
     public static function describe(\stdClass $schema, \moodle_page $page): array {
         $rows = [];
         foreach ((new history_manager())->list_versions((int) $schema->id) as $record) {
-            $user = new \stdClass();
-            $user->id = $record->changedby;
-            $fields = [
-                'firstname', 'lastname', 'middlename', 'alternatename', 'firstnamephonetic', 'lastnamephonetic', 'picture', 'email',
-                'imagealt',
-            ];
-            foreach ($fields as $field) {
-                $user->$field = $record->$field;
-            }
-            $picture = new \user_picture($user);
-            $picture->size = 1;
-            $name = fullname($user);
+            [$name, $pictureurl] = self::author($record, $page);
             $reason = $record->change_reason ? format_string($record->change_reason) : '';
             $current = $record->version === $schema->version;
             $rows[] = [
                 'id' => (int) $record->id,
                 'version' => (string) $record->version,
                 'username' => $name,
-                'userpicture' => $picture->get_url($page)->out(false),
+                'userpicture' => $pictureurl->out(false),
                 'date' => userdate($record->timecreated, get_string('strftimedatetimeshort')),
                 'at' => (int) $record->timecreated,
                 'reason' => $reason,
@@ -72,5 +61,30 @@ class version_rows {
             ];
         }
         return $rows;
+    }
+
+    /**
+     * The name and the picture of the person who made a version.
+     *
+     * @param \stdClass $record The version, with the fields of that person, which are null when there is no such user.
+     * @param \moodle_page $page The page, to find the picture.
+     * @return array The name, and the address of the picture as a moodle_url.
+     */
+    private static function author(\stdClass $record, \moodle_page $page): array {
+        if ($record->firstname === null) {
+            return [get_string('unknownuser'), $page->theme->image_url('u/f2', 'core')];
+        }
+        $user = new \stdClass();
+        $user->id = $record->changedby;
+        $fields = [
+            'firstname', 'lastname', 'middlename', 'alternatename', 'firstnamephonetic', 'lastnamephonetic', 'picture', 'email',
+            'imagealt',
+        ];
+        foreach ($fields as $field) {
+            $user->$field = $record->$field;
+        }
+        $picture = new \user_picture($user);
+        $picture->size = 1;
+        return [fullname($user), $picture->get_url($page)];
     }
 }

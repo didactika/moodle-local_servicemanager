@@ -166,20 +166,8 @@ class service_manager {
      * @return array Warnings for non-existent emails
      */
     public function authorize_additional_users(int $serviceid, array $emails): array {
-        global $DB;
-
         $warnings = [];
-
-        // The users that have those addresses are read once; when several have the same address the first is the one.
-        $users = [];
-        foreach (array_chunk(array_values($emails), 100) as $chunk) {
-            $found = $DB->get_records_list('user', 'email', $chunk, 'id', 'id, email, deleted', 0, count($chunk) * 10);
-            foreach ($found as $candidate) {
-                if (!$candidate->deleted) {
-                    $users[$candidate->email] = $users[$candidate->email] ?? $candidate;
-                }
-            }
-        }
+        $users = $this->users_by_email($emails);
 
         foreach ($emails as $email) {
             $user = $users[$email] ?? null;
@@ -191,6 +179,65 @@ class service_manager {
         }
 
         return $warnings;
+    }
+
+    /**
+     * Withdraw the authorisation of the users that have some email addresses.
+     *
+     * @param int $serviceid Service ID
+     * @param array $emails Email addresses
+     * @param int[] $keepuserids Users who stay authorised whatever their address
+     * @return void
+     */
+    public function deauthorize_users(int $serviceid, array $emails, array $keepuserids): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/webservice/lib.php');
+
+        $webservicemanager = new \webservice();
+        $keep = array_map('intval', $keepuserids);
+        $users = $this->users_by_email($emails);
+
+        foreach ($emails as $email) {
+            $user = $users[$email] ?? null;
+            if ($user && !in_array((int) $user->id, $keep, true)) {
+                $webservicemanager->remove_ws_authorised_user($user, $serviceid);
+            }
+        }
+    }
+
+    /**
+     * The users that have some email addresses.
+     *
+     * @param array $emails Email addresses
+     * @return int[] User ids, without the addresses nobody has
+     */
+    public function get_user_ids(array $emails): array {
+        return array_values(array_map(
+            static fn(\stdClass $user): int => (int) $user->id,
+            $this->users_by_email($emails)
+        ));
+    }
+
+    /**
+     * The account of each email address that has one; when several have the same address the first is the one.
+     *
+     * @param array $emails Email addresses
+     * @return \stdClass[] Users by address, deleted accounts left out
+     */
+    private function users_by_email(array $emails): array {
+        global $DB;
+
+        $users = [];
+        foreach (array_chunk(array_values($emails), 100) as $chunk) {
+            $found = $DB->get_records_list('user', 'email', $chunk, 'id', 'id, email, deleted', 0, count($chunk) * 10);
+            foreach ($found as $candidate) {
+                if (!$candidate->deleted) {
+                    $users[$candidate->email] = $users[$candidate->email] ?? $candidate;
+                }
+            }
+        }
+
+        return $users;
     }
 
     /**

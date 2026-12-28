@@ -23,6 +23,7 @@ use local_servicemanager\notification\manager;
  *
  * @package    local_servicemanager
  * @covers     \local_servicemanager\notification\manager
+ * @covers     \local_servicemanager\task\health_check
  * @author     Eduardo Estrada <me@e2rd0.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -72,5 +73,46 @@ final class notification_manager_test extends \advanced_testcase {
         $sink->close();
         sort($recipients);
         $this->assertSame(['gone@example.com', 'ops@example.com', 'outside@example.com', 'suspended@example.com'], $recipients);
+    }
+
+    /**
+     * Each notification level mails the report for the results it asks for, and an unset level works as warning.
+     */
+    public function test_the_notification_level_says_when_the_report_is_sent(): void {
+        $this->resetAfterTest();
+        set_config('notification_emails', 'outside@example.com', 'local_servicemanager');
+        set_config('notify_admins', 0, 'local_servicemanager');
+        $report = new \ReflectionMethod(task\health_check::class, 'report');
+        $report->setAccessible(true);
+        $issue = static fn(string $status): array => [
+            'schema' => (object) ['id' => 1, 'name' => ucfirst($status) . ' one', 'schema_id' => $status . '.one'],
+            'result' => ['status' => $status, 'message' => 'Something is wrong'],
+        ];
+        $runs = [
+            'none' => [],
+            'warning' => [$issue('warning')],
+            'critical' => [$issue('warning'), $issue('critical')],
+        ];
+        $expected = [
+            'all' => ['none' => 1, 'warning' => 1, 'critical' => 1],
+            'warning' => ['none' => 0, 'warning' => 1, 'critical' => 1],
+            'critical' => ['none' => 0, 'warning' => 0, 'critical' => 1],
+            '' => ['none' => 0, 'warning' => 1, 'critical' => 1],
+        ];
+
+        foreach ($expected as $level => $counts) {
+            if ($level === '') {
+                unset_config('notification_level', 'local_servicemanager');
+            } else {
+                set_config('notification_level', $level, 'local_servicemanager');
+            }
+            foreach ($counts as $run => $count) {
+                $sink = $this->redirectEmails();
+                $report->invoke(new task\health_check(), $runs[$run], []);
+                $messages = $sink->get_messages();
+                $sink->close();
+                $this->assertCount($count, $messages, "Level '{$level}' with {$run}");
+            }
+        }
     }
 }
