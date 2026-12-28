@@ -2,7 +2,7 @@
 id: UC-015
 name: compareVersions
 title: Comparar dos versiones
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code

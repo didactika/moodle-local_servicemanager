@@ -2,7 +2,7 @@
 id: UC-013
 name: openVersions
 title: Abrir el historial de versiones
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code

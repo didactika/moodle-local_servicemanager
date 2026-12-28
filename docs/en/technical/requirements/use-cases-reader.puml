@@ -15,6 +15,11 @@ rectangle "local_servicemanager" {
   package "Exchange" {
     usecase "Export schemas" as UC_exportSchemas
   }
+  package "Versions" {
+    usecase "Open the version history" as UC_openVersions
+    usecase "Open a past version" as UC_openVersion
+    usecase "Compare two versions" as UC_compareVersions
+  }
   package "Health" {
     usecase "Open the health checks of a schema" as UC_openHealthChecks
   }
@@ -23,11 +28,14 @@ rectangle "local_servicemanager" {
 A_Reader --> UC_openSchemas
 A_Reader --> UC_openSchema
 A_Reader --> UC_exportSchemas
+A_Reader --> UC_openVersions
+A_Reader --> UC_openVersion
+A_Reader --> UC_compareVersions
 A_Reader --> UC_openHealthChecks
 A_Reader --> UC_openFormatReference
 
 legend
-  Not drawn: 16 use cases of other actors
+  Not drawn: 13 use cases of other actors
 end legend
 
 @enduml

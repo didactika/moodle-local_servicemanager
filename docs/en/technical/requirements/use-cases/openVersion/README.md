@@ -2,7 +2,7 @@
 id: UC-014
 name: openVersion
 title: Open a past version
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code

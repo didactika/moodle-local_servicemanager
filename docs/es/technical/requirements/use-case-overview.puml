@@ -25,6 +25,7 @@ A_Administrator --> P_Health
 A_Reader --> P_Schemas
 A_Maintainer --> P_Exchange
 A_Reader --> P_Exchange
+A_Reader --> P_Versions
 A_Reader --> P_Health
 A_System --> P_Versions
 
