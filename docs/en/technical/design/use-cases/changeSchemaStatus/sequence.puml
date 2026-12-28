@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Maintainer" as A
+participant "SchemaDetail.tsx" as js
+participant "set_enabled" as ws
+participant "bulk_action.php" as bulk
+participant "manager" as manager
+participant "provisioner" as provisioner
+database "Moodle" as moodle
+
+alt from the page of the schema
+  A -> js : Enable or Disable
+  js -> ws : id, enabled
+  ws -> manager : set_enabled()
+else A1 from the dashboard
+  A -> bulk : action, ids
+  loop each schema
+    bulk -> manager : set_enabled()
+  end
+end
+manager -> provisioner : set_enabled()
+provisioner -> moodle : service, user
+alt saved
+  js --> A : the new state
+else A2 refused
+  js --> A : could not be saved
+end
+
+@enduml

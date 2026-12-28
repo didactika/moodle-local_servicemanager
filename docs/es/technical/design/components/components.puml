@@ -1,0 +1,44 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 70
+top to bottom direction
+
+package "Navegador" as browser {
+  component "Componentes React\njs/esm/src" as front
+}
+package "local_servicemanager" as plugin {
+  component "Páginas\npages, classes/output" as pages
+  component "Formularios\nclasses/form" as forms
+  component "Servicios web\nclasses/external" as ws
+  component "Tareas y observador\nclasses/task" as tasks
+  component "Estado\nclasses/health" as health
+  component "Esquemas\nclasses/schema" as schemas
+  component "Notificación\nclasses/notification" as notification
+  component "Automatización\nclasses/automation" as automation
+}
+package "Moodle" as moodle {
+  component "Planificador y eventos" as events
+  database "Base de datos" as db
+  component "Usuarios, roles y\nservicios externos" as core
+  component "Correo" as mail
+}
+
+front -down-> ws
+front -down-> pages
+pages -down-> schemas
+forms -down-> schemas
+pages -right-> forms
+ws -down-> schemas
+events -up-> tasks
+tasks -down-> health
+tasks -down-> schemas
+tasks -down-> notification
+health -down-> automation
+schemas -down-> automation
+schemas -down-> db
+automation -down-> core
+notification -down-> mail
+
+@enduml
