@@ -21,10 +21,10 @@ Análisis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 | --- | --- | --- |
 | `rollback_schema::execute` | servicio web | `classes/external/rollback_schema.php:56` |
 | `pages/history.php` | página | `pages/history.php:66` |
-| `history_manager::rollback` | método | `classes/schema/history_manager.php:129` |
+| `history_manager::rollback` | método | `classes/schema/history_manager.php:148` |
 | `manager::restore_schema` | método | `classes/schema/manager.php:102` |
 | `version_policy::check_rollback` | método | `classes/schema/version_policy.php:53` |
-| `provisioner::reconcile` | método | `classes/schema/provisioner.php:135` |
+| `provisioner::reconcile` | método | `classes/schema/provisioner.php:137` |
 | `confirmRollback` | componente React | `js/esm/src/History.tsx:73` |
 
 ## Secuencia

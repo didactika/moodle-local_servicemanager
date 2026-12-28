@@ -47,8 +47,9 @@ switch ($action) {
     case 'enable':
         $count = 0;
         foreach ($ids as $id) {
-            $manager->set_enabled($id, true);
-            $count++;
+            if ($manager->set_enabled($id, true)) {
+                $count++;
+            }
         }
         $message = get_string('bulk_enabled', 'local_servicemanager', $count);
         $notifytype = \core\output\notification::NOTIFY_SUCCESS;
@@ -57,8 +58,9 @@ switch ($action) {
     case 'disable':
         $count = 0;
         foreach ($ids as $id) {
-            $manager->set_enabled($id, false);
-            $count++;
+            if ($manager->set_enabled($id, false)) {
+                $count++;
+            }
         }
         $message = get_string('bulk_disabled', 'local_servicemanager', $count);
         $notifytype = \core\output\notification::NOTIFY_SUCCESS;
@@ -69,8 +71,9 @@ switch ($action) {
         $errors = 0;
         foreach ($ids as $id) {
             try {
-                $manager->delete_schema($id);
-                $count++;
+                if ($manager->delete_schema($id)) {
+                    $count++;
+                }
             } catch (Exception $e) {
                 $errors++;
             }

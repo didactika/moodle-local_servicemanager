@@ -20,7 +20,7 @@ php admin/cli/upgrade.php
 
 ## Quién puede usarlo
 
-Crear y cambiar esquemas necesita `local/servicemanager:manage`, que de serie solo tienen los administradores del sitio. Consultarlos necesita `local/servicemanager:view`, que tienen los gestores. Consulte los [permisos](page:reference/permissions).
+Crear y cambiar esquemas necesita `local/servicemanager:manage`, que de serie solo tienen los administradores del sitio. Consultarlos necesita `local/servicemanager:view`, que tienen los gestores; `local/servicemanager:manage` también abre el panel y la página de un esquema. Consulte los [permisos](page:reference/permissions).
 
 El siguiente paso es el [inicio rápido](page:getting-started/quick-start).
 

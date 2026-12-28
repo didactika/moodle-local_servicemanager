@@ -44,7 +44,7 @@ sourceOfTruth: code
 | Comprobación de un esquema | clase | `classes/health/inspector.php:40` | sí |
 | Informe por correo | clase | `classes/notification/manager.php:28` | sí |
 | Sugerencias del formulario | clase | `classes/schema/suggester.php:29` | sí |
-| Datos personales | clase | `classes/privacy/provider.php:41` | sí |
+| Datos personales | clase | `classes/privacy/provider.php:45` | sí |
 | `local_servicemanager_schemas` | tabla | `db/install.xml:4` | sí |
 | `local_servicemanager_logs` | tabla | `db/install.xml:32` | sí |
 | `local_servicemanager_history` | tabla | `db/install.xml:49` | sí |

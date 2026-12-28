@@ -20,7 +20,7 @@ php admin/cli/upgrade.php
 
 ## Who can use it
 
-Creating and changing schemas needs `local/servicemanager:manage`, which only the site administrators have by default. Looking at them needs `local/servicemanager:view`, which managers have. See [permissions](page:reference/permissions).
+Creating and changing schemas needs `local/servicemanager:manage`, which only the site administrators have by default. Looking at them needs `local/servicemanager:view`, which managers have; `local/servicemanager:manage` also opens the dashboard and the page of a schema. See [permissions](page:reference/permissions).
 
 The next step is the [quick start](page:getting-started/quick-start).
 

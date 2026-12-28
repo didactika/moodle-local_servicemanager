@@ -20,12 +20,12 @@ A -> js : confirms
 js -> ws : id, historyid
 ws -> history : rollback(id, historyid)
 alt of this schema
-  opt it leaves a state that is not the newest
-    history -> db : backup
-  end
   history -> manager : restore_schema(id, yaml)
   alt valid on this site
     manager -> provisioner : reconcile()
+    opt it leaves a state that is not the newest
+      history -> db : backup
+    end
     ws --> js : version, rows
     js --> A : the history, drawn again
   else A3 not valid now

@@ -129,4 +129,35 @@ final class status_summary_test extends \advanced_testcase {
         };
         $this->assertStringStartsWith('YAML ilegible: ', $unreadable->inspect($schema)['message']);
     }
+
+    /**
+     * A stored definition that gives no data makes a failed check instead of an error that stops the run.
+     */
+    public function test_a_schema_that_cannot_be_read_fails_its_check(): void {
+        $this->resetAfterTest();
+        $inspector = new class extends inspector {
+            /**
+             * Use a reader that gets no data from any definition.
+             */
+            public function __construct() {
+                parent::__construct();
+                $this->parser = new class extends \local_servicemanager\schema\yaml_parser {
+                    /**
+                     * Read nothing.
+                     *
+                     * @param string $content Stored YAML content
+                     * @return array|null Always null
+                     */
+                    public function parse_stored(string $content): ?array {
+                        return null;
+                    }
+                };
+            }
+        };
+
+        $result = $inspector->inspect((object) ['yaml_content' => 'text']);
+
+        $this->assertSame('critical', $result['status']);
+        $this->assertStringStartsWith(get_string('health_msg_yaml_invalid', 'local_servicemanager', ''), $result['message']);
+    }
 }

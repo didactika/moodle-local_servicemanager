@@ -67,6 +67,7 @@ class behat_local_servicemanager_fields extends behat_base {
         if ($suggestion === null) {
             throw new Exception("The field '{$field}' did not suggest anything for '{$value}'");
         }
+        $this->execute_js_on_node($suggestion, '{{ELEMENT}}.scrollIntoView({block: "center", behavior: "instant"});');
         $suggestion->click();
         behat_base::type_keys($this->getSession(), [behat_keys::ESCAPE]);
     }
