@@ -285,7 +285,7 @@ class manager {
 
         try {
             $id = $DB->insert_record('local_servicemanager_schemas', $record);
-            $this->record_version($id, $definition->get_version(), $yamlcontent, 'schema_created_success');
+            $this->record_version($id, $definition, $yamlcontent, 'schema_created_success');
         } catch (\Exception $e) {
             $this->provisioner->discard($provisioned);
             throw $e;
@@ -338,7 +338,7 @@ class manager {
         // Record the version being installed, so history reflects the timeline.
         $newhash = $this->parser->get_hash($yamlcontent);
         if ($newhash !== $existing->yaml_hash || $definition->get_version() !== $existing->version) {
-            $this->record_version($id, $definition->get_version(), $yamlcontent, 'schema_updated_success');
+            $this->record_version($id, $definition, $yamlcontent, 'schema_updated_success');
         }
 
         $warnings = array_merge(
@@ -480,11 +480,12 @@ class manager {
      * Add a history entry unless this version is already recorded.
      *
      * @param int $id Schema record ID
-     * @param string $version Version being recorded
+     * @param schema_definition $definition Schema being recorded
      * @param string $yamlcontent YAML content of that version
-     * @param string $stringkey Language string describing the change
+     * @param string $stringkey Language string describing the change, which takes the name of the schema
      */
-    protected function record_version(int $id, string $version, string $yamlcontent, string $stringkey): void {
+    protected function record_version(int $id, schema_definition $definition, string $yamlcontent, string $stringkey): void {
+        $version = $definition->get_version();
         $historymanager = new history_manager();
 
         if ($historymanager->version_exists($id, $version)) {
@@ -495,7 +496,7 @@ class manager {
             $id,
             $version,
             $yamlcontent,
-            get_string($stringkey, 'local_servicemanager', $version)
+            \core_text::substr(get_string($stringkey, 'local_servicemanager', $definition->get_name()), 0, 255)
         );
     }
 }

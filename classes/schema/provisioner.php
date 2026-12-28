@@ -125,9 +125,10 @@ class provisioner {
      * recreating anything that was deleted behind the plugin's back.
      *
      * Each repair is written to the schema record as it happens, so if a later
-     * step fails the record still points at what actually exists.
+     * step fails the record still points at what actually exists. The users whose
+     * address the definition no longer lists lose their authorisation.
      *
-     * @param \stdClass $existing Stored schema record
+     * @param \stdClass $existing Stored schema record, with the YAML it had before this definition
      * @param schema_definition $definition Parsed schema
      * @return array Warnings raised while authorizing additional users
      */
@@ -144,9 +145,42 @@ class provisioner {
         $this->servicemanager->reset_functions($serviceid);
         $this->servicemanager->add_functions_to_service($serviceid, $definition->get_functions());
 
+        $this->deauthorize_removed_users($existing, $definition, $serviceid, $userid);
+
         return $this->servicemanager->authorize_additional_users(
             $serviceid,
             $definition->get_additional_users()
+        );
+    }
+
+    /**
+     * Withdraw the authorisation of the additional users that the schema listed and no longer does.
+     *
+     * The service user keeps it, and so does a user who has another address of the new list. A user who was authorised by
+     * hand and never listed is not looked at.
+     *
+     * @param \stdClass $existing Stored schema record, with the YAML it had before this definition
+     * @param schema_definition $definition Parsed schema
+     * @param int $serviceid Service ID
+     * @param int $userid Service user
+     */
+    protected function deauthorize_removed_users(
+        \stdClass $existing,
+        schema_definition $definition,
+        int $serviceid,
+        int $userid
+    ): void {
+        $stored = (new yaml_parser())->parse_stored($existing->yaml_content) ?? [];
+        $current = $definition->get_additional_users();
+        $removed = array_values(array_diff(schema_extractor::additional_users($stored), $current));
+        if (!$removed) {
+            return;
+        }
+
+        $this->servicemanager->deauthorize_users(
+            $serviceid,
+            $removed,
+            array_merge([$userid, (int) $existing->userid], $this->servicemanager->get_user_ids($current))
         );
     }
 
