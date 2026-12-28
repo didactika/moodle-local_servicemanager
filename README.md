@@ -17,7 +17,7 @@
 
 Web Service Manager (**local_servicemanager**) lets an administrator describe a complete Moodle web service in one version-controlled YAML file. For each schema the plugin creates the service user, the role with only the capabilities the service needs, the external service with its authorised functions and the token, and keeps all of them in line with the file every time it changes. A compromised token or a misbehaving consumer can reach only what its schema declares, and disabling or deleting the schema closes the door.
 
-![The dashboard](https://raw.githubusercontent.com/didactika/moodle-local_servicemanager/MOODLE_400_STABLE/docs/_assets/dashboard.webp)
+![The dashboard](https://raw.githubusercontent.com/didactika/moodle-local_servicemanager/MOODLE_400_STABLE/docs/_assets/en/dashboard.png)
 
 ## Overview
 
@@ -65,11 +65,11 @@ A release is named after the delivery and the lowest Moodle version of the line,
 
 1. Open **Site administration → Server → Web Service Manager → Dashboard**.
 2. Click **New schema**, fill in the **Guided form** or switch to the **YAML editor**, and click **Create schema**. **Review as YAML** takes what the guided form has to the editor. Tick **Generate token automatically** to get the token at once; it is shown once, with a copy button.
-3. Type in the search box and the list narrows as you type; choose **Healthy**, **Warning** or **Critical** in the summary to see only those. Tick rows and a bar floats at the bottom with what can be done to them: enable, disable, export or delete.
+3. Type in the search box and the list narrows as you type; tick **Healthy**, **Warning** or **Critical** in the **Status** menu to see only those. Tick rows and a bar floats at the bottom with what can be done to them: enable, disable, export or delete.
 4. Click a schema to see its user, role and service, the state of each function, its token and a summary of its health checks. **View all health checks** opens all of them.
 5. **Version history** lists every version; choose two and **Compare Versions**, or **Rollback** to an earlier one.
 
-Deleting a schema removes the user, the role, the service and the token it created. Every step is explained, with screenshots, in the [user manual](https://docs.didactika.org/en/plugins/local-servicemanager/). The reference of the YAML format is in [docs/schema_reference.md](docs/schema_reference.md) and, inside Moodle, in the **Documentation** menu of the dashboard.
+Deleting a schema removes the user, the role, the service and the token it created. Every step is explained, with screenshots, in the [user manual](https://docs.didactika.org/en/plugins/local-servicemanager/). The reference of the YAML format is in [docs/en/reference/yaml.md](docs/en/reference/yaml.md) and, inside Moodle, in the **Documentation** menu of the dashboard.
 
 ## Schema format
 
@@ -111,7 +111,7 @@ role:                                  # Optional: what the role of the service 
     - student
 ```
 
-A schema has up to four sections: **`meta`** (who the service is), **`requirements`** (plugins it needs and whether it may download or upload files), **`definition`** (the functions it exposes, extra capabilities and extra users) and **`role`** (where the role can be assigned, the capabilities it is kept from or forbidden, and the roles it may assign, override, switch to and see). You never list the capabilities each function needs: the plugin reads them from Moodle. The complete reference, with validation rules and naming patterns, is in **[docs/schema_reference.md](docs/schema_reference.md)**.
+A schema has up to four sections: **`meta`** (who the service is), **`requirements`** (plugins it needs and whether it may download or upload files), **`definition`** (the functions it exposes, extra capabilities and extra users) and **`role`** (where the role can be assigned, the capabilities it is kept from or forbidden, and the roles it may assign, override, switch to and see). You never list the capabilities each function needs: the plugin reads them from Moodle. Removing an address from `additional_users` later does not remove its authorisation: remove it in the **Authorised users** of the external service. The complete reference, with validation rules and naming patterns, is in **[docs/en/reference/yaml.md](docs/en/reference/yaml.md)**.
 
 ## Configuration
 
@@ -159,7 +159,7 @@ The plugin exposes its own REST API so that schemas can be managed from a pipeli
 | `local_servicemanager_update_schema` | write | Updates a schema with new YAML. |
 | `local_servicemanager_delete_schema` | write | Deletes a schema and everything it provisioned. |
 
-The interface of the plugin also calls `local_servicemanager_get_version`, `local_servicemanager_get_suggestions`, `local_servicemanager_set_enabled`, `local_servicemanager_rollback_schema` and `local_servicemanager_regenerate_token`, which are not part of the external service. Every function checks the capability of whoever calls it.
+The interface of the plugin also calls `local_servicemanager_get_version`, `local_servicemanager_get_suggestions`, `local_servicemanager_set_enabled`, `local_servicemanager_rollback_schema`, `local_servicemanager_regenerate_token` and `local_servicemanager_set_web_services`, which are not part of the external service. Every function checks the capability of whoever calls it.
 
 ```bash
 curl -X POST "https://yourmoodle.example.com/webservice/rest/server.php" \
@@ -180,7 +180,7 @@ php admin/tool/behat/cli/init.php
 php admin/tool/behat/cli/run.php --tags=@local_servicemanager
 ```
 
-The screenshots of the user manual are taken from the real interface by `tests/behat/manual.feature`; run it with `--tags=@servicemanager_manual` to refresh them.
+The screenshots of the user manual are taken from the real interface with the recipes of [`tests/docs`](tests/docs/README.md).
 
 ## Troubleshooting
 

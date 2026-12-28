@@ -1,64 +1,29 @@
 ---
 title: La página del esquema
-summary: Todo lo que un esquema es y ha creado, y su estado, en una sola página.
-order: 40
+summary: Todo lo que es un esquema, lo que ha creado y su estado, en una página.
+order: 20
 ---
 
-La página de un esquema es donde ve todo lo que el esquema es y ha creado, y donde cambia su estado sin salir de ella. Se abre desde el nombre o el ojo de un esquema en el [panel](page:guides/dashboard).
+Pulse el nombre de un esquema, o **Ver**, en el [panel](page:guides/dashboard).
 
-![Un esquema, con sus partes numeradas](asset:schema-marked.webp)
+![La página de un esquema, con sus partes numeradas](asset:es/schema-page.png)
 
-| # | Parte | Para qué sirve |
-|---|---|---|
-| 1 | [Información del esquema](#1-información-del-esquema) | La descripción, la versión, las fechas y si está habilitado. |
-| 2 | [Las acciones](#2-las-acciones) | Editar, historial, exportar, deshabilitar y eliminar, como iconos redondos. |
-| 3 | [Acceso y requisitos, y Rol](#3-acceso-y-requisitos) | Las listas: token, acceso a archivos, plugins, capacidades y el rol. |
-| 4 | [Funciones](#4-funciones) | Lo que el servicio puede llamar. |
+1. **Información del esquema**: descripción, versión, responsable, fechas y si está habilitado.
+2. Las acciones: editar, historial de versiones, exportar, deshabilitar o habilitar y eliminar. Sin `local/servicemanager:manage` solo se ofrece **Exportar**.
+3. **Funciones**: lo que puede llamar el servicio, con **Lectura** o **Escritura** y **Crítica** para las requeridas. Una función que este Moodle no tiene queda señalada.
+4. **Recursos creados**: el usuario de servicio, el rol y el servicio externo, cada uno con un enlace a su página en Moodle.
+5. La comprobación de estado: el último resultado y **Ver todas las comprobaciones de estado**.
+6. **Acceso y requisitos**: el token, el acceso a archivos, los plugins requeridos y las capacidades adicionales.
+7. **Rol**: dónde se puede asignar, qué se le impide o prohíbe y qué roles puede asignar, anular, adoptar y ver. Aparece cuando el esquema dice algo del rol.
 
-## 1. Información del esquema
+En **Acceso a archivos**, una etiqueta gris significa que el servicio **no** puede hacer lo que nombra, y una verde que sí. Pase el puntero por encima para leerlo.
 
-La columna principal, a la izquierda, tiene la información del esquema, sus funciones y lo que creó. Empieza con la descripción y, en una fila, la versión, cuándo se creó y se modificó por última vez y si está habilitado (y el responsable, si el esquema lo tiene).
+Una lista larga de etiquetas muestra las primeras y un botón `+N` que las abre todas.
 
-## 2. Las acciones
+## Las capacidades de una función
 
-A la derecha del título de **Información del esquema** están las acciones, como iconos redondos:
+Pulse el botón con el número de capacidades de una función para ver las que debe tener quien la llame.
 
-| Icono | Qué hace |
-|---|---|
-| Lápiz | **Editar**: el [formulario](page:guides/edit-a-schema), ya relleno. |
-| Reloj | **Historial de versiones**: el [historial](page:guides/versions-and-comparison). |
-| Descarga | **Exportar** este esquema como un archivo YAML. |
-| Interruptor | **Deshabilitar** o **Habilitar**. Un esquema deshabilitado suspende su usuario de servicio y su servicio. La página cambia donde está y lo dice con un mensaje; no se recarga. |
-| Papelera | **Eliminar**: quita el esquema y todo lo que creó. Pide confirmación en una ventana. |
+![La ventana con las capacidades de una función](asset:es/schema-capabilities.png)
 
-## 3. Acceso y requisitos
-
-La columna de la derecha tiene el acceso y el rol: lo que son listas.
-
-El **Token** (activo o ninguno) con un botón que crea uno, o uno nuevo. Una ventana pide confirmación, el token aparece allí mismo, pequeño, con un botón para copiarlo, y se muestra una sola vez; un token nuevo hace que el anterior deje de funcionar. Después el **Acceso a archivos** (descarga y subida), los **Plugins requeridos** (con un aviso para el que no está instalado) y las **Capacidades adicionales**, como etiquetas. Cuando hay más de ocho, se muestran las primeras y un botón `+N` abre todas en una ventana con desplazamiento y búsqueda.
-
-### Rol
-
-Cuando el esquema dice lo que puede hacer el rol, una tarjeta lista, cada cosa en su propio bloque con cuántas hay, dónde puede asignarse el rol y qué roles puede asignar, anular, cambiar y ver, y de qué capacidades se le priva o se le prohíben. Una lista larga muestra las primeras etiquetas y un botón `+N` que abre todas.
-
-![Un esquema con un rol](asset:schema-role.webp)
-
-## 4. Funciones
-
-Cada función tiene un icono (una pluma para las que escriben, un ojo para las que leen), su nombre, **Lectura** o **Escritura**, **Crítica** si el esquema la necesita, lo que Moodle dice que hace, y una insignia si este Moodle no la tiene. Con ocho funciones o más, aparece un cuadro de búsqueda sobre la lista.
-
-Pulse **N capacidades** para ver, en una ventana, las capacidades que debe tener quien llame a la función. La ventana tiene un título fijo y un pie fijo, y la lista se desplaza entre ambos.
-
-![Las capacidades de una función](asset:schema-capabilities.webp)
-
-## Recursos aprovisionados
-
-A la izquierda, bajo las funciones: el **usuario del servicio**, el **rol del servicio** y el **servicio externo**, cada uno con un enlace a su página en Moodle, su nombre y su identificador. Los identificadores (en todo el plugin) se muestran en una etiqueta pequeña con un icono de huella.
-
-## Comprobación de salud
-
-El registro de las comprobaciones de salud programadas (véase [permisos, ajustes y comprobación de salud](page:reference/settings)), que puede filtrar por estado.
-
-## Ventanas
-
-Las preguntas (eliminar, crear un token, deshacer) y las listas largas se abren en una ventana sobre la página. Se cierra con la cruz redonda de arriba a la derecha, con su botón o con **Esc**. Su título y sus botones se quedan en su sitio, y lo que hay entre ellos se desplaza. Una pregunta nombra de qué trata y su botón principal dice lo que hará.
+Cierre la ventana con su aspa, su botón o **Esc**.

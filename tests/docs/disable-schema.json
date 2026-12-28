@@ -1,0 +1,44 @@
+{
+  "name": "disable-schema",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Library catalogue\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": [
+    "[data-region=details]"
+  ],
+  "padding": {
+    "top": 36,
+    "right": 16,
+    "bottom": 12,
+    "left": 16
+  },
+  "callouts": [
+    {
+      "selector": "[data-action=toggle-schema]",
+      "side": "top",
+      "frame": false
+    },
+    {
+      "selector": "[data-region=details] a[href*=\"delete.php\"], [data-region=details] [data-action=delete] >> nth=0",
+      "side": "top",
+      "frame": false
+    }
+  ]
+}

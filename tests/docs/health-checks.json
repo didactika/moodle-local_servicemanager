@@ -1,0 +1,56 @@
+{
+  "name": "health-checks",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Progress reports\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=health] a[href*=\"health.php\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=health-table]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": [
+    "#page-header",
+    ".lsm header",
+    "[data-region=health-table]",
+    "[data-region=pager]"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-region=health-filters]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=health-table]",
+      "side": "left"
+    }
+  ],
+  "padding": {
+    "top": 16,
+    "right": 16,
+    "bottom": 16,
+    "left": 44
+  }
+}

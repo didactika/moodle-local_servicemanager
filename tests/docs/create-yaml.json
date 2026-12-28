@@ -1,0 +1,50 @@
+{
+  "name": "create-yaml",
+  "path": "/local/servicemanager/pages/create.php?mode=yaml&lang={lang}",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_yamlcontent",
+      "value": "meta:\n  id: \"sv.timetable\"\n  name: \"Timetable export\"\ndefinition:\n  functions:\n    - core_course_get_courses\n    - name: core_calendar_get_calendar_events\n      critical: false\n"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    ".nav-tabs, .lsm nav >> nth=0",
+    "#id_yamlcontent",
+    "#id_submitbutton",
+    "#id_generatetoken"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_yamlcontent",
+      "side": "left"
+    },
+    {
+      "selector": "#id_generatetoken",
+      "side": "right"
+    },
+    {
+      "selector": "#id_submitbutton",
+      "side": "bottom"
+    }
+  ],
+  "padding": {
+    "top": 12,
+    "right": 40,
+    "bottom": 40,
+    "left": 40
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 1400
+  }
+}

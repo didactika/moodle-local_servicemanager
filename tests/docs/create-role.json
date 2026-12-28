@@ -1,0 +1,45 @@
+{
+  "name": "create-role",
+  "path": "/local/servicemanager/pages/create.php?mode=guided&lang={lang}",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 2200
+  },
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#id_roleheader [data-toggle=collapse], [aria-controls=id_roleheadercontainer] >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#fitem_id_contextlevels"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#id_roleheader"
+  ],
+  "padding": 8,
+  "callouts": [
+    {
+      "selector": "#fitem_id_contextlevels input[type=text]",
+      "side": "right"
+    },
+    {
+      "selector": "#fitem_id_allow_assign input[type=text]",
+      "side": "right"
+    },
+    {
+      "selector": "#fitem_id_prohibit input[type=text]",
+      "side": "right"
+    }
+  ]
+}

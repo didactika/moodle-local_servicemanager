@@ -6,18 +6,13 @@ order: 10
 
 ## Requirements
 
-| Moodle | Branch | Releases |
-|---|---|---|
-| 4.0 to 5.2 | `MOODLE_400_STABLE` | `X.Y.Z-m400` |
-| 5.3 | `main` | `X.Y.Z-m503` |
-
-Both lines look the same and do the same. The 5.3 line follows the colour modes of Moodle, including the dark one.
+This page is for Moodle 4.0 to 5.2, which use the releases that end in `-m400` and need PHP 7.4 or later. For Moodle 5.3 see [compatibility](page:reference/compatibility).
 
 ## Install
 
-Download the ZIP of the release that matches your Moodle, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts. The plugin can also be installed from the Moodle plugins directory.
+Download the ZIP of a `-m400` release, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
 
-To install from Git, put the plugin in `local/servicemanager` (in `public/local/servicemanager` on Moodle 5.3, which serves its code from the `public` folder) and run:
+To install from Git, put the branch `MOODLE_400_STABLE` in `local/servicemanager` (in `public/local/servicemanager` from Moodle 5.1, which serves its code from the `public` folder) and run:
 
 ```bash
 php admin/cli/upgrade.php
@@ -25,10 +20,7 @@ php admin/cli/upgrade.php
 
 ## Who can use it
 
-| Capability | Who has it by default | What it allows |
-|---|---|---|
-| `local/servicemanager:view` | Managers | See the dashboard, the schemas, their history and the comparison. |
-| `local/servicemanager:manage` | Managers | Create, edit, enable, disable, delete and import schemas, make tokens and roll back. |
+Creating and changing schemas needs `local/servicemanager:manage`, which only the site administrators have by default. Looking at them needs `local/servicemanager:view`, which managers have. See [permissions](page:reference/permissions).
 
 The next step is the [quick start](page:getting-started/quick-start).
 
@@ -38,4 +30,4 @@ After you update the code, open **Site administration > Notifications** (or run 
 
 ## Uninstall
 
-Uninstalling the plugin deletes every schema first, and with each one its service user, role, service and token.
+Uninstalling the plugin deletes every schema first, and with each one its service user, role, service and token. Consumers that call Moodle with those tokens stop working. [Export the schemas](page:guides/administrators/import-and-export) before, if you may need them again.

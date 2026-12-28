@@ -1,0 +1,42 @@
+{
+  "name": "dashboard-filters",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-menu=status] [data-menu-toggle]"
+    },
+    {
+      "action": "pause",
+      "ms": 600
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": [
+    "[data-region=filters]",
+    "[data-menu=status] .dropdown-menu",
+    "[data-region=schema-table]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  },
+  "callouts": [
+    {
+      "selector": "[data-menu=status] .dropdown-menu",
+      "side": "right",
+      "frame": false
+    }
+  ],
+  "padding": {
+    "top": 4,
+    "right": 16,
+    "bottom": 16,
+    "left": 16
+  }
+}

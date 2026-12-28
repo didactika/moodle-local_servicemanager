@@ -1,0 +1,39 @@
+{
+  "name": "schema-capabilities",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row] a:has-text(\"Admissions CRM\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=details]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=show-capabilities] >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .modal-body"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "pause",
+      "ms": 600
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": ".modal.show .modal-content"
+}

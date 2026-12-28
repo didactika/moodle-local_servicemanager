@@ -1,0 +1,49 @@
+{
+  "name": "edit-form",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row]:has-text(\"sv.library\") a[href*=\"create.php\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_schemaid"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1600
+  },
+  "crop": [
+    ".nav-tabs, .lsm nav >> nth=0",
+    "#id_schemaid",
+    "#fitem_id_version",
+    "#fitem_id_functions"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_schemaid",
+      "side": "right"
+    },
+    {
+      "selector": "#fitem_id_functions .form-autocomplete-selection",
+      "side": "right"
+    }
+  ],
+  "padding": {
+    "top": 12,
+    "right": 40,
+    "bottom": 12,
+    "left": 40
+  }
+}

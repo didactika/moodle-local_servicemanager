@@ -1,65 +1,50 @@
 ---
 title: Versiones y comparación
-summary: El historial, el YAML de cada versión, la comparación y el camino de vuelta.
-order: 50
+summary: El historial, la comparación de dos versiones y la vuelta atrás.
+order: 30
 ---
 
-Cada vez que cambia la definición de un esquema, el plugin conserva la versión. **Historial de versiones**, desde el reloj del panel o de la página del esquema, las lista.
+El plugin guarda una versión cada vez que cambia la definición de un esquema. **Historial de versiones**, desde el panel o la página del esquema, las enumera. Necesita `local/servicemanager:manage`.
 
-![El historial, con sus partes numeradas](asset:history-marked.webp)
+![El historial de un esquema, con sus partes numeradas](asset:es/history.png)
 
-| # | Parte |
-|---|---|
-| 1 | Búsqueda, por versión, usuario, fecha o motivo. |
-| 2 | **Fecha**: el menú que limita el historial a un periodo. |
-| 3 | Una versión: márquela para compararla. |
-| 4 | Lo que puede hacer con una versión. |
-
-## La lista
-
-Cada versión es una fila de una tabla: su número, **Actual** si es la que tiene ahora el esquema, quién la hizo y cuándo, y por qué. La búsqueda, el menú de la fecha y el paginador funcionan como en el panel. Aquí no hay botón de editar: para cambiar el esquema, edítelo desde el [panel](page:guides/dashboard) o su [página](page:guides/schema-page). Al final de cada fila hay botones redondos:
-
-- el icono de código abre su YAML en una ventana, cargado cuando lo pide;
-- el ojo abre la página del esquema tal como era en esa versión;
-- la flecha que vuelve atrás (**Deshacer hasta aquí**) devuelve el esquema a esa versión; no se ofrece para la actual. Abre una ventana que pide confirmación, y el historial cambia donde está: la versión actual se desplaza, el estado que se deja se conserva como copia de seguridad si no estaba ya en el historial, y un mensaje lo dice. La página no se recarga.
-
-![La ventana que pregunta antes de deshacer](asset:history-rollback.webp)
+1. Buscar por versión.
+2. **Fecha** limita el historial a un periodo.
+3. Marque una versión para compararla.
+4. Las acciones de una versión: ver su YAML, ver el esquema como era y **Revertir**.
 
 ## Comparar dos versiones
 
-Marque dos versiones («Elegir versión …»). No flota nada en la pantalla hasta que marca una; entonces aparece una barra en la parte inferior con cuántas hay elegidas, una cruz para borrar la selección y el botón **Comparar versiones**, que está disponible solo cuando hay dos elegidas. Marcar una tercera muestra un aviso.
+![Dos versiones marcadas y la barra que las compara](asset:es/history-choose.png)
 
-![Dos versiones elegidas](asset:history-compare.webp)
+1. Marque dos versiones.
+2. Pulse **Comparar versiones** en la barra inferior.
 
-La comparación tiene tres partes:
+![La comparación de dos versiones](asset:es/compare.png)
 
-![La comparación, con sus partes numeradas](asset:compare-marked.webp)
+1. **Qué cambió** dice los cambios en términos del esquema: verde para lo añadido, rojo para lo quitado y amarillo para lo modificado. Pulse su título para plegarlo.
+2. **Lado a lado** o **Unificada**, y **Solo los cambios**, que pliega las líneas que no cambiaron.
+3. Las líneas de las dos versiones, con un fondo bajo lo que cambió.
+4. Las flechas de la barra van de un cambio al siguiente.
 
-| # | Parte | Para qué sirve |
-|---|---|---|
-| 1 | **Qué cambió** | Los cambios dichos en términos del esquema y no de líneas. Es una tarjeta que se pliega: pulse su título para ocultarla o mostrarla. Cada cambio es una etiqueta pequeña con el color de lo que hizo: verde para lo añadido, rojo para lo quitado y amarillo para lo cambiado, con el valor antiguo tachado y el nuevo al lado. Están agrupados por área: campos, funciones, capacidades, usuarios, plugins, acceso a archivos y rol. |
-| 2 | Las herramientas | **Lado a lado** o **Unificada** cambia cómo se disponen las líneas. **Solo los cambios** (activado por defecto) pliega las líneas que no cambiaron, dejando dos alrededor de cada diferencia; pulse un pliegue para abrirlo. |
-| 3 | Las líneas | Las dos versiones, con un tinte bajo lo que cambió. |
-| 4 | La barra de cambios | Una barra en la parte inferior de la pantalla recorre los cambios. |
+## Revertir
 
-## Recorrer los cambios
+Pulse **Revertir**, la flecha circular, en una versión anterior.
 
-La barra de la parte inferior de la pantalla tiene dos flechas, arriba y abajo, y entre ellas en qué cambio está (*Cambio 3 de 12*) y dónde está (*Línea 14 · Añadida*). La flecha hacia abajo va al siguiente cambio y la flecha hacia arriba al anterior; después del último vuelve a empezar desde el primero. Antes de pulsar ninguna, dice cuántos hay. Solo aparece cuando las dos versiones difieren.
+![La ventana que pregunta antes de revertir](asset:es/rollback.png)
 
-![La barra que recorre los cambios](asset:compare-next.webp)
+1. Pulse **Revertir** para confirmar.
 
-## De dónde sale el número de versión
+El rol, el servicio y las funciones se ajustan a esa versión. Si el estado que deja no está en el historial, se guarda antes con el motivo **Copia de seguridad antes de revertir**. Es la única forma de que un esquema vuelva a un número de versión inferior.
 
-No tiene que escribir ninguno. El plugin mantiene los números subiendo para que un cambio nunca se rechace por no subir la versión:
+## De dónde sale un número de versión
 
-| Lo que hizo | La versión que se guarda |
+| Qué hizo | La versión que se guarda |
 |---|---|
-| Creó un esquema y dejó la versión vacía | **1.0.0**, siempre. |
-| Cambió la definición y dejó la versión vacía | La más alta que ha tenido el esquema, con **1 sumado al último número** (1.0.3 pasa a 1.0.4). |
-| Cambió la definición y escribió una versión que ya se usó, o una más baja | Lo mismo: la más alta, más 1 en el último número. La página le dice cuál usó. |
+| Creó un esquema y dejó la versión vacía | 1.0.0 |
+| Cambió la definición y dejó la versión vacía | La más alta que ha tenido el esquema, con 1 sumado a su último número (1.0.3 pasa a 1.0.4). |
+| Cambió la definición y escribió una versión ya usada, o una inferior | La misma. La página le dice cuál usó. |
 | Escribió una versión más alta que todas | La que escribió. |
-| Cambió solo el nombre, el responsable o la descripción | La versión se queda. |
+| Cambió solo el nombre, el responsable o la descripción | La versión se mantiene y no se añade ninguna fila al historial. |
 
-## Deshacer
-
-**Deshacer hasta aquí** devuelve el esquema a una versión anterior: el usuario, el rol, el servicio y las funciones se ponen al día con ella. Si el estado que deja no está aún en el historial, se conserva allí antes con el motivo *Copia de seguridad antes de deshacer*, de modo que no se pierde nada; el propio retroceso no añade una fila. Es la única forma en que un esquema puede volver a un número de versión más bajo.
+El plugin conserva las últimas 10 versiones de cada esquema, salvo que lo cambie en los [ajustes](page:reference/settings).

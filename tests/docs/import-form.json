@@ -1,0 +1,35 @@
+{
+  "name": "import-form",
+  "path": "/local/servicemanager/pages/import.php?lang={lang}",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1200
+  },
+  "crop": [
+    "#region-main h2, #page-header h1, #region-main header",
+    "#region-main form.mform"
+  ],
+  "padding": 32,
+  "callouts": [
+    {
+      "selector": "#fitem_id_importfile .filepicker-container, #fitem_id_importfile .filemanager, #fitem_id_importfile .fp-btn-choose >> nth=0",
+      "side": "left"
+    },
+    {
+      "selector": "#id_conflict_action",
+      "side": "right"
+    },
+    {
+      "selector": "#id_submitbutton",
+      "side": "bottom"
+    }
+  ]
+}

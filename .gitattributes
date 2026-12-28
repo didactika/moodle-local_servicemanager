@@ -9,6 +9,7 @@
 * text=auto eol=lf
 amd/build/** linguist-generated=true
 /docs export-ignore
+/tests/docs export-ignore
 /rup.config.json export-ignore
 
 # Translations: they are kept in the repository, but they are not part of the release package, so a change in them never needs a new version.

@@ -1,31 +1,31 @@
 ---
-title: Permisos, ajustes y comprobación de salud
-summary: Quién puede ver y cambiar esquemas, cada ajuste y las comprobaciones programadas.
+title: Ajustes y tareas programadas
+summary: Cada ajuste, su valor por defecto y lo que se ejecuta de forma programada.
 order: 20
 ---
 
-## Permisos
+**Administración del sitio > Servidor > Gestor de servicios web > Ajustes**, para los administradores del sitio.
 
-| Capacidad | Quién la tiene por defecto | Qué permite |
+![Los ajustes del plugin](asset:es/settings.png)
+
+| Ajuste | Nombre | Por defecto | Qué hace |
+|---|---|---|---|
+| **Correos de notificación** | `notification_emails` | vacío | Direcciones separadas por comas que reciben el informe de estado, tengan o no cuenta en el sitio. |
+| **Notificar también a los administradores del sitio** | `notify_admins` | activado | Envía el informe también a los administradores. |
+| **Nivel de notificación** | `notification_level` | Advertencia | **Todos (incluido el estado correcto)** envía un informe tras cada ejecución. **Advertencia** y **Crítico** lo envían cuando un esquema no está correcto. |
+| **Habilitar comprobación de estado** | `healthcheck_enabled` | activado | Desactivado, no se comprueba ningún esquema ni se envía informe. |
+| **Habilitar limpieza de registros** | `cleanup_enabled` | activado | Elimina los registros antiguos de comprobación. |
+| **Retención de registros (días)** | `cleanup_retention_days` | 30 | Cuánto se conserva un registro de comprobación. |
+| **Habilitar retención de versiones** | `version_retention_enabled` | activado | Elimina las versiones más antiguas de cada esquema. |
+| **Máximo de versiones por esquema** | `version_retention_max` | 10 | Cuántas versiones de cada esquema se conservan. |
+
+## Tareas programadas
+
+En **Administración del sitio > Servidor > Tareas programadas**. Las horas por defecto son:
+
+| Tarea | Cuándo | Qué hace |
 |---|---|---|
-| `local/servicemanager:view` | Gestores | Ver el panel, los esquemas, su historial y la comparación. |
-| `local/servicemanager:manage` | Gestores | Crear, editar, habilitar, deshabilitar, eliminar e importar esquemas, crear tokens y deshacer versiones. |
-
-Los botones que cambian algo no aparecen para quien solo puede ver.
-
-## Ajustes
-
-Están en **Administración del sitio → Servidor → Web Service Manager → Ajustes**.
-
-| Ajuste | Qué hace |
-|---|---|
-| **Correos de notificación** | Direcciones (separadas por comas) que reciben el informe de la comprobación de salud. |
-| **Notificar también a los administradores del sitio** | Lo envía también a los administradores. |
-| **Nivel de notificación** | El estado menos grave que envía una notificación: todos, aviso o crítico. |
-| **Habilitar la comprobación de salud** | Ejecuta la comprobación de salud programada de los esquemas. |
-| **Habilitar la limpieza** y **Retención de registros (días)** | Eliminan los registros de las comprobaciones de salud más antiguos que los días indicados (30 por defecto). |
-| **Habilitar la retención de versiones** y **Máximo de versiones por esquema** | Conservan solo las últimas versiones de cada esquema en el historial, eliminando primero las más antiguas. |
-
-## La comprobación de salud
-
-Una tarea programada recorre todos los esquemas y comprueba que lo que aprovisionaron sigue ahí y funciona: las funciones (y si este Moodle sigue teniéndolas), el usuario del servicio, el servicio y el token. Cada esquema queda como **Correcto**, **Con avisos** (falta algo que no es crítico) o **Crítico** (falta algo que necesita), y el resultado se escribe en el registro de su página. Las tareas del plugin (la comprobación de salud, la validación, la limpieza de registros y la limpieza de versiones) están en **Administración del sitio → Servidor → Tareas programadas**.
+| Comprobación de estado de los esquemas de servicio (`\local_servicemanager\task\health_check`) | Cada día a las 07:00 | [Comprueba cada esquema habilitado](page:guides/health-checks) y envía el informe. |
+| Validación programada de esquemas (`\local_servicemanager\task\scheduled_validation_task`) | Cada día a las 03:00 | Escribe lo que encuentra en el registro de la tarea. |
+| Limpiar versiones antiguas de esquemas (`\local_servicemanager\task\version_cleanup_task`) | Cada día a las 02:00 | Aplica la retención de versiones. |
+| Limpieza de registros de esquemas de servicio (`\local_servicemanager\task\cleanup_logs`) | Cada minuto | Aplica la retención de los registros de comprobación. |

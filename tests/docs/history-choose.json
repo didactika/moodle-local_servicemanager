@@ -1,0 +1,59 @@
+{
+  "name": "history-choose",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=schema-row]:has-text(\"sv.admissions\") a[href*=\"history.php\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=versions]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=version-check] >> nth=2"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=version-check] >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=compare-bar]"
+    },
+    {
+      "action": "pause",
+      "ms": 600
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": [
+    "[data-region=versions]",
+    "[data-region=compare-bar]"
+  ],
+  "padding": {
+    "top": 0,
+    "right": 16,
+    "bottom": 16,
+    "left": 44
+  },
+  "callouts": [
+    {
+      "selector": "[data-region=version-check] >> nth=2",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=compare-bar] button[type=submit]",
+      "side": "top"
+    }
+  ]
+}

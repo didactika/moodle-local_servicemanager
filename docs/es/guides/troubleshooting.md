@@ -1,41 +1,49 @@
 ---
 title: Solución de problemas
-summary: Qué comprobar, error por error.
+summary: Qué revisar, error por error.
 order: 90
 ---
 
-## Los campos que sugieren al escribir fallan con «invalidrecord»
+## No aparece el menú del plugin
 
-El error menciona `local_servicemanager_get_suggestions` en `external_functions`. El plugin se actualizó sin ejecutar la actualización, así que Moodle no conoce sus nuevas funciones de servicio web. Abra **Administración del sitio → Notificaciones**, o ejecute `php admin/cli/upgrade.php`.
+**Administración del sitio > Servidor > Gestor de servicios web** se muestra a quien puede cambiar la configuración del sitio. Los demás con `local/servicemanager:view` abren el panel en `/local/servicemanager/pages/dashboard.php`.
 
-## «Servicios web: Deshabilitados» en el panel
+## Los campos que sugieren mientras escribe fallan con «invalidrecord»
 
-Los servicios web del sitio están apagados. Actívelos en **Administración del sitio → Servidor → Servicios web → Resumen**. Si el panel dice **Aviso**, están activos pero no hay ningún protocolo activo.
+El error menciona `local_servicemanager_get_suggestions` en `external_functions`. El plugin se actualizó sin ejecutar la actualización, así que Moodle no conoce sus nuevas funciones de servicio web. Abra **Administración del sitio > Notificaciones** o ejecute `php admin/cli/upgrade.php`.
 
-## El esquema se creó, con avisos
+## «Servicios web: Deshabilitado» o «No hay protocolos habilitados»
 
-Un **Aviso** no es un error. Los habituales son una función que este Moodle no tiene (un plugin que no está instalado) y una capacidad que no conoce. El esquema funciona con lo que existe; instale el plugin y el aviso desaparece en la siguiente comprobación de salud.
+Habilítelos desde el panel, como en el [inicio rápido](page:getting-started/quick-start), o en **Administración del sitio > Servidor > Servicios web > Información general**.
 
-## «Ya existe un esquema con el ID …» o «con el nombre …»
+## El esquema se creó con advertencias
 
-El ID y el nombre de un esquema son únicos. Cuando edita un esquema, su propio ID y su propio nombre no son un conflicto.
+Una advertencia no es un error. Las habituales son una función que este Moodle no tiene (un plugin sin instalar), una capacidad que no conoce y una dirección de `additional_users` que no es de ninguna cuenta. El esquema funciona con lo que existe.
 
-## «No se permite cambiar el ID del esquema»
+## «Ya existe un esquema con el ID ...» o «con el nombre ...»
 
-El ID de un esquema no puede cambiar. Cree un esquema nuevo con el nuevo ID y elimine el antiguo.
+El ID y el nombre de un esquema son únicos.
+
+## La importación con «Renombrar» falla porque el nombre ya existe
+
+**Renombrar** añade `.imported` al ID y deja el nombre como está en el archivo. Cambie `meta.name` en el archivo e impórtelo de nuevo.
+
+## El esquema importado no tiene token
+
+Importar no crea tokens. Abra cada esquema y [cree uno](page:guides/administrators/replace-a-token).
 
 ## La versión no es la que escribí
 
-Cuando cambia la definición de un esquema y la versión está vacía, ya se usó o es más baja que alguna que el esquema ha tenido, el plugin guarda la siguiente (el último número más 1) y lo dice en un mensaje en la parte superior de la página. No es un error: escriba usted una versión más alta si quiere una concreta. Véase [versiones y comparación](page:guides/versions-and-comparison#de-dónde-sale-el-número-de-versión).
+Cuando cambia la definición y la versión está vacía, ya se usó o es inferior a una que ha tenido el esquema, el plugin guarda la siguiente y lo dice. Consulte [de dónde sale un número de versión](page:guides/versions-and-comparison#de-dónde-sale-un-número-de-versión).
 
 ## El token no funciona
 
-Un token se muestra una sola vez. Si se perdió, o generó uno nuevo, el antiguo ya no funciona: pulse el icono de llave o de recarga en **Acceso y requisitos** de la página del esquema. Compruebe también que el esquema está habilitado: un esquema deshabilitado suspende su usuario.
+Un token nuevo anula el anterior. Compruebe también que los servicios web y el protocolo están habilitados, y que el esquema está habilitado: un esquema deshabilitado suspende a su usuario.
 
-## Una función devuelve «excepción de control de acceso»
+## Una función devuelve «access control exception»
 
-El rol tiene solo las capacidades que necesitan las funciones. Pulse **N capacidades** en la función para verlas, y añada lo que falte en **Capacidades adicionales**. Para las funciones que asignan, anulan, cambian o ven roles, el rol necesita además la [sección `role`](page:reference/yaml#role-opcional).
+El rol tiene las capacidades que declaran las funciones. Pulse el botón de capacidades de la función para verlas y añada la que falte en **Capacidades adicionales**. Para las funciones que asignan, anulan, adoptan o ven roles, el rol necesita además la [sección `role`](page:reference/yaml#role-opcional).
 
-## La importación no acepta un archivo
+## Una persona que quité del esquema sigue pudiendo usar el servicio
 
-Acepta `.yaml`, `.yml` y `.zip`. Un ZIP debe tener los archivos YAML dentro, no una carpeta de ellos anidada más de una vez.
+Quitar una dirección de `additional_users` no retira la autorización. Quite a la persona en **Administración del sitio > Servidor > Servicios web > Servicios externos > Usuarios autorizados**.

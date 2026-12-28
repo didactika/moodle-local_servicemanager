@@ -1,0 +1,11 @@
+{
+  "baseUrl": "http://localhost:8400",
+  "session": {
+    "username": "svadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  }
+}

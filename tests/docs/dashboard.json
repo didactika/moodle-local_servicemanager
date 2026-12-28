@@ -1,0 +1,50 @@
+{
+  "name": "dashboard",
+  "path": "/local/servicemanager/pages/dashboard.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "crop": [
+    ".lsm header .d-flex.flex-wrap.gap-2",
+    "[data-region=summary]",
+    "[data-region=schema-table]",
+    "[data-region=pagination]"
+  ],
+  "callouts": [
+    {
+      "selector": ".lsm header .d-flex.flex-wrap.gap-2 >> nth=-1",
+      "side": "right"
+    },
+    {
+      "selector": "[data-region=summary] .card-body > :first-child",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=ws-status]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=filters]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=schema-table] tbody",
+      "side": "left"
+    }
+  ],
+  "padding": {
+    "top": 8,
+    "right": 36,
+    "bottom": 16,
+    "left": 44
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}
