@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Reader" as actor1
+actor "Maintainer" as actor2
+
+package "Exchange" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ExportSchemasView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ExchangeFileController" as ExchangeFileController
+    control "SchemaController" as SchemaController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "ExchangeFile" as ExchangeFile
+  }
+}
+
+actor1 -down-> view : 1: chooses what to export
+actor2 -down-> view : 2: chooses several schemas
+view -down-> ExchangeFileController : 3: exportSchemas(schemas)
+ExchangeFileController -right-> SchemaController : 4: findSchemas(ids)
+SchemaController -down-> Schema : 5: find(ids)
+ExchangeFileController -down-> ExchangeFile : 6: create(schemas)
+
+@enduml

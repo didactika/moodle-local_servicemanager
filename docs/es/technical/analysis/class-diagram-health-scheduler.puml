@@ -1,0 +1,53 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 20
+skinparam ranksep 90
+top to bottom direction
+
+package "Estado" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary Scheduler
+  }
+  rectangle "Control" <<controlLayer>> {
+    control CheckHealthController
+    control SchemaController
+    control WebServiceFunctionController
+    control ExternalServiceController
+    control DeleteOldChecksController
+    control ValidateSchemasController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity SiteSettings
+    entity Schema
+    entity WebServiceFunction
+    entity ServiceUser
+    entity ExternalService
+    entity Token
+    entity HealthLog
+  }
+}
+
+Scheduler -down-> CheckHealthController
+CheckHealthController -down-> SiteSettings
+CheckHealthController -down-> SchemaController
+SchemaController -down-> Schema
+CheckHealthController -down-> WebServiceFunctionController
+WebServiceFunctionController -down-> WebServiceFunction
+CheckHealthController -down-> ExternalServiceController
+ExternalServiceController -down-> ServiceUser
+ExternalServiceController -down-> ExternalService
+ExternalServiceController -down-> Token
+CheckHealthController -down-> HealthLog
+Scheduler -down-> DeleteOldChecksController
+DeleteOldChecksController -down-> SiteSettings
+DeleteOldChecksController -down-> HealthLog
+Scheduler -down-> ValidateSchemasController
+ValidateSchemasController -down-> Schema
+ValidateSchemasController -right-> WebServiceFunctionController
+
+legend
+  No dibujadas: las clases de otros paquetes, ni las de la vista anterior
+end legend
+
+@enduml

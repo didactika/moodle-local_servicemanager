@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Sistema" as A
+participant "scheduled_validation_task" as task
+participant "validator" as validator
+database "local_servicemanager_schemas" as db
+
+A -> task : 03:00
+task -> db : todos los esquemas
+loop cada esquema
+  task -> validator : validate_content(yaml, id)
+  alt válido
+    task --> A : OK
+  else A1 errores
+    task --> A : ERROR
+  else A2 solo advertencias
+    task --> A : WARNING
+  end
+end
+
+@enduml

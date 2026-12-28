@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Lector" as A
+actor "Integración" as B
+participant "view.php" as page
+participant "schema_page" as data
+participant "schema.js" as js
+participant "get_schema" as ws
+database "tablas" as db
+
+A -> page : id
+page -> db : lee el esquema
+opt A1 no encontrado
+  page --> A : el panel, con un aviso
+end
+page -> data : for_schema(schema, token)
+data -> db : última comprobación y recuentos
+data --> js : lo que muestra (A2)
+A -> js : abre las capacidades
+js --> A : una ventana con la lista
+B -> ws : id
+ws -> db : lee el esquema
+ws --> B : datos y YAML
+
+@enduml

@@ -1,57 +1,72 @@
 @startuml
 !theme plain
+hide empty members
 hide circle
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 70
 top to bottom direction
 
 entity "local_servicemanager_schemas" as schemas {
   * id : int <<PK>>
   --
-  schema_id : char(100)
-  name : char(255)
+  * schema_id : char(100) <<UK>>
+  * name : char(255)
   description : text
-  version : char(50)
+  * version : char(50)
   maintainer : char(255)
-  yaml_content : text
-  yaml_hash : char(64)
-  enabled : int(1)
-  status : char(20)
+  * yaml_content : text
+  * yaml_hash : char(64)
+  * enabled : int(1)
+  * status : char(20)
   userid : int
   roleid : int
   serviceid : int
   tokenid : int
-  timecreated : int
-  timemodified : int
+  * timecreated : int
+  * timemodified : int
 }
 
 entity "local_servicemanager_history" as history {
   * id : int <<PK>>
   --
   * schemaid : int <<FK>>
-  version : char(50)
-  yaml_content : text
-  yaml_hash : char(64)
+  * version : char(50)
+  * yaml_content : text
+  * yaml_hash : char(64)
   change_reason : char(255)
-  changedby : int
-  timecreated : int
+  * changedby : int <<FK user>>
+  * timecreated : int
 }
 
 entity "local_servicemanager_logs" as logs {
   * id : int <<PK>>
   --
   * schemaid : int <<FK>>
-  status : char(20)
+  * status : char(20)
   message : text
-  details : text
-  timecreated : int
+  details : text (JSON)
+  * timecreated : int
 }
 
-schemas ||--o{ history : schemaid
-schemas ||--o{ logs : schemaid
+entity "user (of Moodle)" as user {
+  * id : int <<PK>>
+}
+entity "role (of Moodle)" as role {
+  * id : int <<PK>>
+}
+entity "external_services (of Moodle)" as services {
+  * id : int <<PK>>
+}
+entity "external_tokens (of Moodle)" as tokens {
+  * id : int <<PK>>
+}
 
-note bottom of schemas
-  userid, roleid, serviceid and tokenid point at the user, the role,
-  the external service and the token of Moodle that the schema created.
-end note
+schemas ||-right-o{ history : keeps
+schemas ||-left-o{ logs : is checked in
+schemas |o-down-o| user : userid
+schemas |o-down-o| role : roleid
+schemas |o-down-o| services : serviceid
+schemas |o-down-o| tokens : tokenid
 
 @enduml

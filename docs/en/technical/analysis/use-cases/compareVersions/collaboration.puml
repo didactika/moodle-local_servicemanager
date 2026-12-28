@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Maintainer" as actor1
+
+package "Versions" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CompareVersionsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaVersionController" as SchemaVersionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SchemaVersion" as SchemaVersion
+  }
+}
+
+actor1 -down-> view : 1: chooses two versions
+view -down-> SchemaVersionController : 2: compareVersions(first, second)
+SchemaVersionController -down-> SchemaVersion : 3: find(id)
+SchemaVersionController -down-> SchemaVersion : 4: summariseChanges(first, second)
+SchemaVersionController -down-> SchemaVersion : 5: compareLines(first, second)
+
+@enduml

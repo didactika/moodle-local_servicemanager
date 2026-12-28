@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Responsable" as actor1
+
+package "Versiones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenVersionsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaVersionController" as SchemaVersionController
+    control "SchemaController" as SchemaController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "SchemaVersion" as SchemaVersion
+  }
+}
+
+actor1 -down-> view : 1: abre y busca
+view -down-> SchemaController : 2: findSchema(id)
+SchemaController -down-> Schema : 3: find(id)
+view -down-> SchemaVersionController : 4: listVersions(schema)
+SchemaVersionController -down-> SchemaVersion : 5: findBySchema(schema)
+view -down-> SchemaVersionController : 6: readYaml(version)
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openHealthChecks" as openHealthChecks {
+  state "Comprobaciones abiertas" as ChecksOpen
+  state "Nunca comprobado" as NeverChecked
+  state matches <<choice>>
+  state "Comprobaciones mostradas" as ChecksShown
+  state "Ninguna con ese estado" as NoneFound
+  [*] -down[bold]-> ChecksOpen : Lector: abre todas las comprobaciones
+  ChecksOpen -left[dashed]-> NeverChecked : [todavía ninguna] A1
+  NeverChecked -down-> [*]
+  ChecksOpen -down[bold]-> matches : Lector: elige un estado o una página (A3)
+  matches -down[bold]-> ChecksShown : [alguna]
+  matches -right[dashed]-> NoneFound : [ninguna] A2
+  NoneFound -up[dashed]-> ChecksOpen : otro estado A2
+  ChecksShown -down[bold]-> [*]
+}
+
+@enduml

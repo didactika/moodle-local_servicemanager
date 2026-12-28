@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "deleteSchema" as deleteSchema {
+  state "Confirming" as Confirming
+  state "Confirming several" as ConfirmingSeveral
+  state "Deleting" as Deleting
+  state "Dashboard with the result" as DashboardResult
+  [*] -down[bold]-> Confirming : Maintainer: selects Delete
+  [*] -down[dashed]-> ConfirmingSeveral : several schemas A2
+  Confirming -down[bold]-> Deleting : Maintainer: confirms
+  ConfirmingSeveral -down[dashed]-> Deleting : confirms A2
+  Deleting -down[bold]-> DashboardResult : System: resources and records
+  Confirming -left[dashed]-> DashboardResult : error: [not found] A3
+  Confirming -left[dotted]-> [*] : cancel A1
+  DashboardResult -down[bold]-> [*]
+}
+
+@enduml

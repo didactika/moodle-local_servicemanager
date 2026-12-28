@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Maintainer" as A
+participant "history.php" as page
+participant "version_rows" as rows
+participant "history.js" as js
+participant "get_version" as ws
+database "local_servicemanager_history" as db
+
+A -> page : id
+page -> rows : describe(schema)
+rows -> db : up to 500, with their author
+rows --> js : rows, author unknown in A1
+loop each search or period
+  A -> js : text, dates
+  alt some
+    js --> A : the versions
+  else A2 none
+    js --> A : clear the search and the filters
+  end
+end
+A -> js : opens the YAML
+js -> ws : historyid
+alt loaded
+  ws --> js : yaml
+  js --> A : the YAML
+else A3 not loaded
+  js --> A : try again
+end
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+top to bottom direction
+
+node "Navegador de la persona" as browser {
+  component "Módulos AMD" as front
+}
+node "Sistema del consumidor" as consumer {
+  component "Script o aplicación" as script
+}
+node "Servidor web con PHP" as server {
+  component "local_servicemanager" as plugin
+  component "Moodle 4.0 - 5.2" as moodle
+}
+database "Base de datos de Moodle" as db
+storage "Almacén de sesiones de Moodle" as sessions
+node "Servidor de correo" as mail
+
+front -down-> plugin : HTTPS
+script -down-> moodle : HTTPS, token
+moodle -left-> plugin : páginas, cron
+plugin -down-> sessions : token nuevo
+plugin -down-> db : tablas
+moodle -down-> mail : informe
+
+@enduml

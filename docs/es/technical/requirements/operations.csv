@@ -1,0 +1,73 @@
+entity,operation,use_case,reason
+Schema,list,openSchemas,
+Schema,open,openSchema,
+Schema,create,createSchema;importSchemas,
+Schema,edit,editSchema;changeSchemaStatus;rollbackSchema;followServiceState,
+Schema,delete,deleteSchema,
+Schema,relate AdditionalUser,createSchema;editSchema,
+Schema,unrelate AdditionalUser,editSchema;rollbackSchema,
+SchemaVersion,list,openVersions,
+SchemaVersion,open,openVersion;compareVersions,
+SchemaVersion,create,createSchema;editSchema;rollbackSchema,
+SchemaVersion,edit,,Una versión se escribe una sola vez
+SchemaVersion,delete,deleteOldVersions;deleteSchema,
+ServiceUser,list,,Cada esquema tiene uno
+ServiceUser,open,openSchema,
+ServiceUser,create,createSchema,
+ServiceUser,edit,editSchema;changeSchemaStatus;followServiceState,
+ServiceUser,delete,deleteSchema,
+ServiceRole,list,,Cada esquema tiene uno
+ServiceRole,open,openSchema,
+ServiceRole,create,createSchema,
+ServiceRole,edit,editSchema;rollbackSchema,
+ServiceRole,delete,deleteSchema,
+ExternalService,list,,Cada esquema tiene uno
+ExternalService,open,openSchema,
+ExternalService,create,createSchema,
+ExternalService,edit,editSchema;changeSchemaStatus;rollbackSchema,
+ExternalService,delete,deleteSchema,
+Token,list,,Cada esquema tiene como máximo uno
+Token,open,openSchema,Su texto solo se muestra al crearlo
+Token,create,createSchema;replaceToken,
+Token,edit,replaceToken,
+Token,delete,deleteSchema,
+WebServiceFunction,list,createSchema;editSchema,
+WebServiceFunction,open,openSchema,
+WebServiceFunction,create,,Es parte de Moodle o de un plugin
+WebServiceFunction,edit,,Es parte de Moodle o de un plugin
+WebServiceFunction,delete,,Desaparece al desinstalar su plugin
+Capability,list,openSchema,
+Capability,open,,No tiene página
+Capability,create,,Es parte de Moodle o de un plugin
+Capability,edit,,Es parte de Moodle o de un plugin
+Capability,delete,,Desaparece al desinstalar su plugin
+RoleSettings,list,,Cada esquema tiene como máximo una
+RoleSettings,open,openSchema;openVersion,
+RoleSettings,create,createSchema,
+RoleSettings,edit,editSchema,
+RoleSettings,delete,editSchema;deleteSchema,
+AdditionalUser,list,openSchema,
+AdditionalUser,open,,Con la administración de Moodle
+AdditionalUser,create,createSchema;editSchema,
+AdditionalUser,edit,,Se quita una dirección y se escribe otra
+AdditionalUser,delete,editSchema;rollbackSchema;importSchemas,
+HealthLog,list,openHealthChecks,
+HealthLog,open,openHealthChecks,
+HealthLog,create,checkHealth,
+HealthLog,edit,,Una comprobación se escribe una sola vez
+HealthLog,delete,deleteOldChecks;deleteSchema,
+SiteSettings,list,,"Son ocho, en una página de la administración del sitio"
+SiteSettings,open,,Con la página de ajustes de Moodle
+SiteSettings,create,,Existen desde la instalación
+SiteSettings,edit,,Con la página de ajustes de Moodle
+SiteSettings,delete,,Desaparecen con el plugin
+WebServiceState,list,,El sitio tiene uno
+WebServiceState,open,openSchemas,
+WebServiceState,create,,Es parte de Moodle
+WebServiceState,edit,changeWebServicesStatus,
+WebServiceState,delete,,Es parte de Moodle
+ExchangeFile,list,,El sitio no conserva los ficheros
+ExchangeFile,open,importSchemas,
+ExchangeFile,create,exportSchemas,
+ExchangeFile,edit,,Se escribe una vez y se lee una vez
+ExchangeFile,delete,,El sitio no conserva los ficheros

@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Lector" as actor1
+
+package "Estado" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenHealthChecksView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "HealthLogController" as HealthLogController
+    control "SchemaController" as SchemaController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "HealthLog" as HealthLog
+  }
+}
+
+actor1 -down-> view : 1: abre y elige un estado
+view -down-> SchemaController : 2: findSchema(id)
+SchemaController -down-> Schema : 3: find(id)
+view -down-> HealthLogController : 4: listChecks(schema, status, page, size)
+HealthLogController -down-> HealthLog : 5: countByStatus(schema)
+HealthLogController -down-> HealthLog : 6: findPage(schema, status, page, size)
+
+@enduml

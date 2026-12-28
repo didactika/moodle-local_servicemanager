@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Referencia del esquema YAML</b>
+  {#
+    Campo | Obligatorio | Descripción
+    id | Sí | Letras, números y puntos
+    name | Sí | Único en el sitio
+    version | No | Sube por sí sola
+  }
+  [Descargar el ejemplo]
+}
+@endsalt

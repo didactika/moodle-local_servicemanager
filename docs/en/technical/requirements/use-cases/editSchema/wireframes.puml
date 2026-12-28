@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Edit Schema</b>
+  { Schema ID | crm.link }
+  { Name | "CRM link        " }
+  { Version | "1.0.3  " }
+  { Required functions | "core_user_get_users " }
+  { Additional users | "ana@example.com " }
+  --
+  { [Save changes] | [Review as YAML] | [Cancel] }
+}
+@endsalt

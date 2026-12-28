@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Sistema" as A
+participant "cleanup_logs" as task
+database "local_servicemanager_logs" as db
+
+A -> task : cada minuto
+alt limpieza activada
+  task -> db : cuenta y elimina las antiguas
+  task --> A : registro de la tarea
+else A1 limpieza desactivada
+  task --> A : registro de la tarea
+end
+
+@enduml

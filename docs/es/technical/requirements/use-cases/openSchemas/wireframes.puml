@@ -1,0 +1,13 @@
+@startsalt
+{+
+  { [Documentación] | [Exportar todo] | [Importar esquemas] | [Nuevo esquema] }
+  { <b>3</b> Esquemas | 2 Correcto | 1 Advertencia | 0 Crítico }
+  { Servicios web: Operativos | [REST] | [SOAP] }
+  { "Buscar nombre...  " | ^Estado^ | ^Última modificación^ }
+  {#
+    . | Nombre | Versión | Estado | Última modificación
+    [X] | CRM link | 1.0.3 | Correcto | 12 de diciembre
+    [ ] | Library | 1.0.0 | Advertencia | 3 de diciembre
+  }
+}
+@endsalt

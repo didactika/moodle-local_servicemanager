@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Responsable" as actor1
+
+package "Esquemas" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChangeSchemaStatusView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+    control "ExternalServiceController" as ExternalServiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "ExternalService" as ExternalService
+    entity "ServiceUser" as ServiceUser
+    entity "Schema" as Schema
+  }
+}
+
+actor1 -down-> view : 1: activa o desactiva
+view -down-> SchemaController : 2: changeStatus(schema, enabled)
+SchemaController -right-> ExternalServiceController : 3: changeStatus(service, enabled)
+ExternalServiceController -down-> ExternalService : 4: setEnabled(enabled)
+ExternalServiceController -down-> ServiceUser : 5: setSuspended(suspended)
+SchemaController -down-> Schema : 6: setEnabled(enabled)
+
+@enduml

@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: rollbackSchema
-title: Roll back a schema
+title: Restore an earlier version
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Roll back a schema — design realization
+# UC-003 Restore an earlier version — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,13 @@ Analysis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `history_manager::rollback` | service | `classes/schema/history_manager.php:129` |
-| `manager::restore_schema` | service | `classes/schema/manager.php:102` |
-| `version_policy::check_rollback` | validation | `classes/schema/version_policy.php:53` |
-| `rollback_schema` external function | service | `classes/external/rollback_schema.php` |
+| `rollback_schema::execute` | web service | `classes/external/rollback_schema.php:60` |
+| `pages/history.php` | page | `pages/history.php:66` |
+| `history_manager::rollback` | method | `classes/schema/history_manager.php:129` |
+| `manager::restore_schema` | method | `classes/schema/manager.php:102` |
+| `version_policy::check_rollback` | method | `classes/schema/version_policy.php:53` |
+| `provisioner::reconcile` | method | `classes/schema/provisioner.php:135` |
+| `askRollback` | AMD module | `amd/src/history.js:233` |
 
 ## Sequence
 
@@ -32,12 +35,13 @@ Analysis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `rollback(schemaid, historyid)` | the schema and the version | true | the version is not of the schema |
+| `local_servicemanager_rollback_schema` | `id`, `historyid` | `id`, `version`, `rows` | `schema_not_found`, `historynotfound`, `error_invalid_yaml`; no capability |
+| `pages/history.php` | `id`, `action=rollback`, `historyid`, `confirm`, `sesskey` | the page of the schema, with a message; it is the way without scripts | the history, with the reason |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_servicemanager_history` | read, insert (backup) |
+| `local_servicemanager_history` | read, and create for the backup |
 | `local_servicemanager_schemas` | update |
-| `role`, `external_services_functions` | update |
+| `role_capabilities`, `external_services_functions`, `external_services_users` | create and delete |

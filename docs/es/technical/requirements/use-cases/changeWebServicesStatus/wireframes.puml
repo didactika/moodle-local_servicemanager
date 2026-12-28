@@ -1,0 +1,9 @@
+@startsalt
+{+
+  { Servicios web: Operativos | [REST] | [SOAP] | [Desactivar los servicios web] }
+  --
+  <b>Desactivar los servicios web</b>
+  Todos los servicios web del sitio dejan de responder.
+  { [Cancelar] | [Desactivar los servicios web] }
+}
+@endsalt

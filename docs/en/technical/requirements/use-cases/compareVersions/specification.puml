@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "compareVersions" as compareVersions {
+  state "Choosing versions" as ChoosingVersions
+  state read <<choice>>
+  state "Comparison shown" as ComparisonShown
+  state "The two versions are identical" as Identical
+  state "Error shown" as ErrorShown
+  [*] -down[bold]-> ChoosingVersions : Maintainer: opens the history
+  ChoosingVersions -left[dashed]-> ChoosingVersions : [not two] A1
+  ChoosingVersions -down[bold]-> read : Maintainer: selects Compare Versions
+  read -down[dashed]-> Identical : [identical] A2
+  read -down[bold]-> ComparisonShown : [different]
+  read -down[dashed]-> ErrorShown : error: [not found] A3
+  ComparisonShown -down[bold]-> [*] : Maintainer: goes through the changes
+  Identical -down-> [*]
+  ErrorShown -down-> [*]
+}
+
+@enduml

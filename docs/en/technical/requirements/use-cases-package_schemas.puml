@@ -1,0 +1,42 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integration" as A_Integration
+actor "Maintainer" as A_Maintainer
+actor "Reader" as A_Reader
+
+rectangle "local_servicemanager" {
+  package "Schemas" {
+    usecase "Create a schema" as UC_createSchema
+    usecase "Change a schema" as UC_editSchema
+    usecase "Open the dashboard of schemas" as UC_openSchemas
+    usecase "Open a schema" as UC_openSchema
+    usecase "Enable or disable a schema" as UC_changeSchemaStatus
+    usecase "Delete a schema" as UC_deleteSchema
+    usecase "Make or replace a token" as UC_replaceToken
+    usecase "Read the reference of the YAML" as UC_openFormatReference
+  }
+}
+
+A_Maintainer --> UC_createSchema
+A_Integration --> UC_createSchema
+A_Maintainer --> UC_editSchema
+A_Integration --> UC_editSchema
+A_Reader --> UC_openSchemas
+A_Integration --> UC_openSchemas
+A_Reader --> UC_openSchema
+A_Integration --> UC_openSchema
+A_Maintainer --> UC_changeSchemaStatus
+A_Maintainer --> UC_deleteSchema
+A_Integration --> UC_deleteSchema
+A_Maintainer --> UC_replaceToken
+A_Reader --> UC_openFormatReference
+
+legend
+  Not drawn: 13 use cases of other packages
+end legend
+
+@enduml

@@ -6,8 +6,8 @@ order: 40
 
 | Capacidad | Quién la tiene por defecto | Qué permite |
 |---|---|---|
-| `local/servicemanager:view` | Gestores | El panel, la página de un esquema, sus comprobaciones de estado, exportar y la documentación dentro de Moodle. |
-| `local/servicemanager:manage` | Solo los administradores del sitio | Crear, editar, importar, habilitar, deshabilitar y eliminar esquemas, ver el historial de versiones, comparar, revertir y crear tokens. |
+| `local/servicemanager:view` | Gestores | El panel, la página de un esquema, sus comprobaciones de estado, exportar y la documentación dentro de Moodle. También una versión anterior y la comparación de dos, por su dirección. |
+| `local/servicemanager:manage` | Solo los administradores del sitio | Crear, editar, importar, habilitar, deshabilitar y eliminar esquemas, ver el historial de versiones, revertir y crear tokens. |
 
 Las dos se comprueban para todo el sitio.
 

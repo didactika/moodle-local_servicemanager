@@ -1,0 +1,45 @@
+---
+id: UC-007
+name: openSchema
+title: Abrir un esquema
+status: draft
+origin: code
+sourceOfTruth: code
+---
+
+# UC-007 Abrir un esquema — realización del diseño
+
+| Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
+| --- | --- | --- | --- | --- | --- |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/openSchema/README.md) | [Análisis](../../../analysis/use-cases/openSchema/README.md) | **Diseño** | [Implementación](../../../implementation/use-cases/openSchema/README.md) | [Pruebas](../../../implementation/use-cases/openSchema/README.md#pruebas) |
+
+Análisis: [README](../../../analysis/use-cases/openSchema/README.md)
+
+## Elementos
+
+| Elemento de diseño | Tipo | Código |
+| --- | --- | --- |
+| `pages/view.php` | página | `pages/view.php:43` |
+| `schema_page::for_schema` | método | `classes/output/schema_page.php:71` |
+| `health_page::summary` | método | `classes/output/health_page.php:155` |
+| `manager::is_enabled` | método | `classes/schema/manager.php:232` |
+| `get_schema::execute` | servicio web | `classes/external/get_schema.php:56` |
+| `showCapabilities` | módulo AMD | `amd/src/schema.js:39` |
+
+## Secuencia
+
+![Secuencia](./sequence.svg)
+
+## Contratos
+
+| Operación | Entrada | Salida | Errores |
+| --- | --- | --- | --- |
+| `pages/view.php` | `id`, `newtoken` | la página del esquema | `schema_not_found`; falta la capacidad |
+| `local_servicemanager_get_schema` | `id` | `id`, `schemaid`, `name`, `version`, `description`, `yaml_content`, `enabled`, `timecreated`, `timemodified` | `invalidrecord`; falta la capacidad |
+
+## Datos que toca
+
+| Tabla o entidad | Operación |
+| --- | --- |
+| `local_servicemanager_schemas`, `local_servicemanager_logs` | lectura |
+| `user`, `role`, `external_services`, `external_functions` | lectura |

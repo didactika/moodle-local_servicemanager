@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "System" as actor1
+
+package "Versions" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DeleteOldVersionsController" as DeleteOldVersionsController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SiteSettings" as SiteSettings
+    entity "SchemaVersion" as SchemaVersion
+  }
+}
+
+actor1 -down-> view : 1: the time has come
+view -down-> DeleteOldVersionsController : 2: deleteOldVersions()
+DeleteOldVersionsController -down-> SiteSettings : 3: readRetention()
+DeleteOldVersionsController -down-> SchemaVersion : 4: findOverLimit(limit)
+DeleteOldVersionsController -down-> SchemaVersion : 5: deleteAll(ids)
+
+@enduml

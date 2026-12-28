@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integration" as A_Integration
+
+rectangle "local_servicemanager" {
+  package "Schemas" {
+    usecase "Create a schema" as UC_createSchema
+    usecase "Change a schema" as UC_editSchema
+    usecase "Open the dashboard of schemas" as UC_openSchemas
+    usecase "Open a schema" as UC_openSchema
+    usecase "Delete a schema" as UC_deleteSchema
+  }
+}
+
+A_Integration --> UC_createSchema
+A_Integration --> UC_editSchema
+A_Integration --> UC_openSchemas
+A_Integration --> UC_openSchema
+A_Integration --> UC_deleteSchema
+
+legend
+  Not drawn: 16 use cases of other actors
+end legend
+
+@enduml

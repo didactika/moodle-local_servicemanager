@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Lector" as A
+actor "Integración" as B
+participant "dashboard.php" as page
+participant "dashboard_page" as data
+participant "get_schemas" as ws
+participant "dashboard.js" as js
+database "esquemas" as db
+
+A -> page : abre el panel
+page -> data : esquemas y recuentos
+data -> db : hasta 1.000 por nombre (A3)
+data --> js : lo que muestra
+opt A1 todavía no hay esquemas
+  js --> A : Nuevo esquema, Importar esquemas
+end
+loop cada búsqueda o filtro
+  A -> js : texto, estado, periodo
+  alt alguno
+    js --> A : las filas
+  else A2 ninguno
+    js --> A : quitar la búsqueda y los filtros
+  end
+end
+B -> ws : pide la lista
+ws -> db : todos los esquemas
+ws --> B : id, name, version, enabled
+
+@enduml

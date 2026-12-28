@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openHealthChecks" as openHealthChecks {
+  state "Checks open" as ChecksOpen
+  state "Never checked" as NeverChecked
+  state matches <<choice>>
+  state "Checks shown" as ChecksShown
+  state "None with that status" as NoneFound
+  [*] -down[bold]-> ChecksOpen : Reader: opens all the checks
+  ChecksOpen -left[dashed]-> NeverChecked : [none yet] A1
+  NeverChecked -down-> [*]
+  ChecksOpen -down[bold]-> matches : Reader: chooses a status or a page (A3)
+  matches -down[bold]-> ChecksShown : [some]
+  matches -right[dashed]-> NoneFound : [none] A2
+  NoneFound -up[dashed]-> ChecksOpen : another status A2
+  ChecksShown -down[bold]-> [*]
+}
+
+@enduml

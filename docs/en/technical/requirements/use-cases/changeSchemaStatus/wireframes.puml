@@ -1,0 +1,9 @@
+@startsalt
+{+
+  { <b>CRM link</b> | Disabled }
+  { [Edit] | [Export] | [Enable] | [Delete] }
+  --
+  The bar of the dashboard
+  { 2 selected | [Enable] | [Disable] | [Export] | [Delete] }
+}
+@endsalt

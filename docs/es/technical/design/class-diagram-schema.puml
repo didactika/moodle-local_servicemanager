@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+class importer {
+  +import_single()
+  +merge_result()
+}
+class manager {
+  +create_schema_with_token()
+  +update_schema()
+  +restore_schema()
+  +set_enabled()
+  +delete_schema()
+}
+class validator {
+  +validate()
+  +validate_content()
+}
+class role_section_validator {
+  +errors()
+}
+class yaml_parser {
+  +parse()
+  +parse_stored()
+}
+class schema_definition {
+  +from_data()
+}
+class schema_extractor {
+  +meta()
+  +functions()
+}
+class schema_builder {
+  +to_yaml()
+}
+class guided_schema_form
+class suggester {
+  +suggest()
+}
+class get_suggestions
+
+importer -down-> manager
+manager -down-> validator
+manager -down-> schema_definition
+validator -down-> yaml_parser
+validator -down-> schema_extractor
+yaml_parser -down-> role_section_validator
+schema_definition -down-> schema_extractor
+guided_schema_form -down-> schema_builder
+get_suggestions -down-> suggester
+guided_schema_form -right-> get_suggestions
+
+legend
+  No dibujadas: provisioner, history_manager, version_resolver, simple_yaml, yaml_scalar
+end legend
+
+@enduml

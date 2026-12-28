@@ -1,15 +1,9 @@
 @startsalt
-{
-  {* Dashboard | Settings }
-  ==
-  Version history - CRM integration
+{+
+  <b>Roll back to version 1.0.1?</b>
+  Are you sure you want to rollback to this version?
+  Current changes will be saved as a backup.
   --
-  {#
-    Version | Created by | Reason | Actions
-    2.2.0 (Current) | Ada | Schema updated | [View] [YAML]
-    2.1.0 | Ada | Schema updated | [View] [YAML] [Rollback]
-    2.0.0 | Ada | Schema created | [View] [YAML] [Rollback]
-  }
-  [ Compare versions ]
+  { [Cancel] | [Rollback] }
 }
 @endsalt

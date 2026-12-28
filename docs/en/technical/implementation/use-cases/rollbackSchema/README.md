@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: rollbackSchema
-title: Roll back a schema
+title: Restore an earlier version
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Roll back a schema — implementation
+# UC-003 Restore an earlier version — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,12 +19,21 @@ Design: [README](../../../design/use-cases/rollbackSchema/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `history_manager::rollback` | service | `classes/schema/history_manager.php:129` | yes |
-| `manager::apply_update` (rollback mode) | service | `classes/schema/manager.php:310` | yes |
+| `rollback_schema::execute` | web service | `classes/external/rollback_schema.php:60` | yes |
+| `pages/history.php` | page | `pages/history.php:66` | yes |
+| `history_manager::rollback` | method | `classes/schema/history_manager.php:129` | yes |
+| `manager::restore_schema` | method | `classes/schema/manager.php:102` | yes |
+| `version_policy::check_rollback` | method | `classes/schema/version_policy.php:53` | yes |
+| `provisioner::reconcile` | method | `classes/schema/provisioner.php:135` | yes |
+| `askRollback` | AMD module | `amd/src/history.js:233` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Rolling back and the backup | main flow, RN-006 | `tests/manager_update_test.php` |
-| Actions of the schema page | main flow | `tests/external_actions_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A schema goes back and the history is returned | main flow | `tests/external_actions_test.php:66` | passing |
+| Rolling back asks and changes the history in place | main flow | `tests/behat/compare.feature:65` | passing |
+| A rollback may go to a lower version | RN-007 | `tests/manager_update_test.php:172` | passing |
+| A rollback restores the additional users | RN-012 | `tests/manager_update_test.php:447` | passing |
+| A version of another schema is refused | A2 | `tests/external_actions_test.php:90` | passing |
+| No automated test | A1, A3 |  | not run |

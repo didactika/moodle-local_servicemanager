@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+participant "schema.js" as js
+participant "set_enabled" as ws
+participant "bulk_action.php" as bulk
+participant "manager" as manager
+participant "provisioner" as provisioner
+database "Moodle" as moodle
+
+alt desde la página del esquema
+  A -> js : Activar o Desactivar
+  js -> ws : id, enabled
+  ws -> manager : set_enabled()
+else A1 desde el panel
+  A -> bulk : action, ids
+  loop cada esquema
+    bulk -> manager : set_enabled()
+  end
+end
+manager -> provisioner : set_enabled()
+provisioner -> moodle : servicio, usuario
+alt guardado
+  js --> A : el estado nuevo
+else A2 rechazado
+  js --> A : no se pudo guardar
+end
+
+@enduml

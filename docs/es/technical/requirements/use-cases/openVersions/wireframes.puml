@@ -1,0 +1,11 @@
+@startsalt
+{+
+  { <b>CRM link</b> | actualmente 1.0.3 }
+  { "Versión     " | ^Fecha^ }
+  {#
+    . | Versión | Modificado por | Fecha | Motivo | .
+    [ ] | 1.0.3 | Ana Ruiz | 12 de diciembre | El esquema «CRM link» se actualizó | YAML
+    [ ] | 1.0.2 | Usuario desconocido | 3 de diciembre | El esquema «CRM link» se actualizó | YAML, Revertir
+  }
+}
+@endsalt

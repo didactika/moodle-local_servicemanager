@@ -1,0 +1,16 @@
+@startsalt
+{+
+  { <b>CRM link</b> | Healthy | crm.link }
+  { <b>Schema Information</b> | [Edit] | [Version History] | [Export] | [Disable] | [Delete] }
+  { Version | 1.0.3 | Maintainer | IT }
+  <b>Functions</b>
+  {#
+    core_user_get_users | Read | Critical | 3 capabilities
+  }
+  <b>Created resources</b>
+  { Service User | ws.crm.link }
+  { External Service | ws_crm_link }
+  <b>Access and requirements</b>
+  { Token | Active | [Regenerate Token] }
+}
+@endsalt

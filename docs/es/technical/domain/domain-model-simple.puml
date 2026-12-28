@@ -12,12 +12,22 @@ class ServiceRole
 class ExternalService
 class Token
 class HealthLog
+class Capability
+class WebServiceFunction
+class AdditionalUser
 
-Schema "1" o-- "1..*" SchemaVersion
-Schema "1" -- "1" ServiceUser
-Schema "1" -- "1" ServiceRole
-Schema "1" -- "1" ExternalService
-Schema "1" -- "0..1" Token
-Schema "1" o-- "0..*" HealthLog
+Schema "1" *-down- "1..*" SchemaVersion
+Schema "1" *-down- "0..*" HealthLog
+Schema "1" *-down- "1" ServiceUser
+Schema "1" *-down- "1" ServiceRole
+Schema "1" *-down- "1" ExternalService
+Schema "1" *-down- "0..1" Token
+ServiceRole "1" o-down- "0..*" Capability
+ExternalService "1" o-down- "1..*" WebServiceFunction
+ExternalService "1" o-down- "0..*" AdditionalUser
+
+legend
+  No dibujadas: RoleSettings, SiteSettings, WebServiceState, ExchangeFile
+end legend
 
 @enduml

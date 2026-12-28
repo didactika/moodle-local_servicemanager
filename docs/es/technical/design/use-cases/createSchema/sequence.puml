@@ -3,34 +3,41 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Maintainer" as actor
-participant "create_schema" as service
-participant "schema manager" as manager
-participant "version_resolver" as resolver
+actor "Responsable" as A
+actor "Integración" as B
+participant "create.php" as page
+participant "create_schema" as ws
+participant "manager" as manager
 participant "validator" as validator
 participant "provisioner" as provisioner
-database "local_servicemanager_schemas" as table
+database "tablas" as db
 
-actor -> service : yaml
-service -> manager : create_schema_with_token(yaml)
-manager -> resolver : resolve(yaml, none)
-resolver --> manager : yaml with a version
-manager -> validator : validate(yaml)
-alt not valid
-  validator --> manager : errors
-  manager --> actor : errors, at their fields
-else valid
-  manager -> provisioner : provision(definition, token)
-  provisioner -> provisioner : user, role and capabilities, service and functions, token
-  alt provisioning fails
-    provisioner -> provisioner : discard(what was created)
-    provisioner --> manager : error
-  else
-    provisioner --> manager : ids, token, warnings
-    manager -> table : insert schema
-    manager -> manager : record the first version
-    manager --> actor : schema page, token once
+A -> page : rellena el formulario
+opt A1 revisar como YAML
+  page --> A : el editor YAML, relleno
+end
+opt A5 cancelar
+  page --> A : el panel
+end
+alt desde la página
+  page -> manager : create_schema_with_token(yaml)
+else desde una integración
+  B -> ws : yamlcontent, generatetoken
+  ws -> manager : create_schema(yaml)
+end
+manager -> validator : validate_content(yaml)
+alt A2 no válido
+  manager --> page : error_invalid_yaml
+else válido, con advertencias en A4
+  manager -> provisioner : provision()
+  opt A3 falla una parte
+    provisioner -> provisioner : discard(created)
+    provisioner --> page : error
   end
+  provisioner --> manager : ids, token, warnings
+  manager -> db : esquema y primera versión
+  manager --> page : id, token, warnings
+  page --> A : página del esquema, token una vez
 end
 
 @enduml

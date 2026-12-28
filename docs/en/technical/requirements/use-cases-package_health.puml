@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Reader" as A_Reader
+actor "System" as A_System
+
+rectangle "local_servicemanager" {
+  package "Health" {
+    usecase "Check the health of the schemas" as UC_checkHealth
+    usecase "Turn the web services on or off" as UC_changeWebServicesStatus
+    usecase "Open the health checks of a schema" as UC_openHealthChecks
+    usecase "Follow the state of a service" as UC_followServiceState
+    usecase "Delete the old health checks" as UC_deleteOldChecks
+    usecase "Validate the stored schemas" as UC_validateSchemas
+  }
+}
+
+A_System --> UC_checkHealth
+A_Administrator --> UC_changeWebServicesStatus
+A_Reader --> UC_openHealthChecks
+A_System --> UC_followServiceState
+A_System --> UC_deleteOldChecks
+A_System --> UC_validateSchemas
+
+legend
+  Not drawn: 15 use cases of other packages
+end legend
+
+@enduml

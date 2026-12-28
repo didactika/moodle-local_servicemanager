@@ -1,17 +1,18 @@
 @startsalt
-{
-  {* Dashboard | Settings }
-  ==
-  New schema
+{+
+  {/ <b>Formulario guiado</b> | Editor YAML }
+  <b>Identidad</b>
+  { ID del esquema | "crm.link        " }
+  { Nombre | "CRM link        " }
+  { Versión | "1.0.0  " }
+  <b>Funciones</b>
+  { Funciones obligatorias | "core_user_get_users " }
+  { Funciones opcionales | "mod_forum_get_forums " }
+  <b>Acceso y requisitos</b>
+  { Usuarios adicionales | "ana@example.com " }
+  <b>Token</b>
+  [X] Generar el token automáticamente
   --
-  {/ <b>Guided form | YAML editor }
-  {
-    Schema ID | "crm.sync            "
-    Name | "CRM synchronisation  "
-    Version | "                    "
-    Required functions | "core_user_get_users"
-    [X] Generate token automatically
-  }
-  [ Create schema ] | [ Cancel ]
+  { [Crear esquema] | [Revisar como YAML] | [Cancelar] }
 }
 @endsalt

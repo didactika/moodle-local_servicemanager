@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "validateSchemas" as validateSchemas {
+  state "Validando un esquema" as ValidatingSchema
+  state result <<choice>>
+  state "Errores contados" as ErrorsCounted
+  state "Avisos enumerados" as WarningsListed
+  state "Resultado en el registro" as ResultLogged
+  [*] -down[bold]-> ValidatingSchema : Sistema: se ejecuta la tarea
+  ValidatingSchema -down[bold]-> result
+  result -left[dashed]-> ErrorsCounted : error: [errores] A1
+  result -down[bold]-> ResultLogged : [válido]
+  result -right[dashed]-> WarningsListed : [advertencias] A2
+  ErrorsCounted -down[dashed]-> ResultLogged : sigue A1
+  WarningsListed -down[dashed]-> ResultLogged : sigue A2
+  ResultLogged -down[bold]-> [*]
+}
+
+@enduml

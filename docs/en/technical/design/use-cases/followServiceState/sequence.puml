@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "System" as A
+participant "observer" as observer
+participant "manager" as manager
+participant "provisioner" as provisioner
+database "external_services, user" as moodle
+
+A -> observer : webservice_service_updated
+loop each schema of that service
+  observer -> manager : adopt_service_state(schema)
+  manager -> moodle : is the service enabled?
+  alt another state
+    manager -> provisioner : set_enabled(schema, enabled)
+    provisioner -> moodle : service and user
+  else A1 the same
+    manager --> observer : false
+  end
+end
+
+@enduml

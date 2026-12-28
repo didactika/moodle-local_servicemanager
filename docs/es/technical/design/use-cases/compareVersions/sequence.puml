@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+participant "history.js" as list
+participant "compare.php" as page
+participant "compare_page" as data
+participant "compare.js" as js
+
+A -> list : elige versiones
+opt A1 no son dos
+  list --> A : el botón sigue desactivado
+end
+list -> page : id, compare[]
+page -> page : la más antigua primero
+page -> data : las dos versiones
+data -> data : changes(), rows()
+alt distintas
+  data --> js : cambios y líneas
+  js --> A : qué cambió
+  loop cada cambio
+    A -> js : siguiente o anterior
+  end
+else A2 idénticas
+  js --> A : las dos versiones son idénticas
+else A3 no encontrada
+  page --> A : error
+end
+
+@enduml

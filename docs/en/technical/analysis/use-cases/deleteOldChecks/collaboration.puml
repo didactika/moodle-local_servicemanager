@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "System" as actor1
+
+package "Health" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DeleteOldChecksController" as DeleteOldChecksController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SiteSettings" as SiteSettings
+    entity "HealthLog" as HealthLog
+  }
+}
+
+actor1 -down-> view : 1: the time has come
+view -down-> DeleteOldChecksController : 2: deleteOldChecks()
+DeleteOldChecksController -down-> SiteSettings : 3: readRetention()
+DeleteOldChecksController -down-> HealthLog : 4: deleteOlderThan(date)
+
+@enduml

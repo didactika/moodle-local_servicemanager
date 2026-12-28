@@ -1,0 +1,47 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+allowmixing
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+class health_check {
+  +execute()
+}
+class "schema\manager" as manager {
+  +adopt_service_state()
+  +update_status()
+}
+class inspector {
+  +inspect()
+}
+class status_summary {
+  +describe()
+}
+class "notification\manager" as notifier {
+  +send_daily_report()
+}
+class health_page {
+  +counts()
+  +summary()
+}
+class cleanup_logs {
+  +execute()
+}
+database "local_servicemanager_logs" as logs
+
+health_check -down-> inspector
+health_check -right-> manager
+health_check -down-> notifier
+health_check -down-> logs
+inspector -down-> status_summary
+health_page -down-> logs
+cleanup_logs -down-> logs
+
+legend
+  No dibujadas: las clases de automation a las que pregunta inspector
+end legend
+
+@enduml

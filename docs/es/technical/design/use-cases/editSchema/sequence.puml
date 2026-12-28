@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+actor "Integración" as B
+participant "create.php" as page
+participant "update_schema" as ws
+participant "manager" as manager
+participant "provisioner" as provisioner
+database "tablas" as db
+
+A -> page : cambia y guarda
+opt A6 cancelar
+  page --> A : página del esquema
+end
+page -> manager : says_the_same()
+opt A2 lo mismo
+  page --> A : no se cambió nada
+end
+page -> manager : update_schema(id, yaml)
+B -> ws : id, yamlcontent
+ws -> manager : update_schema(id, yaml)
+manager -> manager : siguiente (A3), misma (A4)
+alt A1 no válido u otro ID
+  manager --> page : error
+else válido
+  manager -> db : conserva la versión
+  manager -> provisioner : reconcile()
+  opt A5 algo ya no existe
+    provisioner -> provisioner : lo crea de nuevo
+  end
+  provisioner --> manager : warnings
+  manager -> db : actualiza el esquema
+  page --> A : página del esquema
+end
+
+@enduml

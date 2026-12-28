@@ -2,74 +2,82 @@
 id: UC-001
 name: createSchema
 title: Crear un esquema
-actor: Maintainer
+actor: Maintainer, Integration
 package: Schemas
 status: draft
 origin: code
 sourceOfTruth: code
-requirement: RF-001
-includes: 
-extends: 
+requirement: RF-001, RF-007
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-001 Crear un esquema
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/createSchema/README.md) | [Diseño](../../../design/use-cases/createSchema/README.md) | [Implementación](../../../implementation/use-cases/createSchema/README.md) | [Pruebas](../../../implementation/use-cases/createSchema/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/createSchema/README.md) | [Diseño](../../../design/use-cases/createSchema/README.md) | [Implementación](../../../implementation/use-cases/createSchema/README.md) | [Pruebas](../../../implementation/use-cases/createSchema/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Responsable |
-| Paquete | Schemas |
-| Objetivo | Convertir un esquema YAML en un usuario de servicio, un rol, un servicio externo y un token. |
+| Actor | Responsable, Integración |
+| Paquete | Esquemas |
+| Objetivo | Tener listo un servicio web para un consumidor a partir de la descripción de lo que necesita. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
-| Requisito | RF-001 |
-| Entidades del dominio | Schema, SchemaVersion, ServiceUser, ServiceRole, ExternalService, Token, WebServiceFunction |
+| Requisito | RF-001, RF-007 |
+| Entidades del dominio | Schema, SchemaVersion, WebServiceFunction, Capability, RoleSettings, AdditionalUser, ServiceUser, ServiceRole, ExternalService, Token |
 
 ## Contexto
 
-Un consumidor del sitio necesita su propia entrada a los servicios web. El responsable lo describe en un esquema y el plugin construye todo lo que necesita, de modo que el consumidor solo alcanza lo que el esquema declara.
+**Nuevo esquema** abre un formulario con dos pestañas, **Formulario guiado** y **Editor YAML**. Los dos terminan en el mismo YAML y pasan las mismas comprobaciones. Una integración envía el YAML a `local_servicemanager_create_schema`.
+
+Cómo se hace: [Crear un esquema](page:guides/administrators/create-a-schema).
 
 ## Precondiciones
 
-- El responsable tiene `local/servicemanager:manage`.
-- Los servicios web del sitio están activos, para que el servicio pueda responder.
+- La persona o la cuenta de la integración tiene `local/servicemanager:manage`.
 
 ## Postcondiciones
 
-- Éxito: existe un esquema con su primera versión, un usuario de servicio, un rol con las capacidades de sus funciones, un servicio externo con esas funciones y, si se pidió, un token que se muestra una sola vez.
-- Fallo: no queda nada de lo que se creó: el usuario, el rol y el servicio se descartan.
+- Éxito: el esquema existe, activado, con su usuario del servicio, su rol, su servicio externo y, si se pidió, su token; su primera versión está en el historial.
+- Fallo: no se crea nada y se muestra el motivo.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre **Nuevo esquema** y completa el formulario guiado o escribe el YAML. | Muestra las dos pestañas. |
-| 2 | Envía. | Da la versión 1.0.0 a un esquema que no tiene ninguna. |
-| 3 |  | Valida el ID, el nombre, las funciones, los plugins y la sección del rol. |
-| 4 |  | Crea el usuario de servicio, el rol con sus capacidades y ajustes, el servicio externo con sus funciones y los usuarios autorizados, y el token si se pidió. |
-| 5 |  | Guarda el esquema y su primera versión en el historial. |
-| 6 |  | Abre la página del esquema y muestra el token una vez, con los avisos, si los hay. |
+| 1 | Selecciona **Nuevo esquema**. | Abre el formulario guiado. |
+| 2 | Escribe el ID y el nombre, y elige las funciones, el acceso y el rol. | Sugiere funciones, capacidades, plugins y usuarios mientras la persona escribe. |
+| 3 | Selecciona **Crear esquema**. | Comprueba el esquema (RN-001, RN-002, RN-019). |
+| 4 |  | Crea el usuario del servicio, el rol con sus capacidades (RN-018), el servicio externo con sus funciones y el token, y autoriza a los usuarios adicionales (RN-012). |
+| 5 |  | Abre la página del esquema y muestra el token una sola vez (RN-013). |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | El esquema no es válido: un ID o un nombre repetido, una función crítica que este Moodle no tiene, un rol que no existe. | Muestra cada error en su campo; no se crea nada. | Paso 1 |
-| A2 | 4 | Falla la creación de alguna parte. | Descarta lo que se creó y muestra el error. | Paso 1 |
-| A3 | 4 | Falta una función que no es crítica, un plugin, una capacidad o un usuario adicional. | Crea el esquema y muestra un aviso. | Paso 5 |
+| A1 | 2 | El responsable elige el editor YAML o **Revisar como YAML**. | Muestra el YAML, con lo ya rellenado si viene del formulario guiado. | Paso 3 |
+| A2 | 3 | El esquema tiene un error: el ID o el nombre están en uso, falta una función crítica, un rol no existe o el YAML no es válido. | Indica cuál es y conserva lo escrito. | Paso 2 |
+| A3 | 4 | Algo falla mientras se crean los recursos. | Quita lo que ya se había creado (RN-003) e indica por qué. | Paso 2 |
+| A4 | 4 | No se encuentra una función opcional, un plugin, una capacidad o un usuario adicional. | Crea el esquema con el estado **Advertencia** y enumera lo que falta. | Paso 5 |
+| A5 | 2 | El responsable cancela. | Vuelve al panel. | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-001 | El ID y el nombre de un esquema son únicos. |
-| RN-002 | Una función crítica que falta bloquea la creación; una no crítica solo avisa. |
-| RN-003 | Todo lo creado se descarta si alguna parte falla. |
+| RN-001 | El ID y el nombre de un esquema son únicos, porque de ellos salen los nombres de su usuario, su rol y su servicio. |
+| RN-002 | Una función crítica que el sitio no tiene, una función repetida y un rol que no existe son errores: el esquema no se guarda. Una función opcional, un plugin, una capacidad o un usuario adicional que no se encuentra solo avisa. |
+| RN-003 | Todo lo que crea un esquema nuevo se elimina cuando falla alguna parte. |
+| RN-012 | Los usuarios adicionales están autorizados en el servicio. Quien se quita de la lista pierde la autorización, también con una importación o una reversión; quien se autorizó a mano en Moodle la conserva, y el usuario del servicio también. |
+| RN-013 | Un token se muestra una vez, a quien lo creó. Un token nuevo invalida el anterior al momento. Una importación nunca crea ninguno. |
+| RN-018 | El rol tiene las capacidades que declaran sus funciones, las adicionales, y `webservice/rest:use` y `webservice/soap:use`. |
+| RN-019 | Un ID solo tiene letras, dígitos y puntos, y como máximo 50 caracteres. |
 
 ## Especificación
 
@@ -80,3 +88,11 @@ Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 ## Prototipos
 
 ![Prototipos](./wireframes.svg)
+
+| Campo | Va a |
+| --- | --- |
+| ID del esquema | `Schema.schema_id` |
+| Funciones obligatorias | `WebServiceFunction.critical` |
+| Funciones opcionales | `WebServiceFunction.critical` |
+| Usuarios adicionales | `AdditionalUser.email` |
+| Generar el token automáticamente | Un parámetro de la creación; no se guarda. |

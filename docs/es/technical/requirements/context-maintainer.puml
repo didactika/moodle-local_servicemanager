@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 25
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Responsable
+
+state "ESQUEMAS_A_LA_VISTA" as SCHEMAS_IN_VIEW
+state "ESQUEMA_EN_USO" as SCHEMA_IN_USE
+state "VERSIONES_EN_LISTA" as VERSIONS_LISTED
+state "TOKEN_LISTO" as TOKEN_READY
+state "VERSION_ABIERTA" as VERSION_OPEN
+state "CAMBIOS_CONOCIDOS" as CHANGES_KNOWN
+state "ESTADO_CAMBIADO" as STATUS_CHANGED
+state "FICHERO_LISTO" as FILE_READY
+state "ESQUEMA_ELIMINADO" as SCHEMA_DELETED
+
+[*] -down-> SCHEMAS_IN_VIEW
+SCHEMAS_IN_VIEW -down-> SCHEMA_IN_USE : createSchema
+SCHEMAS_IN_VIEW -down-> FILE_READY : exportSchemas
+FILE_READY -up-> SCHEMAS_IN_VIEW : importSchemas
+SCHEMA_IN_USE --> SCHEMA_IN_USE : editSchema
+SCHEMA_IN_USE -down-> TOKEN_READY : replaceToken
+SCHEMA_IN_USE -down-> STATUS_CHANGED : changeSchemaStatus
+SCHEMA_IN_USE -down-> VERSIONS_LISTED : openVersions
+SCHEMA_IN_USE -down-> SCHEMA_DELETED : deleteSchema
+VERSIONS_LISTED -up-> SCHEMA_IN_USE : rollbackSchema
+VERSIONS_LISTED -down-> VERSION_OPEN : openVersion
+VERSIONS_LISTED -down-> CHANGES_KNOWN : compareVersions
+STATUS_CHANGED -down-> [*]
+SCHEMA_DELETED -down-> [*]
+VERSION_OPEN -down-> [*]
+TOKEN_READY -down-> [*]
+CHANGES_KNOWN -down-> [*]
+
+@enduml

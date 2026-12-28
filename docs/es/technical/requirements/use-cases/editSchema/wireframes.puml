@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Editar esquema</b>
+  { ID del esquema | crm.link }
+  { Nombre | "CRM link        " }
+  { Versión | "1.0.3  " }
+  { Funciones obligatorias | "core_user_get_users " }
+  { Usuarios adicionales | "ana@example.com " }
+  --
+  { [Guardar cambios] | [Revisar como YAML] | [Cancelar] }
+}
+@endsalt

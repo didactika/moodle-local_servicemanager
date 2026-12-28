@@ -1,0 +1,9 @@
+@startsalt
+{+
+  El panel
+  { [Documentación] | [Exportar todo] | [Importar esquemas] }
+  --
+  La barra de los esquemas elegidos
+  { 2 seleccionados | [Activar] | [Desactivar] | [Exportar] | [Eliminar] }
+}
+@endsalt

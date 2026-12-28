@@ -1,0 +1,13 @@
+@startsalt
+{+
+  { [Documentation] | [Export All] | [Import Schemas] | [New schema] }
+  { <b>3</b> Schemas | 2 Healthy | 1 Warning | 0 Critical }
+  { Web services: Operational | [REST] | [SOAP] }
+  { "Search name...  " | ^Status^ | ^Last Modified^ }
+  {#
+    . | Name | Version | Status | Last Modified
+    [X] | CRM link | 1.0.3 | Healthy | 12 December
+    [ ] | Library | 1.0.0 | Warning | 3 December
+  }
+}
+@endsalt

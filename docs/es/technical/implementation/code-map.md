@@ -9,22 +9,48 @@ sourceOfTruth: code
 
 | Elemento del modelo | Tipo | Ubicación en el código | Verificado |
 | --- | --- | --- | --- |
-| Schema, SchemaVersion, HealthLog | tablas | `db/install.xml` | sí |
-| Creación, actualización y borrado de un esquema | métodos | `classes/schema/manager.php` | sí |
-| Validación de un esquema | clase | `classes/schema/validator.php` | sí |
-| Sección del rol | clase | `classes/schema/role_section_validator.php` | sí |
-| Versión de un cambio | clases | `classes/schema/version_resolver.php`, `classes/schema/version_policy.php` | sí |
-| ServiceUser | clase | `classes/automation/user_manager.php` | sí |
-| ServiceRole, Capability, RoleSettings | clases | `classes/automation/role_manager.php`, `classes/automation/role_settings.php` | sí |
-| ExternalService, WebServiceFunction | clase | `classes/automation/service_manager.php` | sí |
-| Token | clase | `classes/automation/token_manager.php` | sí |
-| Capacidades derivadas | clase | `classes/automation/capability_calculator.php` | sí |
-| Aprovisionamiento | clase | `classes/schema/provisioner.php` | sí |
-| Historial, retroceso y comparación | clases | `classes/schema/history_manager.php`, `classes/schema/line_diff.php`, `classes/schema/version_summary.php` | sí |
-| Importación y exportación | clase | `classes/schema/importer.php` | sí |
-| Comprobación de salud | clases | `classes/health/inspector.php`, `classes/task/health_check.php` | sí |
-| Notificación del informe | clase | `classes/notification/manager.php` | sí |
-| Capacidades del plugin | fichero | `db/access.php` | sí |
-| Servicios web | fichero | `db/services.php` | sí |
-| Tareas programadas | fichero | `db/tasks.php` | sí |
-| Privacidad | clase | `classes/privacy/provider.php` | sí |
+| Schema | entidad | `classes/schema/schema_definition.php:34` | sí |
+| SchemaVersion | entidad | `classes/schema/history_manager.php:27` | sí |
+| ServiceUser | entidad | `classes/automation/user_manager.php:28` | sí |
+| ServiceRole | entidad | `classes/automation/role_manager.php:28` | sí |
+| ExternalService | entidad | `classes/automation/service_manager.php:28` | sí |
+| Token | entidad | `classes/automation/token_manager.php:28` | sí |
+| WebServiceFunction | entidad | `classes/automation/capability_calculator.php:81` | sí |
+| Capability | entidad | `classes/automation/capability_calculator.php:28` | sí |
+| RoleSettings | entidad | `classes/automation/role_settings.php:31` | sí |
+| AdditionalUser | entidad | `classes/schema/schema_extractor.php:91` | sí |
+| HealthLog | entidad | `classes/task/health_check.php:136` | sí |
+| SiteSettings | entidad | `settings.php:68` | sí |
+| WebServiceState | entidad | `classes/output/ws_status.php:27` | sí |
+| ExchangeFile | entidad | `pages/export.php:96` | sí |
+| SchemaController | clase | `classes/schema/manager.php:31` | sí |
+| SchemaVersionController | clase | `classes/schema/history_manager.php:27` | sí |
+| ExternalServiceController | clase | `classes/schema/provisioner.php:40` | sí |
+| TokenController | clase | `classes/automation/token_manager.php:28` | sí |
+| WebServiceFunctionController | clase | `classes/schema/validator.php:31` | sí |
+| HealthLogController | clase | `classes/output/health_page.php:30` | sí |
+| WebServiceStateController | clase | `classes/local/web_services.php:30` | sí |
+| ExchangeFileController | clase | `classes/schema/importer.php:28` | sí |
+| CheckHealthController | clase | `classes/task/health_check.php:35` | sí |
+| DeleteOldChecksController | clase | `classes/task/cleanup_logs.php:28` | sí |
+| DeleteOldVersionsController | clase | `classes/task/version_cleanup_task.php:28` | sí |
+| ValidateSchemasController | clase | `classes/task/scheduled_validation_task.php:28` | sí |
+| Comprobaciones de un esquema | clase | `classes/schema/validator.php:31` | sí |
+| Lector del YAML | clase | `classes/schema/yaml_parser.php:31` | sí |
+| Escritor del YAML | clase | `classes/schema/schema_builder.php:30` | sí |
+| Versión de un cambio | clase | `classes/schema/version_resolver.php:31` | sí |
+| Cambios entre dos versiones | clase | `classes/schema/version_summary.php:28` | sí |
+| Líneas de dos versiones | clase | `classes/schema/line_diff.php:30` | sí |
+| Comprobación de un esquema | clase | `classes/health/inspector.php:40` | sí |
+| Informe por correo | clase | `classes/notification/manager.php:28` | sí |
+| Sugerencias del formulario | clase | `classes/schema/suggester.php:29` | sí |
+| Datos personales | clase | `classes/privacy/provider.php:41` | sí |
+| `local_servicemanager_schemas` | tabla | `db/install.xml:4` | sí |
+| `local_servicemanager_logs` | tabla | `db/install.xml:32` | sí |
+| `local_servicemanager_history` | tabla | `db/install.xml:49` | sí |
+| Panel, en el navegador | módulo | `amd/src/dashboard.js:156` | sí |
+| Página de un esquema, en el navegador | módulo | `amd/src/schema.js:58` | sí |
+| Historial, en el navegador | módulo | `amd/src/history.js:64` | sí |
+| Comparación, en el navegador | módulo | `amd/src/compare.js:37` | sí |
+| Sugerencias, en el navegador | módulo | `amd/src/suggest.js:51` | sí |
+| Listas, en el navegador | módulo | `amd/src/listing.js:91` | sí |

@@ -1,0 +1,14 @@
+@startsalt
+{+
+  { <b>Versión 1.0.2</b> | > | <b>Versión 1.0.3</b> }
+  { 1 añadidas | 1 cambiadas }
+  <b>Qué cambió</b>
+  { Funciones | + core_user_get_users }
+  { [Lado a lado] | [Unificada] | [X] Solo los cambios }
+  {#
+    4 | version: "1.0.2" | 4 | version: "1.0.3"
+    . | . | 8 | - core_user_get_users
+  }
+  { [<] | Cambio 1 de 2 | [>] }
+}
+@endsalt

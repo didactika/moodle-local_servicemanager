@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Integración
+
+state "TOKEN_DISPONIBLE" as TOKEN_AT_HAND
+state "ESQUEMAS_EN_LISTA" as SCHEMAS_LISTED
+state "ESQUEMA_LEIDO" as SCHEMA_READ
+state "ESQUEMA_ESCRITO" as SCHEMA_WRITTEN
+state "ESQUEMA_ELIMINADO" as SCHEMA_DELETED
+
+[*] -down-> TOKEN_AT_HAND
+TOKEN_AT_HAND -down-> SCHEMAS_LISTED : openSchemas
+SCHEMAS_LISTED -down-> SCHEMA_READ : openSchema
+SCHEMAS_LISTED -down-> SCHEMA_WRITTEN : createSchema
+SCHEMA_READ -down-> SCHEMA_WRITTEN : editSchema
+SCHEMA_READ -down-> SCHEMA_DELETED : deleteSchema
+SCHEMA_WRITTEN -down-> [*]
+SCHEMA_DELETED -down-> [*]
+
+@enduml

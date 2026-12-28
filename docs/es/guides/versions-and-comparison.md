@@ -35,7 +35,7 @@ Pulse **Revertir**, la flecha circular, en una versión anterior.
 
 1. Pulse **Revertir** para confirmar.
 
-El rol, el servicio y las funciones se ajustan a esa versión. Si el estado que deja no está en el historial, se guarda antes con el motivo **Copia de seguridad antes de revertir**. Es la única forma de que un esquema vuelva a un número de versión inferior.
+El rol, el servicio y las funciones se ajustan a esa versión. Si el estado que deja no es la versión más reciente del historial, se guarda antes con el motivo **Copia de seguridad antes de revertir**. Es la única forma de que un esquema vuelva a un número de versión inferior.
 
 ## De dónde sale un número de versión
 

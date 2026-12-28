@@ -1,0 +1,51 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 20
+skinparam ranksep 90
+top to bottom direction
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary OpenSchemaView
+    boundary OpenSchemaApi
+    boundary ReplaceTokenView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SchemaController
+    control WebServiceFunctionController
+    control ExternalServiceController
+    control HealthLogController
+    control TokenController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Schema
+    entity WebServiceFunction
+    entity ServiceUser
+    entity ServiceRole
+    entity ExternalService
+    entity HealthLog
+    entity Token
+  }
+}
+
+OpenSchemaView -down-> SchemaController
+OpenSchemaApi -down-> SchemaController
+SchemaController -down-> Schema
+OpenSchemaView -down-> WebServiceFunctionController
+WebServiceFunctionController -down-> WebServiceFunction
+OpenSchemaView -down-> ExternalServiceController
+ExternalServiceController -down-> ServiceUser
+ExternalServiceController -down-> ServiceRole
+ExternalServiceController -down-> ExternalService
+OpenSchemaView -down-> HealthLogController
+HealthLogController -down-> HealthLog
+ReplaceTokenView -down-> TokenController
+TokenController -down-> Schema
+TokenController -down-> Token
+
+legend
+  Not drawn: the classes of other packages, and those that change a schema, in the next view
+end legend
+
+@enduml

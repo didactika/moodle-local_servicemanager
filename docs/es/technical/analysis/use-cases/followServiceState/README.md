@@ -1,0 +1,37 @@
+---
+id: UC-017
+name: followServiceState
+title: Seguir el estado de un servicio
+status: draft
+origin: code
+sourceOfTruth: code
+---
+
+# UC-017 Seguir el estado de un servicio — realización del análisis
+
+| Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
+| --- | --- | --- | --- | --- | --- |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/followServiceState/README.md) | **Análisis** | [Diseño](../../../design/use-cases/followServiceState/README.md) | [Implementación](../../../implementation/use-cases/followServiceState/README.md) | [Pruebas](../../../implementation/use-cases/followServiceState/README.md#pruebas) |
+
+Requisitos: [README](../../../requirements/use-cases/followServiceState/README.md)
+
+## Clases participantes
+
+| Clase | Estereotipo | Responsabilidad |
+| --- | --- | --- |
+| MoodleEvents | frontera | Lo que anuncia Moodle. |
+| SchemaController | control | Lee, crea y cambia los esquemas, tras comprobar lo que dicen. |
+| ExternalServiceController | control | Crea, ajusta, suspende y elimina el usuario, el rol y el servicio de un esquema. |
+| ExternalService | entidad | El servicio externo de Moodle con las funciones a las que puede llamar el consumidor y los usuarios autorizados en él. |
+| ServiceUser | entidad | El usuario de Moodle con el que llama el consumidor. |
+| Schema | entidad | La descripción YAML de un consumidor: sus funciones, capacidades adicionales, usuarios adicionales y rol, con el ID y el nombre que lo identifican. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `SchemaController` compara los dos estados y se detiene. |
+
+## Colaboración
+
+![Colaboración](./collaboration.svg)

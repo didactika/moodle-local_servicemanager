@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 60
+top to bottom direction
+
+actor "Maintainer" as actor1
+actor "Integration" as actor2
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DeleteSchemaView" as view
+    boundary "DeleteSchemaApi" as api
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+    control "ExternalServiceController" as ExternalServiceController
+    control "TokenController" as TokenController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Token" as Token
+    entity "ExternalService" as ExternalService
+    entity "ServiceRole" as ServiceRole
+    entity "ServiceUser" as ServiceUser
+    entity "HealthLog" as HealthLog
+    entity "SchemaVersion" as SchemaVersion
+    entity "Schema" as Schema
+  }
+}
+
+actor1 -down-> view : 1: confirms
+actor2 -down-> api : 2: asks to delete
+view -down-> SchemaController : 3: deleteSchema(schema)
+api -down-> SchemaController : 4: deleteSchema(schema)
+SchemaController -down-> ExternalServiceController : 5: deleteResources(schema)
+ExternalServiceController -down-> TokenController : 6: deleteToken(token)
+TokenController -down-> Token : 7: delete()
+ExternalServiceController -down-> ExternalService : 8: delete()
+ExternalServiceController -down-> ServiceRole : 9: delete()
+ExternalServiceController -down-> ServiceUser : 10: delete()
+SchemaController -down-> HealthLog : 11: deleteBySchema(schema)
+SchemaController -down-> SchemaVersion : 12: deleteBySchema(schema)
+SchemaController -down-> Schema : 13: delete()
+
+@enduml

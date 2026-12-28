@@ -1,0 +1,57 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+class manager {
+  +update_schema()
+  +restore_schema()
+  +says_the_same()
+}
+class history_manager {
+  +save_version()
+  +list_versions()
+  +get_version()
+  +rollback()
+}
+class version_resolver {
+  +next()
+  +latest()
+  +resolve()
+}
+class version_policy {
+  +check_update()
+  +check_rollback()
+}
+class version_rows {
+  +describe()
+}
+class compare_page
+class version_summary {
+  +changes()
+}
+class line_diff {
+  +rows()
+  +counts()
+}
+class version_cleanup_task {
+  +execute()
+}
+
+manager -down-> version_resolver
+manager -down-> version_policy
+manager -right-> history_manager
+version_rows -down-> history_manager
+compare_page -down-> history_manager
+compare_page -down-> version_summary
+compare_page -down-> line_diff
+history_manager -[hidden]down- version_cleanup_task
+
+legend
+  No dibujado: que history_manager pide a manager que restaure; version_cleanup_task usa solo la tabla
+end legend
+
+@enduml

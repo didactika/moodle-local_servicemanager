@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "importSchemas" as importSchemas {
+  state "Eligiendo el fichero" as ChoosingFile
+  state exists <<choice>>
+  state "Creando el esquema" as CreatingSchema
+  state "Buscando un ID y un nombre libres" as Renaming
+  state "Actualizando el esquema" as UpdatingSchema
+  state "Resultado mostrado" as ResultShown
+  [*] -down[bold]-> ChoosingFile : Responsable: selecciona Importar esquemas
+  ChoosingFile -left[dashed]-> ChoosingFile : error: [sin fichero] A1
+  ChoosingFile -down[bold]-> exists : Responsable: selecciona Importar
+  exists -down[bold]-> CreatingSchema : [ID nuevo]
+  exists -down[dashed]-> Renaming : [existe, Renombrar] A4
+  Renaming -down[dashed]-> CreatingSchema : lo renombra A4
+  exists -down[dashed]-> UpdatingSchema : [existe, Sobrescribir] A3
+  exists -down[dashed]-> ResultShown : [existe, Omitir] A2
+  CreatingSchema -down[bold]-> ResultShown : Sistema: lo crea
+  CreatingSchema -left[dashed]-> CreatingSchema : error: [no válido] A5
+  UpdatingSchema -down[dashed]-> ResultShown : actualizado A3
+  ResultShown -down[bold]-> [*]
+}
+
+@enduml

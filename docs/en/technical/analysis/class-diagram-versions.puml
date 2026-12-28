@@ -1,0 +1,57 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 20
+skinparam ranksep 90
+top to bottom direction
+
+package "Versions" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary RollbackSchemaView
+    boundary OpenVersionsView
+    boundary OpenVersionView
+    boundary CompareVersionsView
+    boundary Scheduler
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SchemaVersionController
+    control SchemaController
+    control ExternalServiceController
+    control WebServiceFunctionController
+    control DeleteOldVersionsController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity SchemaVersion
+    entity ServiceRole
+    entity ExternalService
+    entity ServiceUser
+    entity Schema
+    entity WebServiceFunction
+    entity SiteSettings
+  }
+}
+
+RollbackSchemaView -down-> SchemaVersionController
+SchemaVersionController -down-> SchemaVersion
+SchemaVersionController -right-> SchemaController
+SchemaController -down-> ExternalServiceController
+ExternalServiceController -down-> ServiceRole
+ExternalServiceController -down-> ExternalService
+ExternalServiceController -down-> ServiceUser
+SchemaController -down-> Schema
+OpenVersionsView -down-> SchemaController
+OpenVersionsView -down-> SchemaVersionController
+OpenVersionView -down-> SchemaVersionController
+OpenVersionView -down-> WebServiceFunctionController
+WebServiceFunctionController -down-> WebServiceFunction
+CompareVersionsView -down-> SchemaVersionController
+Scheduler -down-> DeleteOldVersionsController
+DeleteOldVersionsController -down-> SiteSettings
+DeleteOldVersionsController -down-> SchemaVersion
+RollbackSchemaView -[hidden]down- Scheduler
+
+legend
+  Not drawn: the classes of other packages
+end legend
+
+@enduml

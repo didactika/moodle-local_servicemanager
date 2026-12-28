@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Exchange" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary ImportSchemasView
+    boundary ExportSchemasView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ExchangeFileController
+    control SchemaController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity ExchangeFile
+    entity Schema
+    entity SchemaVersion
+  }
+}
+
+ImportSchemasView -down-> ExchangeFileController
+ExchangeFileController -down-> ExchangeFile
+ExchangeFileController -right-> SchemaController
+SchemaController -down-> Schema
+SchemaController -down-> SchemaVersion
+ExportSchemasView -down-> ExchangeFileController
+
+legend
+  Not drawn: the classes of other packages
+end legend
+
+@enduml

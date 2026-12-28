@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 25
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Sistema
+
+state "ESQUEMAS_EN_USO" as SCHEMAS_IN_USE
+state "ESTADO_SEGUIDO" as STATE_FOLLOWED
+state "ESQUEMAS_VALIDADOS" as SCHEMAS_VALIDATED
+state "COMPROBACIONES_GUARDADAS" as CHECKS_KEPT
+state "HISTORIAL_LIMPIO" as HISTORY_CLEAN
+state "REGISTRO_LIMPIO" as LOG_CLEAN
+
+[*] -down-> SCHEMAS_IN_USE
+SCHEMAS_IN_USE -down-> STATE_FOLLOWED : followServiceState
+SCHEMAS_IN_USE -down-> CHECKS_KEPT : checkHealth
+SCHEMAS_IN_USE -down-> SCHEMAS_VALIDATED : validateSchemas
+CHECKS_KEPT -down-> LOG_CLEAN : deleteOldChecks
+SCHEMAS_IN_USE -down-> HISTORY_CLEAN : deleteOldVersions
+STATE_FOLLOWED -down-> [*]
+LOG_CLEAN -down-> [*]
+SCHEMAS_VALIDATED -down-> [*]
+HISTORY_CLEAN -down-> [*]
+
+@enduml

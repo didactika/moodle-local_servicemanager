@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Lector" as A_Reader
+
+rectangle "local_servicemanager" {
+  package "Esquemas" {
+    usecase "Abrir el panel de esquemas" as UC_openSchemas
+    usecase "Abrir un esquema" as UC_openSchema
+    usecase "Consultar la referencia del YAML" as UC_openFormatReference
+  }
+  package "Intercambio" {
+    usecase "Exportar esquemas" as UC_exportSchemas
+  }
+  package "Estado" {
+    usecase "Abrir las comprobaciones de un esquema" as UC_openHealthChecks
+  }
+}
+
+A_Reader --> UC_openSchemas
+A_Reader --> UC_openSchema
+A_Reader --> UC_exportSchemas
+A_Reader --> UC_openHealthChecks
+A_Reader --> UC_openFormatReference
+
+legend
+  No dibujados: 16 casos de uso de otros actores
+end legend
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+participant "import.php" as page
+participant "importer" as importer
+participant "manager" as manager
+
+A -> page : fichero, acción
+opt A1 sin fichero
+  page --> A : lo pide
+end
+loop cada YAML del fichero
+  page -> importer : import_single(yaml, action)
+  alt ID nuevo
+    importer -> manager : create_schema(yaml)
+  else A2 omitir
+    importer --> page : skipped
+  else A3 sobrescribir
+    importer -> manager : update_schema(id, yaml)
+  else A4 renombrar
+    importer -> importer : ID y nombre libres
+    importer -> manager : create_schema(yaml)
+  else A5 no válido
+    importer --> page : failed, motivo
+  end
+end
+page --> A : el resultado de cada uno
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "exportSchemas" as exportSchemas {
+  state "Dashboard open" as DashboardOpen
+  state "Every schema" as EverySchema
+  state "Several chosen" as SeveralChosen
+  state found <<choice>>
+  state "File downloaded" as FileDownloaded
+  state "Reason shown" as ReasonShown
+  [*] -down[bold]-> DashboardOpen
+  DashboardOpen -left[dashed]-> EverySchema : Export All A1
+  DashboardOpen -right[dashed]-> SeveralChosen : chooses several A2
+  DashboardOpen -down[bold]-> found : Reader: selects Export
+  EverySchema -down[dashed]-> found : one ZIP A1
+  SeveralChosen -down[dashed]-> found : Export A2
+  found -down[bold]-> FileDownloaded : [some]
+  found -down[dashed]-> ReasonShown : error: [none] A3
+  FileDownloaded -down[bold]-> [*]
+  ReasonShown -down-> [*]
+}
+
+@enduml

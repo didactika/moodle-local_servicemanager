@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "deleteSchema" as deleteSchema {
+  state "Confirmando" as Confirming
+  state "Confirmando varios" as ConfirmingSeveral
+  state "Eliminando" as Deleting
+  state "Panel con el resultado" as DashboardResult
+  [*] -down[bold]-> Confirming : Responsable: selecciona Eliminar
+  [*] -down[dashed]-> ConfirmingSeveral : varios esquemas A2
+  Confirming -down[bold]-> Deleting : Responsable: confirma
+  ConfirmingSeveral -down[dashed]-> Deleting : confirma A2
+  Deleting -down[bold]-> DashboardResult : Sistema: recursos y registros
+  Confirming -left[dashed]-> DashboardResult : error: [no encontrado] A3
+  Confirming -left[dotted]-> [*] : cancelar A1
+  DashboardResult -down[bold]-> [*]
+}
+
+@enduml

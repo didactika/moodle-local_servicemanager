@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openSchemas" as openSchemas {
+  state "Dashboard open" as DashboardOpen
+  state matches <<choice>>
+  state "Results shown" as ResultsShown
+  state "Nothing found" as NothingFound
+  state "No schemas yet" as NoSchemas
+  [*] -down[bold]-> DashboardOpen : Reader: opens Dashboard
+  DashboardOpen -left[dashed]-> NoSchemas : [none] A1
+  DashboardOpen -right[dashed]-> DashboardOpen : [over 1,000] A3
+  NoSchemas -down-> [*]
+  DashboardOpen -down[bold]-> matches : Reader: searches or filters
+  matches -down[bold]-> ResultsShown : [some]
+  matches -right[dashed]-> NothingFound : [none] A2
+  NothingFound -up[dashed]-> DashboardOpen : clears the search A2
+  ResultsShown -down[bold]-> [*]
+}
+
+@enduml

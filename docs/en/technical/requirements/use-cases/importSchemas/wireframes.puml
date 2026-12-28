@@ -1,0 +1,15 @@
+@startsalt
+{+
+  <b>Import Schemas</b>
+  { Import File | [Choose a file...] }
+  { When schema ID exists | ^Skip (keep existing)^ }
+  { [Import] | [Cancel] }
+  --
+  <b>Import result</b>
+  {#
+    CRM link | crm.link | Imported
+    Library (imported) | library.imported | Imported
+    Forms | forms | Failed
+  }
+}
+@endsalt

@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Delete</b>
+  Are you sure you want to delete schema "CRM link"?
+  This will also delete the associated user, role, and service.
+  --
+  { [Cancel] | [Continue] }
+}
+@endsalt

@@ -19,10 +19,12 @@ Analysis: [README](../../../analysis/use-cases/checkHealth/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `health_check::execute` | task | `classes/task/health_check.php:48` |
-| `inspector::inspect` | service | `classes/health/inspector.php:76` |
-| `status_summary::describe` | service | `classes/health/status_summary.php:39` |
-| `notification\manager::send_daily_report` | service | `classes/notification/manager.php:41` |
+| `health_check::execute` | scheduled task | `classes/task/health_check.php:48` |
+| `health_check::report` | method | `classes/task/health_check.php:114` |
+| `inspector::inspect` | method | `classes/health/inspector.php:76` |
+| `status_summary::describe` | method | `classes/health/status_summary.php:39` |
+| `manager::send_daily_report` | method | `classes/notification/manager.php:41` |
+| `manager::adopt_service_state` | method | `classes/schema/manager.php:245` |
 
 ## Sequence
 
@@ -32,12 +34,12 @@ Analysis: [README](../../../analysis/use-cases/checkHealth/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `inspect(schema)` | a stored schema | status, message and details by area | a stored YAML that cannot be read is critical |
+| `health_check::execute` | `healthcheck_enabled`, `notification_level`, `notification_emails`, `notify_admins` | a status and a check for each schema, and a mail | none; the reason is in the check |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_servicemanager_schemas` | read, update (status) |
-| `local_servicemanager_logs` | insert |
-| `user`, `external_services`, `external_tokens` | read |
+| `local_servicemanager_logs` | create |
+| `local_servicemanager_schemas` | update |
+| `external_functions`, `external_services`, `external_tokens`, `user` | read |

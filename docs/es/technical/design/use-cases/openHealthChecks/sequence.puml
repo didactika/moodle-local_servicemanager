@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Lector" as A
+participant "health.php" as page
+participant "health_page" as data
+database "local_servicemanager_logs" as db
+
+loop cada estado, página o tamaño
+  A -> page : id, status, page, perpage
+  page -> data : valores válidos (A3)
+  data -> db : recuentos y una página
+  alt alguna
+    data --> A : las comprobaciones
+  else A2 ninguna con ese estado
+    data --> A : ninguna tiene este estado
+  else A1 nunca comprobado
+    data --> A : todavía sin comprobar
+  end
+end
+
+@enduml

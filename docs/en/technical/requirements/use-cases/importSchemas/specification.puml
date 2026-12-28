@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "importSchemas" as importSchemas {
+  state "Choosing the file" as ChoosingFile
+  state exists <<choice>>
+  state "Creating the schema" as CreatingSchema
+  state "Finding a free ID and name" as Renaming
+  state "Updating the schema" as UpdatingSchema
+  state "Result shown" as ResultShown
+  [*] -down[bold]-> ChoosingFile : Maintainer: selects Import Schemas
+  ChoosingFile -left[dashed]-> ChoosingFile : error: [no file] A1
+  ChoosingFile -down[bold]-> exists : Maintainer: selects Import
+  exists -down[bold]-> CreatingSchema : [new ID]
+  exists -down[dashed]-> Renaming : [exists, Rename] A4
+  Renaming -down[dashed]-> CreatingSchema : renames it A4
+  exists -down[dashed]-> UpdatingSchema : [exists, Overwrite] A3
+  exists -down[dashed]-> ResultShown : [exists, Skip] A2
+  CreatingSchema -down[bold]-> ResultShown : System: creates it
+  CreatingSchema -left[dashed]-> CreatingSchema : error: [not valid] A5
+  UpdatingSchema -down[dashed]-> ResultShown : updated A3
+  ResultShown -down[bold]-> [*]
+}
+
+@enduml

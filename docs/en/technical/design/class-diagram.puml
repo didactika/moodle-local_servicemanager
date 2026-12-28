@@ -1,56 +1,58 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+hide empty members
+skinparam nodesep 20
+skinparam ranksep 60
 top to bottom direction
 
-package "Entry points" {
-  class "external functions" as External
-  class "pages and AMD" as Pages
-  class "scheduled tasks" as Tasks
-  class "observer" as Observer
+package "Entry points" as entry {
+  class external
+  class output
+  class form
+  class observer
+  class task
 }
-
-package "Schema" {
-  class "schema manager" as Manager
-  class validator
-  class version_resolver
-  class version_policy
-  class provisioner
-  class history_manager
+package "schema" as ns_schema {
   class importer
+  class manager
+  class history_manager
+  class validator
+  class provisioner
 }
-
-package "Automation" {
+package "automation" as ns_automation {
   class user_manager
   class role_manager
   class service_manager
   class token_manager
-  class capability_calculator
 }
-
-package "Health" {
+package "health" as ns_health {
   class inspector
-  class "notification manager" as Notifier
+}
+package "notification" as ns_notification {
+  class "manager" as notifier
 }
 
-External --> Manager
-Pages --> Manager
-Pages --> importer
-Tasks --> inspector
-Tasks --> Notifier
-Observer --> Manager
-Manager --> validator
-Manager --> version_resolver
-Manager --> version_policy
-Manager --> provisioner
-Manager --> history_manager
-importer --> Manager
-provisioner --> user_manager
-provisioner --> role_manager
-provisioner --> service_manager
-provisioner --> token_manager
-provisioner --> capability_calculator
-inspector --> capability_calculator
+external -down-> manager
+output -down-> manager
+form -down-> validator
+observer -down-> manager
+task -down-> manager
+task -down-> inspector
+task -down-> notifier
+importer -down-> manager
+manager -down-> validator
+manager -down-> provisioner
+manager -right-> history_manager
+provisioner -down-> user_manager
+provisioner -down-> role_manager
+provisioner -down-> service_manager
+provisioner -down-> token_manager
+user_manager -[hidden]down- service_manager
+role_manager -[hidden]down- token_manager
+
+legend
+  Not drawn: the classes inside each namespace, in the views below
+end legend
 
 @enduml

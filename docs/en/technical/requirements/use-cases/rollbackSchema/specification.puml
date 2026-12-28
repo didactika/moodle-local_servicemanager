@@ -2,25 +2,26 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "rollbackSchema" as rollbackSchema {
-  state " " as History
-  state " " as Confirming
-  state " " as Restoring
-  state " " as Done
-
-  [*] --> History : Maintainer opens the version history
-  History --> Confirming : Maintainer chooses Rollback on a version
-  Confirming --> History : Maintainer cancels
-  Confirming --> Restoring : Maintainer confirms
-  Restoring --> History : System refuses and says why
-  Restoring --> Done : System keeps the state it leaves, then brings everything in line with the version
-  Done --> [*] : System shows the history with the new current version
-
-  note on link
-    Maintainer: confirms
-    System: backs up, restores
-  end note
+  state "Choosing a version" as ChoosingVersion
+  state "Confirming" as Confirming
+  state owned <<choice>>
+  state "Going back" as GoingBack
+  state restored <<choice>>
+  state "History drawn again" as HistoryShown
+  [*] -down[bold]-> ChoosingVersion
+  ChoosingVersion -down[bold]-> Confirming : Maintainer: selects Rollback
+  Confirming -up[dotted]-> ChoosingVersion : cancel A1
+  Confirming -down[bold]-> owned : Maintainer: confirms
+  owned -right[dashed]-> ChoosingVersion : error: [not of this schema] A2
+  owned -down[bold]-> GoingBack : [of this schema]
+  GoingBack -down[bold]-> restored : System: backup, YAML and resources
+  restored -left[dashed]-> ChoosingVersion : error: [not valid now] A3
+  restored -down[bold]-> HistoryShown : [restored]
+  HistoryShown -down[bold]-> [*]
 }
 
 @enduml

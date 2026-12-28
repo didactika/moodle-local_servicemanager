@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "System" as A
+participant "cleanup_logs" as task
+database "local_servicemanager_logs" as db
+
+A -> task : every minute
+alt cleanup on
+  task -> db : counts and deletes the old ones
+  task --> A : log of the task
+else A1 cleanup off
+  task --> A : log of the task
+end
+
+@enduml

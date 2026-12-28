@@ -1,0 +1,15 @@
+@startsalt
+{+
+  <b>Importar esquemas</b>
+  { Archivo de importación | [Seleccione un archivo...] }
+  { Cuando el ID del esquema ya existe | ^Omitir (conservar el existente)^ }
+  { [Importar] | [Cancelar] }
+  --
+  <b>Resultado de la importación</b>
+  {#
+    CRM link | crm.link | Importado
+    Biblioteca (imported) | library.imported | Importado
+    Forms | forms | Fallido
+  }
+}
+@endsalt

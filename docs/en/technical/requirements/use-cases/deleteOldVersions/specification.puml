@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "deleteOldVersions" as deleteOldVersions {
+  state enabled <<choice>>
+  state "Counting the versions" as CountingVersions
+  state "Old versions deleted" as VersionsDeleted
+  state "Nothing deleted" as NothingDeleted
+  [*] -down[bold]-> enabled : System: the task runs
+  enabled -down[bold]-> CountingVersions : [retention on]
+  enabled -down[dashed]-> NothingDeleted : [off or not valid] A1
+  CountingVersions -down[bold]-> VersionsDeleted : System: those over the limit
+  VersionsDeleted -down[bold]-> [*]
+  NothingDeleted -down-> [*]
+}
+
+@enduml
