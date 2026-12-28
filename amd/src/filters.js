@@ -25,6 +25,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import {dayIn} from 'local_servicemanager/listing';
+
 /** The width the search keeps beside the filters before they are grouped, in pixels (10rem). */
 const SEARCH_ROOM = 160;
 
@@ -38,12 +40,14 @@ const iso = (date) => [date.getFullYear(), String(date.getMonth() + 1).padStart(
     .join('-');
 
 /**
- * The usual periods, counted from today.
+ * The usual periods, counted from today in the time zone of the person.
  *
+ * @param {string} timezone Name of the time zone.
  * @returns {Object<string, string[]>} The first and the last day of each period.
  */
-export const presets = () => {
-    const today = new Date();
+export const presets = (timezone) => {
+    const [year, month, day] = dayIn(timezone).split('-').map(Number);
+    const today = new Date(year, month - 1, day);
     const back = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
     return {
         today: [iso(today), iso(today)],

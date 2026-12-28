@@ -71,6 +71,7 @@ class dashboard_page implements \renderable, \templatable {
         return [
             'canmanage' => $canmanage,
             'sesskey' => sesskey(),
+            'timezone' => \core_date::get_user_timezone(),
             'hasschemas' => !empty($rows),
             'schemas' => $rows,
             'truncated' => $total > self::MAX_SCHEMAS,

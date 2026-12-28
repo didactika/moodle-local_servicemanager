@@ -36,7 +36,7 @@ import {
     addressKeeper,
     drawPager,
     hasWords,
-    inDates,
+    dateFilter,
     loadPagerStrings,
     readState,
     PAGE_SIZES,
@@ -109,7 +109,8 @@ export const init = () => {
     };
 
     const render = () => {
-        const found = rows.filter((row) => inDates(Number(row.dataset.at), state) &&
+        const inDates = dateFilter(state, root.dataset.timezone);
+        const found = rows.filter((row) => inDates(Number(row.dataset.at)) &&
             hasWords(row.dataset.text.toLowerCase(), state.query));
         const range = pageOf(state.page, state.perpage, found.length);
         state.page = range.page;
@@ -142,7 +143,8 @@ export const init = () => {
     };
 
     const dateLabel = () => {
-        const found = Object.entries(presets()).find(([, days]) => days[0] === state.from && days[1] === state.to);
+        const found = Object.entries(presets(root.dataset.timezone))
+            .find(([, days]) => days[0] === state.from && days[1] === state.to);
         if (found) {
             return dateMenu.querySelector(`[data-preset="${found[0]}"]`).textContent.trim();
         }
@@ -173,7 +175,7 @@ export const init = () => {
     dateMenu.addEventListener('click', (event) => {
         const preset = event.target.closest('[data-preset]');
         if (preset) {
-            const [first, last] = presets()[preset.dataset.preset];
+            const [first, last] = presets(root.dataset.timezone)[preset.dataset.preset];
             filters.open(null, false);
             set({from: first, to: last});
         }

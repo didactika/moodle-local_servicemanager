@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.6-m400] - 2026-12-28
+
+### Fixed
+
+- The usual periods of the date filter, such as **Today**, are counted from the current day in the time zone of the person in Moodle, not in the one of the browser. The rows are matched by their day in that time zone too, so those near midnight are no longer left out or let in by mistake.
+
 ## [1.2.5-m400] - 2026-12-28
 
 ### Fixed

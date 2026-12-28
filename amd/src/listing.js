@@ -54,31 +54,64 @@ export const postForm = (url, fields) => {
 };
 
 /**
- * The start of the day that a date field names, in Unix time.
+ * Writes the day that a moment falls on in a time zone, as a date field writes it. A zone that the browser does not know is read
+ * as the zone of the browser.
  *
- * @param {String} day The date, such as 2026-10-13.
- * @param {Boolean} end True for the last second of the day.
- * @returns {Number|null} Seconds since 1970, or null when there is no date.
+ * @param {String} timezone Name of the time zone, such as Europe/Madrid.
+ * @returns {Function} Call it with a moment to have its day.
  */
-const dayTime = (day, end) => {
-    if (!day) {
-        return null;
+export const dayFormatter = (timezone) => {
+    const options = {year: 'numeric', month: '2-digit', day: '2-digit'};
+    let format;
+    try {
+        format = new Intl.DateTimeFormat('en-CA', {...options, timeZone: timezone});
+    } catch (error) {
+        if (!(error instanceof RangeError)) {
+            throw error;
+        }
+        format = new Intl.DateTimeFormat('en-CA', options);
     }
-    const start = new Date(day + 'T00:00:00').getTime() / 1000;
-    return Number.isNaN(start) ? null : start + (end ? 86399 : 0);
+    return (date) => {
+        const parts = Object.fromEntries(format.formatToParts(date).map((part) => [part.type, part.value]));
+        return `${parts.year}-${parts.month}-${parts.day}`;
+    };
 };
 
 /**
- * Whether a moment is inside the dates that were asked for.
+ * The day that a moment falls on in a time zone.
  *
- * @param {Number} at Unix time of the row.
- * @param {Object} state What was asked, with from and to as date fields write them.
- * @returns {Boolean} True when it is inside.
+ * @param {String} timezone Name of the time zone.
+ * @param {Date} date The moment, now when not given.
+ * @returns {String} The day, as year-month-day.
  */
-export const inDates = (at, state) => {
-    const lower = dayTime(state.from, false);
-    const upper = dayTime(state.to, true);
-    return !((lower !== null && at < lower) || (upper !== null && at > upper));
+export const dayIn = (timezone, date = new Date()) => dayFormatter(timezone)(date);
+
+/**
+ * A day of the range, when what was written is one.
+ *
+ * @param {String} day The date, such as 2026-10-13.
+ * @returns {String} The same date, or an empty text when there is no date.
+ */
+const boundDay = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) ? day : '');
+
+/**
+ * Tells whether moments are inside the dates that were asked for.
+ *
+ * @param {Object} state What was asked, with from and to as date fields write them.
+ * @param {String} timezone Name of the time zone that the days are counted in.
+ * @returns {Function} Call it with the Unix time of a row: true when it is inside.
+ */
+export const dateFilter = (state, timezone) => {
+    const from = boundDay(state.from);
+    const to = boundDay(state.to);
+    if (!from && !to) {
+        return () => true;
+    }
+    const dayOf = dayFormatter(timezone);
+    return (at) => {
+        const day = dayOf(new Date(at * 1000));
+        return !((from && day < from) || (to && day > to));
+    };
 };
 
 /**
