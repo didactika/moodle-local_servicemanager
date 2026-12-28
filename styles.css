@@ -109,6 +109,11 @@
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
 }
 
+.lsm [class*=-warning],
+.path-local-servicemanager .modal [class*=-warning] {
+    --dd-c-ink: color-mix(in srgb, var(--dd-c) 40%, var(--dd-ink));
+}
+
 .lsm {
     display: grid;
     gap: 1.25rem;
