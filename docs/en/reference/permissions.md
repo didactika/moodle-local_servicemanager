@@ -9,7 +9,7 @@ order: 40
 | `local/servicemanager:view` | Managers | The dashboard, the page of a schema, its health checks, exporting and the documentation inside Moodle. Also a past version and the comparison of two, by their address. |
 | `local/servicemanager:manage` | Site administrators only | Create, edit, import, enable, disable and delete schemas, see the version history, roll back and make tokens. |
 
-Both are checked for the whole site.
+Both are checked for the whole site. The dashboard and the page of a schema open with either of the two.
 
 Give `local/servicemanager:manage` to another role only on purpose. Whoever has it creates users, roles with any capability and tokens, and can search the accounts of the site from the form. Moodle marks it with the configuration and personal data risks.
 

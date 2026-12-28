@@ -40,7 +40,7 @@ How it is done: [The dashboard](page:guides/dashboard).
 
 ## Preconditions
 
-- The administrator has `moodle/site:config`; the dashboard needs `local/servicemanager:view` too.
+- The administrator has `moodle/site:config`; the dashboard needs `local/servicemanager:view` or `local/servicemanager:manage` too.
 
 ## Postconditions
 

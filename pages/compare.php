@@ -52,6 +52,8 @@ $schema = $manager->get_schema($id);
 if (!$schema) {
     throw new \moodle_exception('schema_not_found', 'local_servicemanager');
 }
+$historymanager->require_version($id, $v1);
+$historymanager->require_version($id, $v2);
 
 $urlparams = ['id' => $id, 'v1' => $v1, 'v2' => $v2];
 $PAGE->set_url(new moodle_url('/local/servicemanager/pages/compare.php', $urlparams));

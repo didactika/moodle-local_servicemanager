@@ -119,7 +119,26 @@ class history_manager {
     }
 
     /**
+     * Get a version record that must belong to a schema.
+     *
+     * @param int $schemaid Schema ID.
+     * @param int $historyid History record ID.
+     * @return \stdClass The history record.
+     * @throws \moodle_exception If there is no such record or it is of another schema.
+     */
+    public function require_version(int $schemaid, int $historyid): \stdClass {
+        $version = $this->get_version($historyid);
+        if (!$version || (int) $version->schemaid !== $schemaid) {
+            throw new \moodle_exception('historynotfound', 'local_servicemanager');
+        }
+
+        return $version;
+    }
+
+    /**
      * Rollback schema to a previous version.
+     *
+     * The state being left is kept as a version when the history does not end in it, and only once the rollback succeeded.
      *
      * @param int $schemaid Schema ID.
      * @param int $historyid History record ID to rollback to.
@@ -129,35 +148,27 @@ class history_manager {
     public function rollback(int $schemaid, int $historyid): bool {
         global $DB;
 
-        $history = $this->get_version($historyid);
-        if (!$history || $history->schemaid != $schemaid) {
-            throw new \moodle_exception('historynotfound', 'local_servicemanager');
-        }
-
+        $history = $this->require_version($schemaid, $historyid);
         $manager = new manager();
 
-        // Save current state before rollback ONLY if it differs from the last history entry.
-        // This prevents "Backup before rollback" if we are already sitting on a known history state.
         $current = $DB->get_record('local_servicemanager_schemas', ['id' => $schemaid]);
+        $needsbackup = false;
         if ($current) {
-            $parser = new yaml_parser();
-            $currenthash = $parser->get_hash($current->yaml_content);
             $latest = $this->get_history($schemaid, 1);
-            $latesthash = (!empty($latest)) ? reset($latest)->yaml_hash : '';
-
-            // If the current content is DIFFERENT from the latest history entry, save it.
-            if ($currenthash !== $latesthash) {
-                $this->save_version(
-                    $schemaid,
-                    $current->version,
-                    $current->yaml_content,
-                    get_string('rollback_backup', 'local_servicemanager')
-                );
-            }
+            $latesthash = $latest ? reset($latest)->yaml_hash : '';
+            $needsbackup = (new yaml_parser())->get_hash($current->yaml_content) !== $latesthash;
         }
 
-        // Restore historical content: this is the one path allowed to move the version backwards.
         $manager->restore_schema($schemaid, $history->yaml_content);
+
+        if ($needsbackup) {
+            $this->save_version(
+                $schemaid,
+                $current->version,
+                $current->yaml_content,
+                get_string('rollback_backup', 'local_servicemanager')
+            );
+        }
 
         // DO NOT log a new history entry for the rollback result itself.
         // Ideally, we just moved the state to a previous point.

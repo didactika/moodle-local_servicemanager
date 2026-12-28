@@ -125,8 +125,10 @@ class provisioner {
      * recreating anything that was deleted behind the plugin's back.
      *
      * Each repair is written to the schema record as it happens, so if a later
-     * step fails the record still points at what actually exists. The users whose
-     * address the definition no longer lists lose their authorisation.
+     * step fails the record still points at what actually exists. A service user
+     * that had to be recreated gets the role and the authorisation on the service,
+     * as on the first provisioning. The users whose address the definition no
+     * longer lists lose their authorisation.
      *
      * @param \stdClass $existing Stored schema record, with the YAML it had before this definition
      * @param schema_definition $definition Parsed schema
@@ -144,6 +146,11 @@ class provisioner {
 
         $this->servicemanager->reset_functions($serviceid);
         $this->servicemanager->add_functions_to_service($serviceid, $definition->get_functions());
+
+        if ($userid !== (int) $existing->userid) {
+            $this->rolemanager->assign_role_to_user($roleid, $userid);
+            $this->servicemanager->authorize_user($serviceid, $userid);
+        }
 
         $this->deauthorize_removed_users($existing, $definition, $serviceid, $userid);
 

@@ -35,7 +35,7 @@ Requisitos: [README](../../../requirements/use-cases/rollbackSchema/README.md)
 | --- | --- |
 | A1 | La vista cierra la ventana; no se pidió nada. |
 | A2 | `SchemaVersionController` la rechaza tras `find`. |
-| A3 | `SchemaController` la rechaza en `restoreSchema`; `SchemaVersionController` ya conservó la copia. |
+| A3 | `SchemaController` la rechaza en `restoreSchema`; `SchemaVersionController` no conserva ninguna copia. |
 
 ## Colaboración
 

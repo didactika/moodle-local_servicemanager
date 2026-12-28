@@ -35,7 +35,7 @@ Press **Rollback**, the round arrow, on an earlier version.
 
 1. Press **Rollback** to confirm.
 
-The role, the service and the functions are brought in line with that version. If the state you leave is not the newest version of the history, it is kept first with the reason **Backup before rollback**. This is the only way for a schema to go back to a lower version number.
+The role, the service and the functions are brought in line with that version. If the state you leave is not the newest version of the history, it is kept, once the rollback succeeds, with the reason **Backup before rollback**. This is the only way for a schema to go back to a lower version number.
 
 ## Where a version number comes from
 

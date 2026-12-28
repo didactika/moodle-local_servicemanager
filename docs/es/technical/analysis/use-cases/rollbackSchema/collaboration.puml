@@ -28,12 +28,12 @@ package "Versiones" as pkg {
 actor1 -down-> view : 1: confirma la versión
 view -down-> SchemaVersionController : 2: rollBack(schema, version)
 SchemaVersionController -down-> SchemaVersion : 3: find(id)
-SchemaVersionController -down-> SchemaVersion : 4: createBackup(yaml)
-SchemaVersionController -right-> SchemaController : 5: restoreSchema(schema, yaml)
-SchemaController -down-> ExternalServiceController : 6: adjustResources(schema)
-ExternalServiceController -down-> ServiceRole : 7: replaceCapabilities()
-ExternalServiceController -down-> ExternalService : 8: replaceFunctions()
-ExternalServiceController -down-> ServiceUser : 9: update(name)
-SchemaController -down-> Schema : 10: update(data)
+SchemaVersionController -right-> SchemaController : 4: restoreSchema(schema, yaml)
+SchemaController -down-> ExternalServiceController : 5: adjustResources(schema)
+ExternalServiceController -down-> ServiceRole : 6: replaceCapabilities()
+ExternalServiceController -down-> ExternalService : 7: replaceFunctions()
+ExternalServiceController -down-> ServiceUser : 8: update(name)
+SchemaController -down-> Schema : 9: update(data)
+SchemaVersionController -down-> SchemaVersion : 10: createBackup(yaml)
 
 @enduml

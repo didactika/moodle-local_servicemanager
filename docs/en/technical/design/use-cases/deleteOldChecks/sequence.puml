@@ -7,7 +7,7 @@ actor "System" as A
 participant "cleanup_logs" as task
 database "local_servicemanager_logs" as db
 
-A -> task : every minute
+A -> task : once a day
 alt cleanup on
   task -> db : counts and deletes the old ones
   task --> A : log of the task

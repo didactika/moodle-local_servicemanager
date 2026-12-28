@@ -87,7 +87,7 @@ class health_check extends \core\task\scheduled_task {
 
         $this->report($issues, $healthyschemas);
 
-        mtrace('Service Schema Health Check completed. Checked ' . count($schemas) .
+        mtrace('Service Schema Health Check completed. Checked ' . (count($issues) + count($healthyschemas)) .
             ' schemas, found ' . count($issues) . ' with issues.');
     }
 

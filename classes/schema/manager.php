@@ -335,12 +335,6 @@ class manager {
             $this->versionpolicy->check_update($existing, $definition->get_version(), $contentchanged);
         }
 
-        // Record the version being installed, so history reflects the timeline.
-        $newhash = $this->parser->get_hash($yamlcontent);
-        if ($newhash !== $existing->yaml_hash || $definition->get_version() !== $existing->version) {
-            $this->record_version($id, $definition, $yamlcontent, 'schema_updated_success');
-        }
-
         $warnings = array_merge(
             $validation['warnings'],
             $this->provisioner->reconcile($existing, $definition)
@@ -350,6 +344,10 @@ class manager {
         $record->id = $id;
         $record->timemodified = time();
         $DB->update_record('local_servicemanager_schemas', $record);
+
+        if ($record->yaml_hash !== $existing->yaml_hash || $definition->get_version() !== $existing->version) {
+            $this->record_version($id, $definition, $yamlcontent, 'schema_updated_success');
+        }
 
         return [
             'warnings' => $warnings,

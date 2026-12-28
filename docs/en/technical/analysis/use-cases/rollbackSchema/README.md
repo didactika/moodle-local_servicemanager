@@ -35,7 +35,7 @@ Requirements: [README](../../../requirements/use-cases/rollbackSchema/README.md)
 | --- | --- |
 | A1 | The view closes the window; nothing was asked for. |
 | A2 | `SchemaVersionController` refuses it after `find`. |
-| A3 | `SchemaController` refuses it in `restoreSchema`; `SchemaVersionController` already kept the backup. |
+| A3 | `SchemaController` refuses it in `restoreSchema`; `SchemaVersionController` keeps no backup. |
 
 ## Collaboration
 

@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/followServiceState/README.md)
 | `observer::webservice_service_updated` | observador | `classes/observer.php:35` | sí |
 | `manager::adopt_service_state` | método | `classes/schema/manager.php:245` | sí |
 | `manager::is_enabled` | método | `classes/schema/manager.php:232` | sí |
-| `provisioner::set_enabled` | método | `classes/schema/provisioner.php:230` | sí |
+| `provisioner::set_enabled` | método | `classes/schema/provisioner.php:237` | sí |
 
 ## Pruebas
 

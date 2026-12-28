@@ -5,6 +5,24 @@ All notable changes to the Web Service Manager plugin will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3-m400] - 2026-12-28
+
+### Changed
+
+- The task that deletes old health checks runs once a day, at a random minute after 2:00, instead of every minute.
+- A person who has `local/servicemanager:manage` and not `local/servicemanager:view` can open the dashboard and the page of a schema, where creating or editing a schema ends.
+
+### Fixed
+
+- A service user that an update creates again, because it had been deleted, gets its role and the authorisation on the service.
+- An import with **Rename** also rewrites the `id` line when it has a comment.
+- A version is not kept in the history when applying it fails, and neither is the backup of a rollback that is refused.
+- The errors of an uploaded file are shown as text.
+- The addresses listed in `additional_users` are declared and exported as personal data. They are not deleted, as that would rewrite the schema and its history.
+- The comparison refuses versions that do not belong to the schema.
+- A schema that cannot be read no longer stops the health check task, and its check says that it failed.
+- The bulk actions do not count schemas that do not exist, and the health check task does not count disabled schemas as checked.
+
 ## [1.2.2-m400] - 2026-12-28
 
 ### Changed

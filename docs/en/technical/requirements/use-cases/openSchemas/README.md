@@ -40,7 +40,7 @@ How it is done: [The dashboard](page:guides/dashboard).
 
 ## Preconditions
 
-- The person or the account of the integration has `local/servicemanager:view`.
+- The person has `local/servicemanager:view` or `local/servicemanager:manage`; the account of the integration has `local/servicemanager:view`.
 
 ## Postconditions
 

@@ -40,7 +40,7 @@ Cómo se hace: [El panel](page:guides/dashboard).
 
 ## Precondiciones
 
-- La persona o la cuenta de la integración tiene `local/servicemanager:view`.
+- La persona tiene `local/servicemanager:view` o `local/servicemanager:manage`; la cuenta de la integración tiene `local/servicemanager:view`.
 
 ## Postcondiciones
 

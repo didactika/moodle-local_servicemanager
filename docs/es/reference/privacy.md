@@ -12,7 +12,7 @@ order: 50
 | La cuenta de servicio de cada esquema | La cuenta que crea el plugin, que no es de ninguna persona. |
 | Las direcciones de correo de `additional_users` | Escritas en el YAML del esquema y de sus versiones. |
 
-El plugin declara los dos primeros a las herramientas de privacidad de Moodle. Los registros de comprobación guardan el resultado de las comprobaciones.
+El plugin declara los tres a las herramientas de privacidad de Moodle. Las direcciones se exportan para la persona que las tiene, pero no se eliminan, porque habría que reescribir el esquema y su historial. Los registros de comprobación guardan el resultado de las comprobaciones.
 
 ## Qué sale del sitio
 

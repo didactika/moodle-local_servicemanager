@@ -28,4 +28,4 @@ In **Site administration > Server > Scheduled tasks**. The default times are:
 | Service Schema Health Check (`\local_servicemanager\task\health_check`) | Daily at 07:00 | [Checks every enabled schema](page:guides/health-checks) and sends the report. |
 | Scheduled schema validation (`\local_servicemanager\task\scheduled_validation_task`) | Daily at 03:00 | Writes what it finds to the log of the task. |
 | Clean up old schema versions (`\local_servicemanager\task\version_cleanup_task`) | Daily at 02:00 | Applies the retention of versions. |
-| Service Schema Log Cleanup (`\local_servicemanager\task\cleanup_logs`) | Every minute | Applies the retention of health logs. |
+| Service Schema Log Cleanup (`\local_servicemanager\task\cleanup_logs`) | Once a day, at a random minute after 02:00 | Applies the retention of health logs. |

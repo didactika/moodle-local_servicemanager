@@ -26,13 +26,13 @@ manager -> manager : siguiente (A3), misma (A4)
 alt A1 no válido u otro ID
   manager --> page : error
 else válido
-  manager -> db : conserva la versión
   manager -> provisioner : reconcile()
   opt A5 algo ya no existe
     provisioner -> provisioner : lo crea de nuevo
   end
   provisioner --> manager : warnings
   manager -> db : actualiza el esquema
+  manager -> db : conserva la versión
   page --> A : página del esquema
 end
 

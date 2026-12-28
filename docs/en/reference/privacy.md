@@ -12,7 +12,7 @@ order: 50
 | The service account of each schema | The account the plugin creates, which belongs to no person. |
 | Email addresses listed in `additional_users` | Written in the YAML of the schema and of its versions. |
 
-The plugin declares the first two to the privacy tools of Moodle. The health logs hold the result of the checks.
+The plugin declares all three to the privacy tools of Moodle. The addresses are exported for the person who has them, but not deleted, as that would rewrite the schema and its history. The health logs hold the result of the checks.
 
 ## What leaves the site
 

@@ -14,8 +14,8 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | ID | Requisito | Prioridad | Origen | Confirmado por | Casos de uso |
 | --- | --- | --- | --- | --- | --- |
 | RF-001 | Un responsable crea un servicio a partir de un esquema, escrito en un formulario guiado o en YAML: su usuario, su rol, su servicio externo y, si se pide, su token. | Debe | `classes/schema/manager.php:76` | Q-004 | UC-001 |
-| RF-002 | Un responsable cambia un esquema, y lo que creó se ajusta a él; se conserva cada versión. | Debe | `classes/schema/manager.php:88`, `classes/schema/provisioner.php:135` | Q-004 | UC-002 |
-| RF-003 | Un responsable devuelve un esquema a una versión anterior. | Debería | `classes/schema/history_manager.php:129` | Q-004 | UC-003 |
+| RF-002 | Un responsable cambia un esquema, y lo que creó se ajusta a él; se conserva cada versión. | Debe | `classes/schema/manager.php:88`, `classes/schema/provisioner.php:137` | Q-004 | UC-002 |
+| RF-003 | Un responsable devuelve un esquema a una versión anterior. | Debería | `classes/schema/history_manager.php:148` | Q-004 | UC-003 |
 | RF-004 | El plugin comprueba cada día que lo que creó cada esquema activado sigue ahí y funciona, guarda el resultado e informa. | Debe | `classes/task/health_check.php:48`, `pages/health.php:35` | Q-004 | UC-004, UC-016 |
 | RF-005 | Los esquemas se activan, se desactivan, se eliminan, se importan y se exportan, uno o varios a la vez. | Debe | `classes/external/set_enabled.php:57`, `classes/schema/importer.php:76`, `pages/bulk_action.php:29` | Q-004 | UC-008, UC-009, UC-010, UC-011 |
 | RF-006 | Un responsable recorre las versiones de un esquema, abre una y compara dos, por lo que cambió y línea a línea. | Debería | `classes/schema/version_summary.php:40`, `classes/schema/line_diff.php:42` | Q-004 | UC-013, UC-014, UC-015 |
@@ -33,9 +33,9 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | ID | Atributo de calidad | Requisito | Medida | Prioridad |
 | --- | --- | --- | --- | --- |
 | RNF-001 | Seguridad | Cada consumidor solo llega a lo que dice su esquema, con un usuario, un rol y un servicio propios. | 1 usuario, 1 rol y 1 servicio por esquema (`classes/schema/provisioner.php:81`). | Debe |
-| RNF-002 | Integridad | Crear un servicio es todo o nada (RN-003). | 0 recursos tras un fallo (`classes/schema/provisioner.php:210`); lo cubren 0 pruebas automáticas. | Debe |
+| RNF-002 | Integridad | Crear un servicio es todo o nada (RN-003). | 0 recursos tras un fallo (`classes/schema/provisioner.php:217`); lo cubren 0 pruebas automáticas. | Debe |
 | RNF-003 | Seguridad | Leer y cambiar esquemas necesita capacidades propias; la de cambiarlos no pertenece a ningún rol de forma predeterminada. | 11 de las 11 funciones de servicio web comprueban una capacidad. | Debe |
-| RNF-004 | Privacidad | El plugin declara, exporta y elimina los datos personales de las versiones. Las direcciones de los usuarios adicionales no están entre ellos: Q-005. | 2 tablas declaradas (`classes/privacy/provider.php:51`); 0 pruebas automáticas cubren el proveedor. | Debe |
+| RNF-004 | Privacidad | El plugin declara, exporta y elimina los datos personales de las versiones. Las direcciones de los usuarios adicionales se declaran y exportan, no se eliminan: Q-005. | 2 tablas declaradas (`classes/privacy/provider.php:55`); 3 pruebas automáticas cubren el proveedor (`tests/privacy_provider_test.php`). | Debe |
 | RNF-005 | Compatibilidad | El plugin funciona en Moodle 4.0 a 5.2, con PostgreSQL y MariaDB. | 20 trabajos de pruebas automáticas pasan en Moodle 4.0, 4.1, 4.5 y 5.2, con PHP 7.4 a 8.4. | Debe |
 | RNF-006 | Localización | Todos los textos de la interfaz están traducidos al inglés, español, portugués, italiano y francés. | 5 idiomas con 490 textos cada uno. | Debería |
 

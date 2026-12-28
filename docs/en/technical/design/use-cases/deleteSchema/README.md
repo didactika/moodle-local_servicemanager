@@ -20,10 +20,10 @@ Analysis: [README](../../../analysis/use-cases/deleteSchema/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `pages/delete.php` | page | `pages/delete.php:56` |
-| `pages/bulk_action.php` | page | `pages/bulk_action.php:72` |
+| `pages/bulk_action.php` | page | `pages/bulk_action.php:74` |
 | `delete_schema::execute` | web service | `classes/external/delete_schema.php:56` |
 | `manager::delete_schema` | method | `classes/schema/manager.php:112` |
-| `provisioner::deprovision` | method | `classes/schema/provisioner.php:192` |
+| `provisioner::deprovision` | method | `classes/schema/provisioner.php:199` |
 | `xmldb_local_servicemanager_uninstall` | function | `db/uninstall.php:24` |
 
 ## Sequence

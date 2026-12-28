@@ -54,8 +54,8 @@ How it is done: [Edit a schema](page:guides/administrators/edit-a-schema).
 | --- | --- | --- |
 | 1 | Selects **Edit** on a schema. | Opens the form with what the schema says. |
 | 2 | Changes the fields or the YAML and selects **Save changes**. | Checks the schema (RN-001, RN-002, RN-005). |
-| 3 |  | Works out the version (RN-004) and keeps it in the history. |
-| 4 |  | Brings the user, the role (RN-018), the service and its functions in line; whoever was removed from the additional users loses the authorisation (RN-012). |
+| 3 |  | Works out the version (RN-004). |
+| 4 |  | Brings the user, the role (RN-018), the service and its functions in line; whoever was removed from the additional users loses the authorisation (RN-012). Then keeps the version in the history. |
 | 5 |  | Opens the page of the schema. |
 
 ## Alternative flows

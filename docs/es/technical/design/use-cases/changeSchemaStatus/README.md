@@ -22,7 +22,7 @@ Análisis: [README](../../../analysis/use-cases/changeSchemaStatus/README.md)
 | `set_enabled::execute` | servicio web | `classes/external/set_enabled.php:57` |
 | `pages/bulk_action.php` | página | `pages/bulk_action.php:30` |
 | `manager::set_enabled` | método | `classes/schema/manager.php:191` |
-| `provisioner::set_enabled` | método | `classes/schema/provisioner.php:230` |
+| `provisioner::set_enabled` | método | `classes/schema/provisioner.php:237` |
 | `toggleSchema` | módulo AMD | `amd/src/schema.js:145` |
 
 ## Secuencia

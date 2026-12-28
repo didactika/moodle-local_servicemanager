@@ -199,4 +199,19 @@ final class service_state_test extends \advanced_testcase {
 
         $this->assertSame(1, $DB->count_records('local_servicemanager_logs', ['schemaid' => $schema->id]));
     }
+
+    /**
+     * The task does not count a disabled schema among the ones it checked.
+     */
+    public function test_the_health_check_does_not_count_disabled_schemas(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $schema = $this->create_schema();
+        (new manager())->set_enabled((int) $schema->id, false);
+        $sink = $this->redirectEmails();
+
+        $this->expectOutputRegex('/Checked 0 schemas, found 0 with issues/');
+        (new task\health_check())->execute();
+        $sink->close();
+    }
 }

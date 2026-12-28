@@ -18,3 +18,4 @@ Las iteraciones son las versiones del registro de cambios que cambiaron lo que h
 | 1.1.1 | followServiceState, openHealthChecks, checkHealth | R-001 | Publicada el 2026-10-16. |
 | 1.2.0 | changeWebServicesStatus, openSchemas | R-004 | Publicada el 2026-11-23. |
 | 1.2.2 | editSchema, importSchemas, checkHealth, openVersions | R-001, R-006 | Publicada el 2026-12-28. |
+| 1.2.3 | editSchema, rollbackSchema, importSchemas, compareVersions, openSchemas, openSchema, checkHealth, deleteOldChecks | R-005, R-006 | Publicada el 2026-12-28. |

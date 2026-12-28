@@ -40,7 +40,7 @@ How it is done: [The page of a schema](page:guides/schema-page).
 
 ## Preconditions
 
-- The person or the account of the integration has `local/servicemanager:view`.
+- The person has `local/servicemanager:view` or `local/servicemanager:manage`; the account of the integration has `local/servicemanager:view`.
 
 ## Postconditions
 

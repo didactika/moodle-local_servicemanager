@@ -287,4 +287,38 @@ YAML;
         $stored = $DB->get_field('local_servicemanager_schemas', 'yaml_content', ['schema_id' => 'import.test.imported']);
         $this->assertStringContainsString('name: "The \\"CRM\\" link (imported)" # Shown to people.', $stored);
     }
+
+    /**
+     * An import with rename rewrites an id line that is quoted or not and has a comment, and keeps the rest.
+     */
+    public function test_an_import_with_rename_rewrites_an_id_line_with_a_comment(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        (new \local_servicemanager\schema\manager())->create_schema($this->yaml_named('"Original"'));
+        $importer = new \local_servicemanager\schema\importer();
+
+        foreach (['"' => '', "'" => '1', '' => '2'] as $quote => $suffix) {
+            $yaml = str_replace('id: "import.test"', "id: {$quote}import.test{$quote} # Kept.", $this->yaml_named('"Original"'));
+            $result = $importer->import_single($yaml, 'rename');
+
+            $this->assertSame([], $result['errors']);
+            $newid = 'import.test.imported' . $suffix;
+            $stored = $DB->get_field('local_servicemanager_schemas', 'yaml_content', ['schema_id' => $newid]);
+            $this->assertStringContainsString("id: {$quote}{$newid}{$quote} # Kept.\n  name:", $stored);
+        }
+    }
+
+    /**
+     * Enabling, disabling and deleting a schema that does not exist say so, which keeps the bulk actions from counting it.
+     */
+    public function test_a_schema_that_does_not_exist_is_not_changed(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+
+        $this->assertFalse($manager->set_enabled(123456, true));
+        $this->assertFalse($manager->set_enabled(123456, false));
+        $this->assertFalse($manager->delete_schema(123456));
+    }
 }
