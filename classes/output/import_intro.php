@@ -17,7 +17,7 @@
 namespace local_servicemanager\output;
 
 /**
- * What the person reads above the form that imports schemas, or uploads one.
+ * What the person reads above the form that imports schemas.
  *
  * The form below it is a Moodle form and stays one, so the file picker and the checks of Moodle work as everywhere else.
  *

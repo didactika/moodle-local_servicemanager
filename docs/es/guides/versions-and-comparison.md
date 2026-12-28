@@ -4,7 +4,7 @@ summary: El historial, la comparación de dos versiones y la vuelta atrás.
 order: 30
 ---
 
-El plugin guarda una versión cada vez que cambia la definición de un esquema. **Historial de versiones**, desde el panel o la página del esquema, las enumera. Necesita `local/servicemanager:manage`.
+El plugin guarda una versión cada vez que cambia la definición de un esquema. **Historial de versiones**, desde el panel o la página del esquema, las enumera. Necesita `local/servicemanager:view` o `local/servicemanager:manage`; revertir necesita `local/servicemanager:manage`.
 
 ![El historial de un esquema, con sus partes numeradas](asset:es/history.png)
 

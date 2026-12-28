@@ -2,7 +2,7 @@
 id: UC-014
 name: openVersion
 title: Open a past version
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code
@@ -40,7 +40,7 @@ How it is done: [Versions and comparison](page:guides/versions-and-comparison).
 
 ## Preconditions
 
-- The page needs `local/servicemanager:view`; the history that leads to it needs `local/servicemanager:manage`.
+- The page needs `local/servicemanager:view` or `local/servicemanager:manage`, as the history that leads to it does.
 
 ## Postconditions
 

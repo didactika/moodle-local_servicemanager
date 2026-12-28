@@ -115,7 +115,7 @@ A schema has up to four sections: **`meta`** (who the service is), **`requiremen
 
 ## Configuration
 
-The plugin has a section of its own, **Site administration → Server → Web Service Manager**, with the **Dashboard**, **Import Schemas** and **Settings**.
+The plugin has a section of its own, **Site administration → Server → Web Service Manager**, with the **Dashboard**, **Import Schemas** and **Settings**. The dashboard is offered with `local/servicemanager:view` or `local/servicemanager:manage`, the import with `local/servicemanager:manage` and the settings to whoever can configure the site.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -134,6 +134,8 @@ The plugin has a section of its own, **Site administration → Server → Web Se
 |---|---|---|
 | `local/servicemanager:view` | System | Manager |
 | `local/servicemanager:manage` | System | Site administrators only |
+
+Whoever can manage can also look: every page and function that asks to view accepts `local/servicemanager:manage` as well.
 
 > [!WARNING]
 > `local/servicemanager:manage` carries the configuration and personal data risks: whoever has it creates users, roles with any capability and tokens, and the guided form looks up the users of the site. Give it to another role only on purpose. Upgrading from an earlier release takes it away from the roles of the manager archetype.

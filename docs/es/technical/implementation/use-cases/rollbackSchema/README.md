@@ -20,11 +20,11 @@ Diseño: [README](../../../design/use-cases/rollbackSchema/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `rollback_schema::execute` | servicio web | `classes/external/rollback_schema.php:60` | sí |
-| `pages/history.php` | página | `pages/history.php:66` | sí |
+| `pages/history.php` | página | `pages/history.php:67` | sí |
 | `history_manager::rollback` | método | `classes/schema/history_manager.php:148` | sí |
 | `manager::restore_schema` | método | `classes/schema/manager.php:102` | sí |
 | `version_policy::check_rollback` | método | `classes/schema/version_policy.php:53` | sí |
-| `provisioner::reconcile` | método | `classes/schema/provisioner.php:137` | sí |
+| `provisioner::reconcile` | método | `classes/schema/provisioner.php:140` | sí |
 | `askRollback` | módulo AMD | `amd/src/history.js:233` | sí |
 
 ## Pruebas
@@ -34,6 +34,6 @@ Diseño: [README](../../../design/use-cases/rollbackSchema/README.md)
 | Un esquema se revierte y se devuelve el historial | flujo principal | `tests/external_actions_test.php:66` | pasa |
 | Revertir pregunta y cambia el historial en su sitio | flujo principal | `tests/behat/compare.feature:65` | pasa |
 | Una reversión puede ir a una versión inferior | RN-007 | `tests/manager_update_test.php:172` | pasa |
-| Una reversión restaura los usuarios adicionales | RN-012 | `tests/manager_update_test.php:542` | pasa |
+| Una reversión restaura los usuarios adicionales | RN-012 | `tests/manager_update_test.php:602` | pasa |
 | Se rechaza una versión de otro esquema | A2 | `tests/external_actions_test.php:90` | pasa |
 | Sin prueba automática | A1, A3 |  | sin ejecutar |

@@ -29,7 +29,7 @@ $id = optional_param('id', 0, PARAM_INT);
 $all = optional_param('all', 0, PARAM_BOOL);
 
 require_login();
-require_capability('local/servicemanager:view', context_system::instance());
+\local_servicemanager\local\access::require_view(context_system::instance());
 
 $manager = new \local_servicemanager\schema\manager();
 

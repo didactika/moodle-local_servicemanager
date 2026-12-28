@@ -36,7 +36,7 @@ Each change is saved as the administration of Moodle saves it, and appears in th
 
 ## The list
 
-Each row has the buttons **View**, **Edit** (a gear on Moodle 4.0, a pencil from 4.5), **Version History** and a menu with **Export**, **Disable** or **Enable** and **Delete**. Under the list, **Rows per page** and the arrows move between pages.
+Each row has the buttons **View**, **Edit** (a gear on Moodle 4.0, a pencil from 4.5), **Version History** and a menu with **Export**, **Disable** or **Enable** and **Delete**. Without `local/servicemanager:manage`, a row has **View**, **Version History** and **Export**. Under the list, **Rows per page** and the arrows move between pages.
 
 ## Several schemas at once
 

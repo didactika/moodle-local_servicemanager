@@ -127,22 +127,27 @@ class provisioner {
      * Each repair is written to the schema record as it happens, so if a later
      * step fails the record still points at what actually exists. A service user
      * that had to be recreated gets the role and the authorisation on the service,
-     * as on the first provisioning. The users whose address the definition no
-     * longer lists lose their authorisation.
+     * as on the first provisioning. What is recreated for a disabled schema is left
+     * as disabling leaves it: the user suspended and the service disabled. The users
+     * whose address the definition no longer lists lose their authorisation. A token
+     * that no longer exists, as Moodle deletes those of a deleted user, is forgotten
+     * and no other is made.
      *
      * @param \stdClass $existing Stored schema record, with the YAML it had before this definition
      * @param schema_definition $definition Parsed schema
      * @return array Warnings raised while authorizing additional users
      */
     public function reconcile(\stdClass $existing, schema_definition $definition): array {
-        $userid = $this->reconcile_user($existing, $definition);
+        $enabled = (new manager())->is_enabled($existing);
+        $userid = $this->reconcile_user($existing, $definition, $enabled);
+        $this->forget_deleted_token($existing);
         $roleid = $this->reconcile_role($existing, $definition, $userid);
 
         $this->rolemanager->reset_capabilities($roleid);
         $this->rolemanager->assign_capabilities($roleid, $this->capabilities_for($definition));
         $this->rolemanager->apply_settings($roleid, $definition->get_role_settings());
 
-        $serviceid = $this->reconcile_service($existing, $definition, $userid);
+        $serviceid = $this->reconcile_service($existing, $definition, $userid, $enabled);
 
         $this->servicemanager->reset_functions($serviceid);
         $this->servicemanager->add_functions_to_service($serviceid, $definition->get_functions());
@@ -279,9 +284,10 @@ class provisioner {
      *
      * @param \stdClass $existing Stored schema record
      * @param schema_definition $definition Parsed schema
+     * @param bool $enabled Whether the schema is enabled, which a new user follows
      * @return int User ID
      */
-    protected function reconcile_user(\stdClass $existing, schema_definition $definition): int {
+    protected function reconcile_user(\stdClass $existing, schema_definition $definition, bool $enabled): int {
         global $DB;
 
         $userid = $existing->userid;
@@ -295,6 +301,9 @@ class provisioner {
             $definition->get_name()
         );
         $DB->set_field('local_servicemanager_schemas', 'userid', $userid, ['id' => $existing->id]);
+        if (!$enabled) {
+            $this->usermanager->suspend_user($userid);
+        }
 
         return $userid;
     }
@@ -337,9 +346,15 @@ class provisioner {
      * @param \stdClass $existing Stored schema record
      * @param schema_definition $definition Parsed schema
      * @param int $userid User to authorize on a rebuilt service
+     * @param bool $enabled Whether the schema is enabled, which a new service follows
      * @return int Service ID
      */
-    protected function reconcile_service(\stdClass $existing, schema_definition $definition, int $userid): int {
+    protected function reconcile_service(
+        \stdClass $existing,
+        schema_definition $definition,
+        int $userid,
+        bool $enabled
+    ): int {
         global $DB;
 
         $serviceid = $existing->serviceid;
@@ -358,6 +373,9 @@ class provisioner {
             $definition->get_settings()
         );
         $DB->set_field('local_servicemanager_schemas', 'serviceid', $serviceid, ['id' => $existing->id]);
+        if (!$enabled) {
+            $DB->set_field('external_services', 'enabled', 0, ['id' => $serviceid]);
+        }
         $this->servicemanager->authorize_user($serviceid, $userid);
         $this->reattach_token($existing, $serviceid);
 
@@ -365,24 +383,31 @@ class provisioner {
     }
 
     /**
-     * Move a surviving token onto a rebuilt service, or clear the pointer if
-     * the token went with the old one.
+     * Move the token of a schema, when it has one, onto a rebuilt service.
      *
      * @param \stdClass $existing Stored schema record
      * @param int $serviceid Rebuilt service ID
      */
     protected function reattach_token(\stdClass $existing, int $serviceid): void {
+        if ($existing->tokenid) {
+            $this->tokenmanager->reattach_token($existing->tokenid, $serviceid);
+        }
+    }
+
+    /**
+     * Clear the token of a schema when it no longer exists.
+     *
+     * @param \stdClass $existing Stored schema record, whose token is cleared with the column
+     */
+    protected function forget_deleted_token(\stdClass $existing): void {
         global $DB;
 
-        if (!$existing->tokenid) {
+        if (!$existing->tokenid || $this->tokenmanager->token_exists($existing->tokenid)) {
             return;
         }
 
-        if ($this->tokenmanager->token_exists($existing->tokenid)) {
-            $this->tokenmanager->reattach_token($existing->tokenid, $serviceid);
-        } else {
-            $DB->set_field('local_servicemanager_schemas', 'tokenid', 0, ['id' => $existing->id]);
-        }
+        $DB->set_field('local_servicemanager_schemas', 'tokenid', 0, ['id' => $existing->id]);
+        $existing->tokenid = 0;
     }
 
     /**

@@ -2,7 +2,7 @@
 id: UC-013
 name: openVersions
 title: Open the version history
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code
@@ -40,7 +40,7 @@ How it is done: [Versions and comparison](page:guides/versions-and-comparison).
 
 ## Preconditions
 
-- The maintainer has `local/servicemanager:manage`.
+- The person has `local/servicemanager:view` or `local/servicemanager:manage`; rolling back needs `local/servicemanager:manage`.
 
 ## Postconditions
 

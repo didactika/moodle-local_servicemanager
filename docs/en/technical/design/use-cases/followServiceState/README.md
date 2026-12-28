@@ -22,7 +22,7 @@ Analysis: [README](../../../analysis/use-cases/followServiceState/README.md)
 | `observer::webservice_service_updated` | observer | `classes/observer.php:35` |
 | `manager::adopt_service_state` | method | `classes/schema/manager.php:245` |
 | `manager::is_enabled` | method | `classes/schema/manager.php:232` |
-| `provisioner::set_enabled` | method | `classes/schema/provisioner.php:237` |
+| `provisioner::set_enabled` | method | `classes/schema/provisioner.php:242` |
 
 ## Sequence
 

@@ -2,7 +2,7 @@
 id: UC-013
 name: openVersions
 title: Abrir el historial de versiones
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code
@@ -40,7 +40,7 @@ Cómo se hace: [Versiones y comparación](page:guides/versions-and-comparison).
 
 ## Precondiciones
 
-- El responsable tiene `local/servicemanager:manage`.
+- La persona tiene `local/servicemanager:view` o `local/servicemanager:manage`; revertir necesita `local/servicemanager:manage`.
 
 ## Postcondiciones
 

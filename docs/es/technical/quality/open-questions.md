@@ -12,5 +12,4 @@ Lo que no responden el código, el registro de cambios ni el historial.
 | Q-006 | ¿Deben la creación, el cambio y la eliminación de un esquema, y la creación de un token, dejar registro en el registro de Moodle? El plugin no tiene eventos propios. | UC-001, UC-002, UC-009, UC-012 | No |  |
 | Q-007 | ¿Debe caducar un token? Hoy dura hasta que se sustituye o se elimina. | UC-012, R-002 | No |  |
 | Q-008 | ¿Quién lee el resultado de la validación nocturna? Solo está en el registro de la tarea. | UC-020 | No |  |
-| Q-009 | ¿Debe seguir la página que crea un esquema a partir de un fichero, `pages/upload.php`? Ninguna página del plugin la enlaza. | UC-001 | No |  |
-| Q-010 | ¿Deben una versión anterior y la comparación de dos necesitar la capacidad del historial? El historial necesita `local/servicemanager:manage`; ellas se abren con `local/servicemanager:view`. | UC-014, UC-015 | No |  |
+| Q-010 | ¿Deben una versión anterior y la comparación de dos necesitar la capacidad del historial? El historial necesita `local/servicemanager:manage`; ellas se abren con `local/servicemanager:view`. | UC-014, UC-015 | Sí | No. El historial, una versión anterior y la comparación se abren con `local/servicemanager:view` o `local/servicemanager:manage`; revertir necesita `local/servicemanager:manage`. |

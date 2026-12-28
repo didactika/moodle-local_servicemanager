@@ -5,6 +5,7 @@ skinparam linetype polyline
 left to right direction
 
 actor "Maintainer" as A_Maintainer
+actor "Reader" as A_Reader
 actor "System" as A_System
 
 rectangle "local_servicemanager" {
@@ -18,8 +19,11 @@ rectangle "local_servicemanager" {
 }
 
 A_Maintainer --> UC_rollbackSchema
+A_Reader --> UC_openVersions
 A_Maintainer --> UC_openVersions
+A_Reader --> UC_openVersion
 A_Maintainer --> UC_openVersion
+A_Reader --> UC_compareVersions
 A_Maintainer --> UC_compareVersions
 A_System --> UC_deleteOldVersions
 

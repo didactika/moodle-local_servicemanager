@@ -4,7 +4,7 @@ summary: The history, the comparison of two versions and the way back.
 order: 30
 ---
 
-The plugin keeps a version each time the definition of a schema changes. **Version History**, from the dashboard or the page of the schema, lists them. It needs `local/servicemanager:manage`.
+The plugin keeps a version each time the definition of a schema changes. **Version History**, from the dashboard or the page of the schema, lists them. It needs `local/servicemanager:view` or `local/servicemanager:manage`; rolling back needs `local/servicemanager:manage`.
 
 ![The history of a schema, with its parts numbered](asset:en/history.png)
 

@@ -6,7 +6,7 @@ order: 90
 
 ## The menu of the plugin does not appear
 
-**Site administration > Server > Web Service Manager** is shown to people who can change the configuration of the site. Others who have `local/servicemanager:view` or `local/servicemanager:manage` open the dashboard at `/local/servicemanager/pages/dashboard.php`.
+**Site administration > Server > Web Service Manager** is shown to people who have `local/servicemanager:view` or `local/servicemanager:manage`: **Dashboard** with either of the two and **Import Schemas** with `local/servicemanager:manage`. **Settings** is shown only to people who can change the configuration of the site.
 
 ## The fields that suggest as you type fail with "invalidrecord"
 

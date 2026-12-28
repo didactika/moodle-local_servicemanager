@@ -2,7 +2,7 @@
 id: UC-015
 name: compareVersions
 title: Comparar dos versiones
-actor: Maintainer
+actor: Reader, Maintainer
 package: Versions
 status: draft
 origin: code
@@ -40,7 +40,7 @@ Cómo se hace: [Versiones y comparación](page:guides/versions-and-comparison).
 
 ## Precondiciones
 
-- La página necesita `local/servicemanager:view`; el historial que lleva a ella necesita `local/servicemanager:manage`.
+- La página necesita `local/servicemanager:view` o `local/servicemanager:manage`, igual que el historial que lleva a ella.
 - El historial tiene dos versiones.
 
 ## Postcondiciones

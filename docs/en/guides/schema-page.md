@@ -9,7 +9,7 @@ Press the name of a schema, or **View**, in the [dashboard](page:guides/dashboar
 ![The page of a schema, with its parts numbered](asset:en/schema-page.png)
 
 1. **Schema Information**: description, version, maintainer, dates and whether it is enabled.
-2. The actions: edit, version history, export, disable or enable, and delete. Without `local/servicemanager:manage` only **Export** is offered.
+2. The actions: edit, version history, export, disable or enable, and delete. Without `local/servicemanager:manage` only the version history and **Export** are offered.
 3. **Functions**: what the service can call, with **Read** or **Write** and **Critical** for the required ones. A function that this Moodle does not have is marked.
 4. **Provisioned Resources**: the service user, the role and the external service, each with a link to its page in Moodle.
 5. The health check: the last result and **View all health checks**.

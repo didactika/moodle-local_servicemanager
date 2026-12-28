@@ -40,7 +40,7 @@ Cómo se hace: [Comprobaciones de estado](page:guides/health-checks).
 
 ## Precondiciones
 
-- El lector tiene `local/servicemanager:view`.
+- El lector tiene `local/servicemanager:view` o `local/servicemanager:manage`.
 
 ## Postcondiciones
 

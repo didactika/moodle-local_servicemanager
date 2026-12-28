@@ -9,7 +9,7 @@ Pulse el nombre de un esquema, o **Ver**, en el [panel](page:guides/dashboard).
 ![La página de un esquema, con sus partes numeradas](asset:es/schema-page.png)
 
 1. **Información del esquema**: descripción, versión, responsable, fechas y si está habilitado.
-2. Las acciones: editar, historial de versiones, exportar, deshabilitar o habilitar y eliminar. Sin `local/servicemanager:manage` solo se ofrece **Exportar**.
+2. Las acciones: editar, historial de versiones, exportar, deshabilitar o habilitar y eliminar. Sin `local/servicemanager:manage` solo se ofrecen el historial de versiones y **Exportar**.
 3. **Funciones**: lo que puede llamar el servicio, con **Lectura** o **Escritura** y **Crítica** para las requeridas. Una función que este Moodle no tiene queda señalada.
 4. **Recursos creados**: el usuario de servicio, el rol y el servicio externo, cada uno con un enlace a su página en Moodle.
 5. La comprobación de estado: el último resultado y **Ver todas las comprobaciones de estado**.

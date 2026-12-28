@@ -40,7 +40,7 @@ Cómo se hace: [Importar y exportar](page:guides/administrators/import-and-expor
 
 ## Precondiciones
 
-- El lector tiene `local/servicemanager:view`; la barra de los esquemas elegidos necesita `local/servicemanager:manage`.
+- El lector tiene `local/servicemanager:view` o `local/servicemanager:manage`; la barra de los esquemas elegidos necesita `local/servicemanager:manage`.
 
 ## Postcondiciones
 

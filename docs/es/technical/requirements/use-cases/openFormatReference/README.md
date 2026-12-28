@@ -40,7 +40,7 @@ Cómo se hace: [Referencia YAML](page:reference/yaml).
 
 ## Precondiciones
 
-- El lector tiene `local/servicemanager:view`.
+- El lector tiene `local/servicemanager:view` o `local/servicemanager:manage`.
 
 ## Postcondiciones
 

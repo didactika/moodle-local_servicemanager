@@ -13,6 +13,9 @@ state "ESQUEMA_ABIERTO" as SCHEMA_OPEN
 state "COMPROBACIONES_EN_LISTA" as CHECKS_LISTED
 state "FICHERO_LISTO" as FILE_READY
 state "FORMATO_CONOCIDO" as FORMAT_KNOWN
+state "VERSIONES_EN_LISTA" as VERSIONS_LISTED
+state "VERSION_ABIERTA" as VERSION_OPEN
+state "CAMBIOS_CONOCIDOS" as CHANGES_KNOWN
 
 [*] -down-> PLUGIN_OPEN
 PLUGIN_OPEN -down-> SCHEMAS_LISTED : openSchemas
@@ -20,8 +23,13 @@ SCHEMAS_LISTED -down-> SCHEMA_OPEN : openSchema
 SCHEMAS_LISTED -down-> FILE_READY : exportSchemas
 SCHEMAS_LISTED -down-> FORMAT_KNOWN : openFormatReference
 SCHEMA_OPEN -down-> CHECKS_LISTED : openHealthChecks
+SCHEMA_OPEN -down-> VERSIONS_LISTED : openVersions
+VERSIONS_LISTED -down-> VERSION_OPEN : openVersion
+VERSIONS_LISTED -down-> CHANGES_KNOWN : compareVersions
 CHECKS_LISTED -down-> [*]
 FILE_READY -down-> [*]
 FORMAT_KNOWN -down-> [*]
+VERSION_OPEN -down-> [*]
+CHANGES_KNOWN -down-> [*]
 
 @enduml

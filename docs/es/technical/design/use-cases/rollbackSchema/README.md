@@ -20,11 +20,11 @@ Análisis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `rollback_schema::execute` | servicio web | `classes/external/rollback_schema.php:60` |
-| `pages/history.php` | página | `pages/history.php:66` |
+| `pages/history.php` | página | `pages/history.php:67` |
 | `history_manager::rollback` | método | `classes/schema/history_manager.php:148` |
 | `manager::restore_schema` | método | `classes/schema/manager.php:102` |
 | `version_policy::check_rollback` | método | `classes/schema/version_policy.php:53` |
-| `provisioner::reconcile` | método | `classes/schema/provisioner.php:137` |
+| `provisioner::reconcile` | método | `classes/schema/provisioner.php:140` |
 | `askRollback` | módulo AMD | `amd/src/history.js:233` |
 
 ## Secuencia

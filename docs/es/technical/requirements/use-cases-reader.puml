@@ -15,6 +15,11 @@ rectangle "local_servicemanager" {
   package "Intercambio" {
     usecase "Exportar esquemas" as UC_exportSchemas
   }
+  package "Versiones" {
+    usecase "Abrir el historial de versiones" as UC_openVersions
+    usecase "Abrir una versión anterior" as UC_openVersion
+    usecase "Comparar dos versiones" as UC_compareVersions
+  }
   package "Estado" {
     usecase "Abrir las comprobaciones de un esquema" as UC_openHealthChecks
   }
@@ -23,11 +28,14 @@ rectangle "local_servicemanager" {
 A_Reader --> UC_openSchemas
 A_Reader --> UC_openSchema
 A_Reader --> UC_exportSchemas
+A_Reader --> UC_openVersions
+A_Reader --> UC_openVersion
+A_Reader --> UC_compareVersions
 A_Reader --> UC_openHealthChecks
 A_Reader --> UC_openFormatReference
 
 legend
-  No dibujados: 16 casos de uso de otros actores
+  No dibujados: 13 casos de uso de otros actores
 end legend
 
 @enduml
