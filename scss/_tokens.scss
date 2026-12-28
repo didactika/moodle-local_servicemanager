@@ -96,5 +96,10 @@
         --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 36%, var(--dd-surface));
         --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
     }
+
+    // Yellow is light, so its text takes more of the ink to read on its own tint.
+    & [class*="-warning"] {
+        --dd-c-ink: color-mix(in srgb, var(--dd-c) 40%, var(--dd-ink));
+    }
 }
 
