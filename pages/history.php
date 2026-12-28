@@ -30,7 +30,7 @@ $action = optional_param('action', '', PARAM_ALPHA);
 $historyid = optional_param('historyid', 0, PARAM_INT);
 
 require_login();
-require_capability('local/servicemanager:manage', context_system::instance());
+\local_servicemanager\local\access::require_view(context_system::instance());
 
 $manager = new \local_servicemanager\schema\manager();
 $historymanager = new \local_servicemanager\schema\history_manager();
@@ -60,6 +60,7 @@ $PAGE->navbar->add(get_string('version_history', 'local_servicemanager'));
 $confirm = optional_param('confirm', 0, PARAM_INT);
 
 if ($action === 'rollback' && $historyid && confirm_sesskey()) {
+    require_capability('local/servicemanager:manage', context_system::instance());
     if ($confirm) {
         // Confirmed - perform rollback.
         try {

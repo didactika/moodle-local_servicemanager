@@ -253,6 +253,66 @@ YAML;
     }
 
     /**
+     * A service user that is created again for a disabled schema is suspended, and enabling the schema activates it.
+     */
+    public function test_a_recreated_user_of_a_disabled_schema_is_suspended(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/user/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->get_valid_yaml())['id'];
+        $manager->set_enabled($id, false);
+        delete_user($DB->get_record('user', ['id' => $manager->get_schema($id)->userid]));
+
+        $manager->update_schema($id, $this->get_valid_yaml());
+
+        $userid = $manager->get_schema($id)->userid;
+        $this->assertEquals(1, $DB->get_field('user', 'suspended', ['id' => $userid]));
+        $manager->set_enabled($id, true);
+        $this->assertEquals(0, $DB->get_field('user', 'suspended', ['id' => $userid]));
+    }
+
+    /**
+     * A service that is created again for a disabled schema is disabled, so the schema stays disabled.
+     */
+    public function test_a_recreated_service_of_a_disabled_schema_is_disabled(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->get_valid_yaml())['id'];
+        $manager->set_enabled($id, false);
+        (new \local_servicemanager\automation\service_manager())->delete_service($manager->get_schema($id)->serviceid);
+
+        $manager->update_schema($id, $this->get_valid_yaml());
+
+        $schema = $manager->get_schema($id);
+        $this->assertEquals(0, $DB->get_field('external_services', 'enabled', ['id' => $schema->serviceid]));
+        $this->assertFalse($manager->adopt_service_state($schema));
+    }
+
+    /**
+     * The token that Moodle deletes with its user is forgotten, no other is made, and the check finds nothing broken.
+     */
+    public function test_the_token_of_a_deleted_user_is_forgotten(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/user/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema_with_token($this->get_valid_yaml())['id'];
+        delete_user($DB->get_record('user', ['id' => $manager->get_schema($id)->userid]));
+
+        $manager->update_schema($id, $this->get_valid_yaml());
+
+        $schema = $manager->get_schema($id);
+        $this->assertEquals(0, $schema->tokenid);
+        $this->assertFalse($DB->record_exists('external_tokens', ['userid' => $schema->userid]));
+        $this->assertSame('healthy', (new \local_servicemanager\health\inspector())->inspect($schema)['status']);
+    }
+
+    /**
      * Test that update_schema recreates the service user when it was deleted out-of-band
      * and reassigns it, writing the new user id back to the schema row.
      */

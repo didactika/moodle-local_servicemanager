@@ -78,10 +78,10 @@ const SchemaTable = ({rows, canManage, selection, onToggle, text}: {
                         aria-label={`${text('action_view')}: ${row.name}`}><Icon name="view" text={text} /></a>
                     {canManage && <a className="btn btn-link btn-icon btn-sm text-primary" href={row.editUrl} title={text('action_edit')}
                         aria-label={`${text('action_edit')}: ${row.name}`}><Icon name="t/edit" text={text} /></a>}
-                    {canManage && <a className="btn btn-link btn-icon btn-sm text-info" href={row.historyUrl}
+                    <a className="btn btn-link btn-icon btn-sm text-info" href={row.historyUrl}
                         title={text('version_history')} aria-label={`${text('version_history')}: ${row.name}`}>
                         <Icon name="history" text={text} />
-                    </a>}
+                    </a>
                     <RowMenu row={row} canManage={canManage} onToggle={onToggle} text={text} />
                 </td>
             </tr>)}

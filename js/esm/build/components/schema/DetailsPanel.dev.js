@@ -26,10 +26,10 @@ const DetailsPanel = /* @__PURE__ */ __name(({ schema, urls, canManage, isHistor
         lineNumber: 32,
         columnNumber: 23
       }),
-      canManage && /* @__PURE__ */ jsxDEV(IconButton, { icon: "clock-rotate-left", label: text("version_history"), href: urls.history, tone: "primary" }, void 0, false, {
+      /* @__PURE__ */ jsxDEV(IconButton, { icon: "clock-rotate-left", label: text("version_history"), href: urls.history, tone: "primary" }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/components/schema/DetailsPanel.tsx",
         lineNumber: 33,
-        columnNumber: 23
+        columnNumber: 9
       }),
       /* @__PURE__ */ jsxDEV(IconButton, { icon: "download", label: text("action_export"), href: urls.export, tone: "info" }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/components/schema/DetailsPanel.tsx",

@@ -28,7 +28,7 @@ require_once(__DIR__ . '/../../../config.php');
 
 require_login();
 $context = context_system::instance();
-require_capability('local/servicemanager:view', $context);
+\local_servicemanager\local\access::require_view($context);
 
 $historyid = required_param('historyid', PARAM_INT);
 

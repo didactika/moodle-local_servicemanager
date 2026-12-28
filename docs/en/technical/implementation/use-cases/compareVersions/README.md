@@ -19,7 +19,7 @@ Design: [README](../../../design/use-cases/compareVersions/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `pages/compare.php` | page | `pages/compare.php:36` | yes |
+| `pages/compare.php` | page | `pages/compare.php:38` | yes |
 | `compare_page` | class | `classes/output/compare_page.php:75` | yes |
 | `version_summary::changes` | method | `classes/schema/version_summary.php:40` | yes |
 | `line_diff::rows` | method | `classes/schema/line_diff.php:42` | yes |

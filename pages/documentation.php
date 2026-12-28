@@ -27,7 +27,7 @@
 require_once(__DIR__ . '/../../../config.php');
 
 require_login();
-require_capability('local/servicemanager:view', context_system::instance());
+\local_servicemanager\local\access::require_view(context_system::instance());
 
 $returnurl = optional_param('returnurl', '', PARAM_LOCALURL);
 

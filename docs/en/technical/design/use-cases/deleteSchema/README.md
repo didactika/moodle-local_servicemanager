@@ -23,7 +23,7 @@ Analysis: [README](../../../analysis/use-cases/deleteSchema/README.md)
 | `pages/bulk_action.php` | page | `pages/bulk_action.php:74` |
 | `delete_schema::execute` | web service | `classes/external/delete_schema.php:52` |
 | `manager::delete_schema` | method | `classes/schema/manager.php:112` |
-| `provisioner::deprovision` | method | `classes/schema/provisioner.php:199` |
+| `provisioner::deprovision` | method | `classes/schema/provisioner.php:204` |
 | `xmldb_local_servicemanager_uninstall` | function | `db/uninstall.php:24` |
 
 ## Sequence

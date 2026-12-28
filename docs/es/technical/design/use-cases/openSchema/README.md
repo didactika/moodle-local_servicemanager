@@ -19,11 +19,11 @@ Análisis: [README](../../../analysis/use-cases/openSchema/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `pages/view.php` | página | `pages/view.php:45` |
+| `pages/view.php` | página | `pages/view.php:43` |
 | `schema_page::for_schema` | método | `classes/output/schema_page.php:65` |
 | `health_page::summary` | método | `classes/output/health_page.php:147` |
 | `manager::is_enabled` | método | `classes/schema/manager.php:232` |
-| `get_schema::execute` | servicio web | `classes/external/get_schema.php:52` |
+| `get_schema::execute` | servicio web | `classes/external/get_schema.php:53` |
 | `FunctionsPanel` | componente React | `js/esm/src/components/schema/FunctionsPanel.tsx:28` |
 
 ## Secuencia

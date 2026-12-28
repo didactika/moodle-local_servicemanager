@@ -28,9 +28,7 @@ require_once(__DIR__ . '/../../../config.php');
 
 require_login();
 $context = context_system::instance();
-if (!has_capability('local/servicemanager:manage', $context)) {
-    require_capability('local/servicemanager:view', $context);
-}
+\local_servicemanager\local\access::require_view($context);
 
 $id = required_param('id', PARAM_INT);
 $newtoken = optional_param('newtoken', 0, PARAM_INT);

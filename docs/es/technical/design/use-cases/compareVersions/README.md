@@ -19,7 +19,7 @@ Análisis: [README](../../../analysis/use-cases/compareVersions/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `pages/compare.php` | página | `pages/compare.php:36` |
+| `pages/compare.php` | página | `pages/compare.php:38` |
 | `compare_page` | clase | `classes/output/compare_page.php:75` |
 | `version_summary::changes` | método | `classes/schema/version_summary.php:40` |
 | `line_diff::rows` | método | `classes/schema/line_diff.php:42` |

@@ -26,6 +26,8 @@
 require_once(__DIR__ . '/../../../config.php');
 
 require_login();
+\local_servicemanager\local\access::require_view(context_system::instance());
+
 $id = required_param('id', PARAM_INT); // Schema ID.
 $v1 = optional_param('v1', 0, PARAM_INT); // History ID 1.
 $v2 = optional_param('v2', 0, PARAM_INT); // History ID 2.
@@ -42,8 +44,6 @@ if (empty($v1) && empty($v2) && !empty($compare) && count($compare) >= 2) {
 if (empty($v1) || empty($v2)) {
     throw new \moodle_exception('missingparam', 'error', '', 'v1, v2 or compare[]');
 }
-
-require_capability('local/servicemanager:view', context_system::instance());
 
 $manager = new \local_servicemanager\schema\manager();
 $historymanager = new \local_servicemanager\schema\history_manager();
