@@ -20,6 +20,7 @@ use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_servicemanager\local\access;
 use local_servicemanager\schema\manager;
 
 // The classes below extend those of core_external, which Moodle 4.0 and 4.1 only have under their old names.
@@ -60,7 +61,7 @@ class get_schema extends external_api {
 
         $context = \context_system::instance();
         self::validate_context($context);
-        require_capability('local/servicemanager:view', $context);
+        access::require_view($context);
 
         $schema = $DB->get_record('local_servicemanager_schemas', ['id' => $id], '*', MUST_EXIST);
 

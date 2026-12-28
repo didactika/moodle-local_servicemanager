@@ -26,8 +26,8 @@ Analysis: [README](../../../analysis/use-cases/editSchema/README.md)
 | `manager::says_the_same` | method | `classes/schema/manager.php:402` |
 | `manager::apply_update` | method | `classes/schema/manager.php:310` |
 | `version_resolver::resolve` | method | `classes/schema/version_resolver.php:94` |
-| `provisioner::reconcile` | method | `classes/schema/provisioner.php:137` |
-| `provisioner::deauthorize_removed_users` | method | `classes/schema/provisioner.php:174` |
+| `provisioner::reconcile` | method | `classes/schema/provisioner.php:140` |
+| `provisioner::deauthorize_removed_users` | method | `classes/schema/provisioner.php:179` |
 
 ## Sequence
 

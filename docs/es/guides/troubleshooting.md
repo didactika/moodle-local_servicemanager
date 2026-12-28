@@ -6,7 +6,7 @@ order: 90
 
 ## No aparece el menú del plugin
 
-**Administración del sitio > Servidor > Gestor de servicios web** se muestra a quien puede cambiar la configuración del sitio. Los demás con `local/servicemanager:view` o `local/servicemanager:manage` abren el panel en `/local/servicemanager/pages/dashboard.php`.
+**Administración del sitio > Servidor > Gestor de servicios web** se muestra a quien tiene `local/servicemanager:view` o `local/servicemanager:manage`: **Panel de control** con cualquiera de las dos e **Importar esquemas** con `local/servicemanager:manage`. **Configuración** solo se muestra a quien puede cambiar la configuración del sitio.
 
 ## Los campos que sugieren mientras escribe fallan con «invalidrecord»
 

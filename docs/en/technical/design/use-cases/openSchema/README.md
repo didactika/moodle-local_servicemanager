@@ -19,11 +19,11 @@ Analysis: [README](../../../analysis/use-cases/openSchema/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `pages/view.php` | page | `pages/view.php:45` |
+| `pages/view.php` | page | `pages/view.php:43` |
 | `schema_page::for_schema` | method | `classes/output/schema_page.php:71` |
 | `health_page::summary` | method | `classes/output/health_page.php:155` |
 | `manager::is_enabled` | method | `classes/schema/manager.php:232` |
-| `get_schema::execute` | web service | `classes/external/get_schema.php:56` |
+| `get_schema::execute` | web service | `classes/external/get_schema.php:57` |
 | `showCapabilities` | AMD module | `amd/src/schema.js:39` |
 
 ## Sequence

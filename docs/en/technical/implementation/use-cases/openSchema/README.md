@@ -19,11 +19,11 @@ Design: [README](../../../design/use-cases/openSchema/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `pages/view.php` | page | `pages/view.php:45` | yes |
+| `pages/view.php` | page | `pages/view.php:43` | yes |
 | `schema_page::for_schema` | method | `classes/output/schema_page.php:71` | yes |
 | `health_page::summary` | method | `classes/output/health_page.php:155` | yes |
 | `manager::is_enabled` | method | `classes/schema/manager.php:232` | yes |
-| `get_schema::execute` | web service | `classes/external/get_schema.php:56` | yes |
+| `get_schema::execute` | web service | `classes/external/get_schema.php:57` | yes |
 | `showCapabilities` | AMD module | `amd/src/schema.js:39` | yes |
 
 ## Tests

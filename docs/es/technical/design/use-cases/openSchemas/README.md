@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/openSchemas/README.md)
 | `dashboard_page` | clase | `classes/output/dashboard_page.php:45` |
 | `ws_status::describe` | método | `classes/output/ws_status.php:44` |
 | `manager::service_states` | método | `classes/schema/manager.php:211` |
-| `get_schemas::execute` | servicio web | `classes/external/get_schemas.php:54` |
+| `get_schemas::execute` | servicio web | `classes/external/get_schemas.php:55` |
 | `render` | módulo AMD | `amd/src/dashboard.js:228` |
 
 ## Secuencia

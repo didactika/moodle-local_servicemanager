@@ -11,7 +11,7 @@ sourceOfTruth: code
 
 Web Service Manager is a Moodle local plugin with three layers:
 
-- **Entry points**: the pages of `pages/`, eleven web service functions, four forms, four scheduled tasks, one event observer, and the AMD modules and Mustache templates of the pages.
+- **Entry points**: the pages of `pages/`, eleven web service functions, three forms, four scheduled tasks, one event observer, and the AMD modules and Mustache templates of the pages.
 - **Services**: `schema\manager` changes schemas and asks `schema\provisioner` for their user, role, service and token; `schema\history_manager` keeps their versions; `automation\*` has one class for each resource of Moodle; `health\inspector` checks them and `notification\manager` sends the report.
 - **Persistence**: three tables, `local_servicemanager_schemas`, `local_servicemanager_history` and `local_servicemanager_logs`, a session cache for new tokens, and the users, roles, external services and tokens of Moodle.
 

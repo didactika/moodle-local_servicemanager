@@ -36,7 +36,7 @@ Cada cambio se guarda como lo guarda la administración de Moodle y aparece en e
 
 ## La lista
 
-Cada fila tiene los botones **Ver**, **Editar** (un engranaje en Moodle 4.0, un lápiz desde 4.5), **Historial de versiones** y un menú con **Exportar**, **Deshabilitar** o **Habilitar** y **Eliminar**. Bajo la lista, **Filas por página** y las flechas cambian de página.
+Cada fila tiene los botones **Ver**, **Editar** (un engranaje en Moodle 4.0, un lápiz desde 4.5), **Historial de versiones** y un menú con **Exportar**, **Deshabilitar** o **Habilitar** y **Eliminar**. Sin `local/servicemanager:manage`, una fila tiene **Ver**, **Historial de versiones** y **Exportar**. Bajo la lista, **Filas por página** y las flechas cambian de página.
 
 ## Varios esquemas a la vez
 

@@ -40,7 +40,7 @@ How it is done: [Import and export](page:guides/administrators/import-and-export
 
 ## Preconditions
 
-- The reader has `local/servicemanager:view`; the bar of the chosen schemas needs `local/servicemanager:manage`.
+- The reader has `local/servicemanager:view` or `local/servicemanager:manage`; the bar of the chosen schemas needs `local/servicemanager:manage`.
 
 ## Postconditions
 

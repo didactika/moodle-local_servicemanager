@@ -8,8 +8,8 @@ The external service **Web Service - Web Service Manager** (`ws_servicemanager`)
 
 | Function | Parameters | Answer | Capability |
 |---|---|---|---|
-| `local_servicemanager_get_schemas` | none | A list with `id`, `schemaid`, `name`, `version`, `enabled`, `timecreated` and `timemodified`. | `local/servicemanager:view` |
-| `local_servicemanager_get_schema` | `id` | The same fields, with `description` and `yaml_content`. | `local/servicemanager:view` |
+| `local_servicemanager_get_schemas` | none | A list with `id`, `schemaid`, `name`, `version`, `enabled`, `timecreated` and `timemodified`. | `local/servicemanager:view` or `local/servicemanager:manage` |
+| `local_servicemanager_get_schema` | `id` | The same fields, with `description` and `yaml_content`. | `local/servicemanager:view` or `local/servicemanager:manage` |
 | `local_servicemanager_create_schema` | `yamlcontent`, `generatetoken` (off by default) | `id`, `status`, `message` and `token`. | `local/servicemanager:manage` |
 | `local_servicemanager_update_schema` | `id`, `yamlcontent` | `status` and `message`. | `local/servicemanager:manage` |
 | `local_servicemanager_delete_schema` | `id` | `status` and `message`. | `local/servicemanager:manage` |
@@ -22,7 +22,7 @@ The pages of the plugin call these functions themselves. They are not part of th
 
 | Function | What it does | Capability |
 |---|---|---|
-| `local_servicemanager_get_version` | The YAML of one past version of a schema. | `local/servicemanager:view` |
+| `local_servicemanager_get_version` | The YAML of one past version of a schema. | `local/servicemanager:view` or `local/servicemanager:manage` |
 | `local_servicemanager_set_enabled` | Enables or disables a schema. | `local/servicemanager:manage` |
 | `local_servicemanager_rollback_schema` | Brings a schema back to a version. | `local/servicemanager:manage` |
 | `local_servicemanager_regenerate_token` | Makes the token of a schema, or a new one. | `local/servicemanager:manage` |

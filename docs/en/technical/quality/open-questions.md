@@ -12,5 +12,4 @@ What the code, the change log and the history do not answer.
 | Q-006 | Must creating, changing and deleting a schema, and making a token, leave a record in the log of Moodle? The plugin has no events of its own. | UC-001, UC-002, UC-009, UC-012 | No |  |
 | Q-007 | Must a token expire? Today it lasts until it is replaced or deleted. | UC-012, R-002 | No |  |
 | Q-008 | Who reads the result of the nightly validation? It is only in the log of the task. | UC-020 | No |  |
-| Q-009 | Must the page that creates a schema from a file, `pages/upload.php`, stay? No page of the plugin links to it. | UC-001 | No |  |
-| Q-010 | Must a past version and the comparison of two need the capability of the history? The history needs `local/servicemanager:manage`; they open with `local/servicemanager:view`. | UC-014, UC-015 | No |  |
+| Q-010 | Must a past version and the comparison of two need the capability of the history? The history needs `local/servicemanager:manage`; they open with `local/servicemanager:view`. | UC-014, UC-015 | Yes | No. The history, a past version and the comparison open with `local/servicemanager:view` or `local/servicemanager:manage`; rolling back needs `local/servicemanager:manage`. |

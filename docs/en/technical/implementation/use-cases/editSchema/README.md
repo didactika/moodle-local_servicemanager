@@ -26,8 +26,8 @@ Design: [README](../../../design/use-cases/editSchema/README.md)
 | `manager::says_the_same` | method | `classes/schema/manager.php:402` | yes |
 | `manager::apply_update` | method | `classes/schema/manager.php:310` | yes |
 | `version_resolver::resolve` | method | `classes/schema/version_resolver.php:94` | yes |
-| `provisioner::reconcile` | method | `classes/schema/provisioner.php:137` | yes |
-| `provisioner::deauthorize_removed_users` | method | `classes/schema/provisioner.php:174` | yes |
+| `provisioner::reconcile` | method | `classes/schema/provisioner.php:140` | yes |
+| `provisioner::deauthorize_removed_users` | method | `classes/schema/provisioner.php:179` | yes |
 
 ## Tests
 
@@ -36,13 +36,13 @@ Design: [README](../../../design/use-cases/editSchema/README.md)
 | A change of the definition is saved with its version | main flow | `tests/manager_update_test.php:55` | passing |
 | Changes are saved from the guided form | main flow | `tests/behat/edit.feature:23` | passing |
 | Changes are saved from the YAML editor | main flow | `tests/behat/edit.feature:32` | passing |
-| A removed additional user loses the authorisation | RN-012 | `tests/manager_update_test.php:501` | passing |
-| The service user keeps it when its address is removed | RN-012 | `tests/manager_update_test.php:524` | passing |
-| The reason of a version names the schema | main flow | `tests/manager_update_test.php:564` | passing |
+| A removed additional user loses the authorisation | RN-012 | `tests/manager_update_test.php:561` | passing |
+| The service user keeps it when its address is removed | RN-012 | `tests/manager_update_test.php:584` | passing |
+| The reason of a version names the schema | main flow | `tests/manager_update_test.php:624` | passing |
 | The ID of a schema cannot be changed | A1, RN-005 | `tests/behat/edit.feature:71` | passing |
 | Saving the form untouched is not a change | A2 | `tests/guided_schema_form_test.php:121` | passing |
 | A change that keeps the version takes the next one | A3, RN-004 | `tests/manager_update_test.php:115` | passing |
 | Changing only the metadata keeps the version | A4, RN-004 | `tests/manager_update_test.php:145` | passing |
 | A role and a service that are gone are made again, with the token | A5 | `tests/manager_update_test.php:206` | passing |
-| A deleted user is made again | A5 | `tests/manager_update_test.php:259` | passing |
+| A deleted user is made again | A5 | `tests/manager_update_test.php:319` | passing |
 | Cancelling changes nothing | A6 | `tests/behat/edit.feature:89` | passing |

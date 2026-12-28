@@ -32,7 +32,7 @@ $perpage = optional_param('perpage', \local_servicemanager\output\health_page::P
 
 require_login();
 $context = context_system::instance();
-require_capability('local/servicemanager:view', $context);
+\local_servicemanager\local\access::require_view($context);
 
 $dashboardurl = new moodle_url('/local/servicemanager/pages/dashboard.php');
 $schema = (new \local_servicemanager\schema\manager())->get_schema($id);

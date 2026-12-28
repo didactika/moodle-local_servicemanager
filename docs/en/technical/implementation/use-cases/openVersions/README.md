@@ -21,9 +21,9 @@ Design: [README](../../../design/use-cases/openVersions/README.md)
 | --- | --- | --- | --- |
 | `pages/history.php` | page | `pages/history.php:33` | yes |
 | `version_rows::describe` | method | `classes/output/version_rows.php:39` | yes |
-| `version_rows::author` | method | `classes/output/version_rows.php:73` | yes |
+| `version_rows::author` | method | `classes/output/version_rows.php:74` | yes |
 | `history_manager::list_versions` | method | `classes/schema/history_manager.php:95` | yes |
-| `get_version::execute` | web service | `classes/external/get_version.php:58` | yes |
+| `get_version::execute` | web service | `classes/external/get_version.php:59` | yes |
 | `showYaml` | AMD module | `amd/src/history.js:158` | yes |
 
 ## Tests
