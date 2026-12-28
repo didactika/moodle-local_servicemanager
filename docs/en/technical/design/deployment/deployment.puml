@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+top to bottom direction
+
+node "Browser of the person" as browser {
+  component "React components" as front
+}
+node "System of the consumer" as consumer {
+  component "Script or application" as script
+}
+node "Web server with PHP" as server {
+  component "local_servicemanager" as plugin
+  component "Moodle 5.3" as moodle
+}
+database "Database of Moodle" as db
+storage "Session store of Moodle" as sessions
+node "Mail server" as mail
+
+front -down-> plugin : HTTPS
+script -down-> moodle : HTTPS, token
+moodle -left-> plugin : pages, cron
+plugin -down-> sessions : new token
+plugin -down-> db : tables
+moodle -down-> mail : report
+
+@enduml

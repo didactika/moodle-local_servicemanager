@@ -2,6 +2,11 @@
   "project": "local_servicemanager",
   "outDir": "docs/en/technical",
   "docLanguage": "en",
+  "languages": {
+    "en": "docs/en/technical",
+    "es": "docs/es/technical"
+  },
+  "base": "origin/MOODLE_400_STABLE",
   "codeRoot": "classes",
   "paths": {
     "domain": "domain",
@@ -53,10 +58,17 @@
     "test": "TC"
   },
   "targetStack": {
-    "language": "PHP",
+    "language": "PHP, TypeScript",
     "framework": "Moodle local plugin",
     "persistence": "Moodle XMLDB",
     "testing": "PHPUnit, Behat"
   },
-  "traceTag": "@rup"
+  "traceTag": "@rup",
+  "profile": "complete",
+  "interface": "screens",
+  "origin": "code",
+  "writtenBy": {
+    "edition": "pro",
+    "version": "2.2.0"
+  }
 }

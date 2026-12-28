@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+participant "SchemaDetail.tsx" as js
+participant "regenerate_token" as ws
+participant "token_manager" as tokens
+database "external_tokens" as db
+
+A -> js : Regenerar token
+js --> A : pide confirmación
+alt confirma
+  js -> ws : id
+  ws -> tokens : regenerate_token(id)
+  tokens -> db : elimina el anterior
+  tokens -> db : crea el nuevo
+  ws --> js : token
+  js --> A : el token, una vez
+else A2 sin crear
+  ws --> js : error
+  js --> A : no se pudo guardar
+else A1 cancelar
+  js --> A : cierra la ventana
+end
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+participant "History.tsx" as js
+participant "rollback_schema" as ws
+participant "history_manager" as history
+participant "manager" as manager
+participant "provisioner" as provisioner
+database "historial" as db
+
+A -> js : Revertir
+js --> A : pide confirmación
+opt A1 cancelar
+  js --> A : cierra la ventana
+end
+A -> js : confirma
+js -> ws : id, historyid
+ws -> history : rollback(id, historyid)
+alt de este esquema
+  opt deja un estado que no es el más reciente
+    history -> db : copia de seguridad
+  end
+  history -> manager : restore_schema(id, yaml)
+  alt válida en este sitio
+    manager -> provisioner : reconcile()
+    ws --> js : version, rows
+    js --> A : el historial, dibujado de nuevo
+  else A3 ya no es válida
+    ws --> js : error_invalid_yaml
+  end
+else A2 de otro esquema
+  ws --> js : historynotfound
+end
+
+@enduml

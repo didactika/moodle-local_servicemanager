@@ -1,0 +1,42 @@
+entry_point,kind,location,use_case,reason
+local_servicemanager_get_schemas,route,classes/external/get_schemas.php:50,openSchemas,
+local_servicemanager_get_schema,route,classes/external/get_schema.php:52,openSchema,
+local_servicemanager_get_version,route,classes/external/get_version.php:54,openVersions,
+local_servicemanager_set_enabled,route,classes/external/set_enabled.php:53,changeSchemaStatus,
+local_servicemanager_set_web_services,route,classes/external/set_web_services.php:62,changeWebServicesStatus,
+local_servicemanager_rollback_schema,route,classes/external/rollback_schema.php:56,rollbackSchema,
+local_servicemanager_regenerate_token,route,classes/external/regenerate_token.php:52,replaceToken,
+local_servicemanager_get_suggestions,route,classes/external/get_suggestions.php:54,createSchema,Also editSchema
+local_servicemanager_create_schema,route,classes/external/create_schema.php:58,createSchema,
+local_servicemanager_update_schema,route,classes/external/update_schema.php:54,editSchema,
+local_servicemanager_delete_schema,route,classes/external/delete_schema.php:52,deleteSchema,
+webservice_service_updated,event,classes/observer.php:35,followServiceState,
+health_check,job,classes/task/health_check.php:48,checkHealth,
+cleanup_logs,job,classes/task/cleanup_logs.php:41,deleteOldChecks,
+version_cleanup_task,job,classes/task/version_cleanup_task.php:41,deleteOldVersions,
+scheduled_validation_task,job,classes/task/scheduled_validation_task.php:41,validateSchemas,
+pages/dashboard.php,page,pages/dashboard.php:29,openSchemas,
+pages/view.php,page,pages/view.php:29,openSchema,
+pages/create.php,page,pages/create.php:33,createSchema,
+pages/upload.php,page,pages/upload.php:29,createSchema,
+pages/edit.php,page,pages/edit.php:30,editSchema,
+pages/delete.php,page,pages/delete.php:29,deleteSchema,
+pages/bulk_action.php,page,pages/bulk_action.php:28,changeSchemaStatus,Also deleteSchema and exportSchemas
+pages/regenerate_token.php,page,pages/regenerate_token.php:29,replaceToken,
+pages/history.php,page,pages/history.php:32,openVersions,Also rollbackSchema
+pages/view_history.php,page,pages/view_history.php:29,openVersion,
+pages/compare.php,page,pages/compare.php:28,compareVersions,
+pages/health.php,page,pages/health.php:33,openHealthChecks,
+pages/web_services.php,page,pages/web_services.php:31,changeWebServicesStatus,
+pages/import.php,page,pages/import.php:28,importSchemas,
+pages/export.php,page,pages/export.php:31,exportSchemas,
+pages/documentation.php,page,pages/documentation.php:29,openFormatReference,
+pages/download_example.php,page,pages/download_example.php:29,openFormatReference,
+settings.php,page,settings.php:68,,The settings are changed on the settings page of Moodle
+guided_schema_form,form,classes/form/guided_schema_form.php:41,createSchema,Also editSchema
+create_schema_form,form,classes/form/create_schema_form.php:31,createSchema,Also editSchema
+upload_schema_form,form,classes/form/upload_schema_form.php:32,createSchema,
+import_schema_form,form,classes/form/import_schema_form.php:31,importSchemas,
+privacy provider,api,classes/privacy/provider.php:41,,Moodle calls it to export or delete the data of a person
+xmldb_local_servicemanager_upgrade,installation,db/upgrade.php:33,,Moodle runs it once for each new release
+xmldb_local_servicemanager_uninstall,installation,db/uninstall.php:24,,Moodle runs it once and it removes what the schemas created

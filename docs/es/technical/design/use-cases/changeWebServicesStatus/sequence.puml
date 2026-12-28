@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "Summary.tsx" as js
+participant "set_web_services" as ws
+participant "web_services" as state
+participant "ws_status" as status
+database "config, config_log" as config
+
+opt A3 sin moodle/site:config
+  js --> A : el estado, sin botones
+end
+A -> js : activa o desactiva algo
+opt A1 desactiva los servicios web
+  js --> A : pide confirmación
+end
+js -> ws : enable, protocol
+alt guardado
+  ws -> state : apply(enable, protocol)
+  state -> config : valor y registro
+  ws -> status : describe()
+  ws --> js : mensaje y estado nuevo
+else A2 sin guardar
+  ws --> js : error
+end
+
+@enduml

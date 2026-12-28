@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Maintainer" as A
+participant "SchemaDetail.tsx" as js
+participant "regenerate_token" as ws
+participant "token_manager" as tokens
+database "external_tokens" as db
+
+A -> js : Regenerate Token
+js --> A : asks for confirmation
+alt confirms
+  js -> ws : id
+  ws -> tokens : regenerate_token(id)
+  tokens -> db : deletes the old one
+  tokens -> db : creates the new one
+  ws --> js : token
+  js --> A : the token, once
+else A2 not made
+  ws --> js : error
+  js --> A : could not be saved
+else A1 cancel
+  js --> A : closes the window
+end
+
+@enduml

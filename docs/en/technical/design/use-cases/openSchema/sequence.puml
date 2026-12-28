@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Reader" as A
+actor "Integration" as B
+participant "view.php" as page
+participant "schema_page" as data
+participant "SchemaDetail.tsx" as js
+participant "get_schema" as ws
+database "tables" as db
+
+A -> page : id
+page -> db : reads the schema
+opt A1 not found
+  page --> A : the dashboard, with a warning
+end
+page -> data : for_schema(schema, token)
+data -> db : latest check and counts
+data --> js : what it shows (A2)
+A -> js : opens the capabilities
+js --> A : a window with the list
+B -> ws : id
+ws -> db : reads the schema
+ws --> B : data and YAML
+
+@enduml
