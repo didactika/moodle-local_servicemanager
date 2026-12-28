@@ -25,6 +25,6 @@ La página del esquema muestra la última comprobación. **Ver todas las comprob
 
 ## A quién se avisa
 
-Cuando la comprobación encuentra un problema, envía un correo con el asunto `<nombre corto del sitio>: Informe de estado de los esquemas de servicios web` a las direcciones de **Correos de notificación** y, salvo que lo desactive, a los administradores del sitio. Con el nivel **Todos (incluido el estado correcto)** lo envía después de cada ejecución. Los niveles **Advertencia** y **Crítico** envían los mismos informes. Consulte los [ajustes](page:reference/settings).
+Después de una ejecución, la comprobación puede enviar un correo con el asunto `<nombre corto del sitio>: Informe de estado de los esquemas de servicios web` a las direcciones de **Correos de notificación** y, salvo que lo desactive, a los administradores del sitio. Con el nivel **Todos (incluido el estado correcto)** lo envía después de cada ejecución. Con **Advertencia** lo envía cuando algún esquema tiene un problema. Con **Crítico** lo envía solo cuando al menos un esquema está en **Crítico**, y el informe recoge todos los problemas encontrados. Consulte los [ajustes](page:reference/settings).
 
 Los registros de más de 30 días se eliminan, salvo que lo cambie en los ajustes.

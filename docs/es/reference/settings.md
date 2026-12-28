@@ -12,7 +12,7 @@ order: 20
 |---|---|---|---|
 | **Correos de notificación** | `notification_emails` | vacío | Direcciones separadas por comas que reciben el informe de estado, tengan o no cuenta en el sitio. |
 | **Notificar también a los administradores del sitio** | `notify_admins` | activado | Envía el informe también a los administradores. |
-| **Nivel de notificación** | `notification_level` | Advertencia | **Todos (incluido el estado correcto)** envía un informe tras cada ejecución. **Advertencia** y **Crítico** lo envían cuando un esquema no está correcto. |
+| **Nivel de notificación** | `notification_level` | Advertencia | **Todos (incluido el estado correcto)** envía un informe tras cada ejecución. **Advertencia** lo envía cuando un esquema no está correcto. **Crítico** lo envía solo cuando al menos un esquema está en estado crítico, con todos los problemas encontrados. |
 | **Habilitar comprobación de estado** | `healthcheck_enabled` | activado | Desactivado, no se comprueba ningún esquema ni se envía informe. |
 | **Habilitar limpieza de registros** | `cleanup_enabled` | activado | Elimina los registros antiguos de comprobación. |
 | **Retención de registros (días)** | `cleanup_retention_days` | 30 | Cuánto se conserva un registro de comprobación. |

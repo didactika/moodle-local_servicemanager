@@ -28,7 +28,7 @@ Pulse **Importar esquemas** en el panel.
 |---|---|
 | **Omitir (conservar el existente)** | El esquema del sitio se queda como está. |
 | **Sobrescribir (reemplazar el existente)** | El esquema del sitio se actualiza con el archivo, según las [reglas de versiones](page:guides/versions-and-comparison#de-dónde-sale-un-número-de-versión). |
-| **Renombrar (añadir el sufijo .imported)** | El archivo pasa a ser un esquema nuevo con `.imported` añadido a su ID. Su `meta.name` debe ser distinto del existente. |
+| **Renombrar (añadir el sufijo .imported)** | El archivo pasa a ser un esquema nuevo con `.imported` añadido a su ID. Si su `meta.name` ya está en uso, se añade `(imported)` al nombre, o `(imported 2)` y así sucesivamente. |
 
 Después una página dice, esquema por esquema, qué se importó, se omitió o falló, y por qué. Un esquema que falla no detiene a los demás.
 

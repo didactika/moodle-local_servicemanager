@@ -87,7 +87,7 @@ role:                             # Optional section: what the role of the schem
 |-------|:--------:|-------------|
 | `functions` | ✅ | Array of web service function names to include in the service. |
 | `extra_capabilities` | ❌ | Additional Moodle capabilities to assign to the service role beyond those derived from the functions. `webservice/rest:use` and `webservice/soap:use` are always included automatically. |
-| `additional_users` | ❌ | Email addresses of existing Moodle users to also authorize for this service. If an email is not found, a warning is shown and creation continues. Removing an address later does not remove the authorisation. |
+| `additional_users` | ❌ | Email addresses of existing Moodle users to also authorize for this service. If an email is not found, a warning is shown and creation continues. Removing an address later removes the authorisation; a person authorised by hand in Moodle stays. |
 
 ### role (Optional)
 

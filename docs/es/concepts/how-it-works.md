@@ -32,7 +32,7 @@ Usted enumera las funciones. Nunca enumera las capacidades que necesita cada una
 | **Revertir** | Vuelve el esquema a una versión anterior, después de guardar el estado que deja. |
 | **Eliminar** | Quita el esquema y lo que creó: el usuario, el rol, el servicio y el token. |
 
-Hay algo que no se retira al editar un esquema: una persona que usted incluyó en `additional_users` sigue autorizada en el servicio después de quitar su dirección. Quítela en **Administración del sitio > Servidor > Servicios web > Servicios externos > Usuarios autorizados**.
+Cuando quita una dirección de `additional_users`, esa persona pierde la autorización en el servicio. Una persona que usted autorizó a mano en Moodle, y cuya dirección no ha quitado del esquema, sigue autorizada.
 
 ## Sigue vigilando
 

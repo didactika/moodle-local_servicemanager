@@ -15,7 +15,7 @@ No hay opción de token: el token se [gestiona en la página del esquema](page:g
 
 ## Qué hace al guardar
 
-El rol, el servicio y sus funciones se ajustan a lo que escribió, incluido lo que el rol podía asignar, anular, adoptar y ver. La excepción es un usuario adicional que haya quitado: [retire la autorización en Moodle](page:guides/troubleshooting).
+El rol, el servicio y sus funciones se ajustan a lo que escribió, incluido lo que el rol podía asignar, anular, adoptar y ver. Una dirección que quite de `additional_users` deja a esa persona sin autorización en el servicio.
 
 Si cambia las funciones, las capacidades, los plugins, el acceso a archivos o el rol y deja la versión como está, el plugin guarda la siguiente y dice cuál. Consulte las [versiones](page:guides/versions-and-comparison#de-dónde-sale-un-número-de-versión).
 

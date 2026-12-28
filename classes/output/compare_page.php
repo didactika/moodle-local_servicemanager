@@ -240,10 +240,11 @@ class compare_page implements \renderable, \templatable {
      * @return array The version.
      */
     private function version(\stdClass $version): array {
+        $user = \core_user::get_user($version->changedby);
         return [
             'version' => $version->version,
             'date' => userdate($version->timecreated),
-            'user' => fullname(\core_user::get_user($version->changedby)),
+            'user' => $user ? fullname($user) : get_string('unknownuser'),
             'viewurl' => (new \moodle_url(
                 '/local/servicemanager/pages/view_history.php',
                 ['historyid' => $version->id]

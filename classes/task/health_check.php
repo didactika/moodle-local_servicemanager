@@ -104,8 +104,9 @@ class health_check extends \core\task\scheduled_task {
     /**
      * Mail the report, if the configured notification level asks for one.
      *
-     * Anything found is always reported; a clean run is only reported when the
-     * level is set to 'all'.
+     * With 'all' every run is reported. With 'warning', which an unset setting
+     * stands for, a run with any issue is. With 'critical' only a run with a
+     * critical schema is, and the report still has every issue.
      *
      * @param array $issues Schemas that failed a check
      * @param array $healthyschemas Schemas that passed
@@ -113,7 +114,12 @@ class health_check extends \core\task\scheduled_task {
     protected function report(array $issues, array $healthyschemas): void {
         $notifylevel = get_config('local_servicemanager', 'notification_level');
 
-        if (empty($issues) && $notifylevel !== 'all') {
+        if ($notifylevel === 'critical') {
+            $statuses = array_column(array_column($issues, 'result'), 'status');
+            if (!in_array('critical', $statuses, true)) {
+                return;
+            }
+        } else if (empty($issues) && $notifylevel !== 'all') {
             return;
         }
 

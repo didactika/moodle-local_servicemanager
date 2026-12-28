@@ -24,10 +24,6 @@ Una advertencia no es un error. Las habituales son una función que este Moodle 
 
 El ID y el nombre de un esquema son únicos.
 
-## La importación con «Renombrar» falla porque el nombre ya existe
-
-**Renombrar** añade `.imported` al ID y deja el nombre como está en el archivo. Cambie `meta.name` en el archivo e impórtelo de nuevo.
-
 ## El esquema importado no tiene token
 
 Importar no crea tokens. Abra cada esquema y [cree uno](page:guides/administrators/replace-a-token).
@@ -43,7 +39,3 @@ Un token nuevo anula el anterior. Compruebe también que los servicios web y el 
 ## Una función devuelve «access control exception»
 
 El rol tiene las capacidades que declaran las funciones. Pulse el botón de capacidades de la función para verlas y añada la que falte en **Capacidades adicionales**. Para las funciones que asignan, anulan, adoptan o ven roles, el rol necesita además la [sección `role`](page:reference/yaml#role-opcional).
-
-## Una persona que quité del esquema sigue pudiendo usar el servicio
-
-Quitar una dirección de `additional_users` no retira la autorización. Quite a la persona en **Administración del sitio > Servidor > Servicios web > Servicios externos > Usuarios autorizados**.

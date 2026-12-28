@@ -29,6 +29,8 @@ use local_servicemanager\schema\manager;
  * @covers     \local_servicemanager\external\regenerate_token
  * @covers     \local_servicemanager\external\rollback_schema
  * @covers     \local_servicemanager\output\version_rows
+ * @covers     \local_servicemanager\output\compare_page
+ * @covers     \local_servicemanager\schema\history_manager
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -133,5 +135,29 @@ final class external_actions_test extends \advanced_testcase {
 
         $this->expectException(\moodle_exception::class);
         regenerate_token::execute(999999);
+    }
+
+    /**
+     * A version whose author is no user is listed and compared, with a text in place of the name.
+     */
+    public function test_a_version_with_an_unknown_author_is_shown(): void {
+        global $DB, $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $id = $this->schema();
+        $DB->set_field('local_servicemanager_history', 'changedby', 0, ['schemaid' => $id]);
+        $version = $DB->get_record('local_servicemanager_history', ['schemaid' => $id], '*', MUST_EXIST);
+        $history = new \local_servicemanager\schema\history_manager();
+        $PAGE->set_url(new \moodle_url('/local/servicemanager/pages/history.php', ['id' => $id]));
+
+        $this->assertCount(1, $history->get_history($id));
+        $rows = output\version_rows::describe((new manager())->get_schema($id), $PAGE);
+        $this->assertCount(1, $rows);
+        $this->assertSame(get_string('unknownuser'), $rows[0]['username']);
+
+        $page = new output\compare_page($id, (int) $version->id, (int) $version->id);
+        $props = $page->export_for_template($PAGE->get_renderer('core'));
+        $this->assertSame(get_string('unknownuser'), $props['first']['user']);
+        $this->assertSame(get_string('unknownuser'), $props['second']['user']);
     }
 }

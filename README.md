@@ -111,7 +111,7 @@ role:                                  # Optional: what the role of the service 
     - student
 ```
 
-A schema has up to four sections: **`meta`** (who the service is), **`requirements`** (plugins it needs and whether it may download or upload files), **`definition`** (the functions it exposes, extra capabilities and extra users) and **`role`** (where the role can be assigned, the capabilities it is kept from or forbidden, and the roles it may assign, override, switch to and see). You never list the capabilities each function needs: the plugin reads them from Moodle. Removing an address from `additional_users` later does not remove its authorisation: remove it in the **Authorised users** of the external service. The complete reference, with validation rules and naming patterns, is in **[docs/en/reference/yaml.md](docs/en/reference/yaml.md)**.
+A schema has up to four sections: **`meta`** (who the service is), **`requirements`** (plugins it needs and whether it may download or upload files), **`definition`** (the functions it exposes, extra capabilities and extra users) and **`role`** (where the role can be assigned, the capabilities it is kept from or forbidden, and the roles it may assign, override, switch to and see). You never list the capabilities each function needs: the plugin reads them from Moodle. Removing an address from `additional_users` later also removes its authorisation; people authorised by hand in Moodle stay. The complete reference, with validation rules and naming patterns, is in **[docs/en/reference/yaml.md](docs/en/reference/yaml.md)**.
 
 ## Configuration
 
@@ -121,7 +121,7 @@ The plugin has a section of its own, **Site administration → Server → Web Se
 |---|---|---|
 | `notification_emails` | empty | Comma-separated addresses that receive the health report. |
 | `notify_admins` | on | Also send the report to the site administrators. |
-| `notification_level` | Warning | When the report is mailed: with *All* after every run, and with *Warning* or *Critical* only when a schema is not healthy. |
+| `notification_level` | Warning | When the report is mailed: with *All* after every run, with *Warning* when a schema is not healthy, and with *Critical* only when a schema is critical. |
 | `healthcheck_enabled` | on | Run the daily health check. With it off, no schema is checked and no report is mailed. |
 | `cleanup_enabled` | on | Delete old health logs. |
 | `cleanup_retention_days` | 30 | Days a health log is kept. |

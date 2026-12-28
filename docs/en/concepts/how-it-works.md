@@ -32,7 +32,7 @@ You list the functions. You never list the capabilities each function needs: the
 | **Roll back** | Brings the schema back to an earlier version, after keeping the state it leaves. |
 | **Delete** | Removes the schema and what it created: the user, the role, the service and the token. |
 
-One thing is not taken back when you edit a schema: a person you listed under `additional_users` stays authorised on the service after you remove the address. Remove that person in **Site administration > Server > Web services > External services > Authorised users**.
+When you remove an address from `additional_users`, that person loses the authorisation on the service. A person you authorised by hand in Moodle, and whose address you did not remove from the schema, stays authorised.
 
 ## It keeps watching
 

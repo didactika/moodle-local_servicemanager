@@ -24,10 +24,6 @@ A warning is not an error. The usual ones are a function that this Moodle does n
 
 The ID and the name of a schema are unique.
 
-## The import with "Rename" fails because the name already exists
-
-**Rename** adds `.imported` to the ID and leaves the name as it is in the file. Change `meta.name` in the file and import it again.
-
 ## The imported schema has no token
 
 Importing makes no token. Open each schema and [make one](page:guides/administrators/replace-a-token).
@@ -43,7 +39,3 @@ A new token stops the old one. Check as well that the web services and the proto
 ## A function returns "access control exception"
 
 The role has the capabilities that the functions declare. Press **N capabilities** on the function to see them, and add what is missing in **Extra capabilities**. For functions that assign, override, switch or see roles, the role also needs the [`role` section](page:reference/yaml#role-optional).
-
-## A person I removed from the schema can still use the service
-
-Removing an address from `additional_users` does not remove the authorisation. Remove the person in **Site administration > Server > Web services > External services > Authorised users**.

@@ -165,4 +165,24 @@ final class service_manager_test extends \advanced_testcase {
         $this->assertCount(1, $warnings);
         $this->assertStringContainsString('nobody@example.com', $warnings[0]);
     }
+
+    /**
+     * The authorisation is withdrawn from the users of the addresses, except from those who are told to keep it.
+     */
+    public function test_users_are_deauthorised_by_their_address(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $removed = $generator->create_user(['email' => 'removed@example.com']);
+        $kept = $generator->create_user(['email' => 'kept@example.com']);
+        $manager = new \local_servicemanager\automation\service_manager();
+        $serviceid = $manager->create_external_service('test.service', 'Test Service', service_settings::none());
+        $manager->authorize_user($serviceid, $removed->id);
+        $manager->authorize_user($serviceid, $kept->id);
+
+        $manager->deauthorize_users($serviceid, ['removed@example.com', 'kept@example.com'], [$kept->id]);
+
+        $authorised = $DB->get_fieldset_select('external_services_users', 'userid', 'externalserviceid = ?', [$serviceid]);
+        $this->assertSame([(int) $kept->id], array_map('intval', $authorised));
+    }
 }

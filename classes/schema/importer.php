@@ -117,11 +117,11 @@ class importer {
             if (isset($conflict['result'])) {
                 return $conflict['result'];
             }
-            [$yamlcontent, $newid] = [$conflict['yaml'], $conflict['newid']];
+            [$yamlcontent, $newid, $name] = [$conflict['yaml'], $conflict['newid'], $conflict['name']];
+            $seen['name'] = $name;
         }
 
-        // Validate content. For rename, exclude the original schema from name/ID uniqueness checks.
-        $validation = $this->validator->validate_content($yamlcontent, $existing->id ?? null);
+        $validation = $this->validator->validate_content($yamlcontent);
         if (!empty($validation['errors'])) {
             $result = self::empty_result();
             $result['errors'] = array_merge($result['errors'], $validation['errors']);
@@ -160,7 +160,7 @@ class importer {
      * @param string $yamlcontent The YAML that is being imported.
      * @param string $schemaid Its id.
      * @param string $name Its name.
-     * @return array A result when the import is over, and otherwise the YAML to go on with and the new id it has.
+     * @return array A result when the import is over, and otherwise the YAML to go on with and the new id and name it has.
      */
     private function resolve_conflict(
         string $action,
@@ -190,9 +190,77 @@ class importer {
                 '${1}' . $newid . '${2}',
                 $yamlcontent
             );
-            return ['yaml' => $yaml, 'newid' => $newid];
+            return ['newid' => $newid] + $this->with_free_name($yaml, $name);
         }
-        return ['yaml' => $yamlcontent, 'newid' => null];
+        return ['yaml' => $yamlcontent, 'newid' => null, 'name' => $name];
+    }
+
+    /**
+     * Give the schema of a YAML a name no schema has, when the one it has is taken.
+     *
+     * @param string $yamlcontent The YAML.
+     * @param string $name Its name.
+     * @return array The YAML and the name it says. Both are the ones given when the name is free, or when its line cannot be
+     *     rewritten so that the YAML says the new name.
+     */
+    private function with_free_name(string $yamlcontent, string $name): array {
+        global $DB;
+
+        $unchanged = ['yaml' => $yamlcontent, 'name' => $name];
+        if ($name === '' || !$DB->record_exists('local_servicemanager_schemas', ['name' => $name])) {
+            return $unchanged;
+        }
+
+        $newname = $name . ' (imported)';
+        for ($counter = 2; $DB->record_exists('local_servicemanager_schemas', ['name' => $newname]); $counter++) {
+            $newname = $name . ' (imported ' . $counter . ')';
+        }
+
+        $yaml = $this->rewrite_name($yamlcontent, $newname);
+        try {
+            $data = (new yaml_parser())->parse($yaml);
+        } catch (\moodle_exception $e) {
+            return $unchanged;
+        }
+        if ($data === null || (string) (schema_extractor::meta($data)['name'] ?? '') !== $newname) {
+            return $unchanged;
+        }
+        return ['yaml' => $yaml, 'name' => $newname];
+    }
+
+    /**
+     * Replace the value of the name line of the meta section, keeping its comment.
+     *
+     * @param string $yamlcontent The YAML.
+     * @param string $name The new name.
+     * @return string The YAML, untouched when the meta section has no name line of its own.
+     */
+    private function rewrite_name(string $yamlcontent, string $name): string {
+        $lines = explode("\n", $yamlcontent);
+        $inmeta = false;
+        $indent = null;
+        foreach ($lines as $number => $line) {
+            if (!$inmeta) {
+                $inmeta = preg_match('/^meta\s*:/', $line) === 1;
+                continue;
+            }
+            $text = ltrim($line);
+            if (trim($text) === '' || $text[0] === '#') {
+                continue;
+            }
+            $width = strlen($line) - strlen($text);
+            if ($width === 0) {
+                break;
+            }
+            $indent = $indent ?? $width;
+            $pattern = '/^(\s*name[ \t]*:[ \t]+)(?:"(?:\\\\.|[^"\\\\])*"|\'(?:\'\'|[^\'])*\'|.*?)([ \t]+#.*?)?(\r?)$/';
+            if ($width === $indent && preg_match($pattern, $line, $match)) {
+                $quoted = '"' . str_replace(['\\', '"'], ['\\\\', '\\"'], $name) . '"';
+                $lines[$number] = $match[1] . $quoted . $match[2] . $match[3];
+                break;
+            }
+        }
+        return implode("\n", $lines);
     }
 
     /**
