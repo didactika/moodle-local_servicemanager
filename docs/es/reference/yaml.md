@@ -87,7 +87,7 @@ role:                             # Sección opcional: lo que puede hacer el rol
 |-------|:-----------:|-------------|
 | `functions` | ✅ | Lista de nombres de funciones de servicio web que incluir en el servicio. |
 | `extra_capabilities` | ❌ | Capacidades de Moodle adicionales que asignar al rol del servicio, además de las derivadas de las funciones. `webservice/rest:use` y `webservice/soap:use` se incluyen siempre automáticamente. |
-| `additional_users` | ❌ | Direcciones de correo de usuarios existentes de Moodle que también se autorizan para este servicio. Si no se encuentra un correo, se muestra un aviso y la creación continúa. Quitar después una dirección no retira la autorización. |
+| `additional_users` | ❌ | Direcciones de correo de usuarios existentes de Moodle que también se autorizan para este servicio. Si no se encuentra un correo, se muestra un aviso y la creación continúa. Quitar después una dirección retira la autorización; una persona autorizada a mano en Moodle sigue autorizada. |
 
 ### role (Opcional)
 

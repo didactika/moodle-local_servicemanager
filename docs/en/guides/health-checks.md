@@ -25,6 +25,6 @@ The page of a schema shows the last check. **View all health checks** opens the 
 
 ## Who is told
 
-When the check finds a problem, it sends an email with the subject `<site short name>: Web service schema health report` to the addresses in **Notification emails** and, unless you turn it off, to the site administrators. With the level **All (including healthy)** it sends one after every run. The levels **Warning** and **Critical** send the same reports. See [settings](page:reference/settings).
+After a run, the check can send an email with the subject `<site short name>: Web service schema health report` to the addresses in **Notification emails** and, unless you turn it off, to the site administrators. With the level **All (including healthy)** it sends one after every run. With **Warning** it sends one when any schema has a problem. With **Critical** it sends one only when at least one schema is **Critical**, and the report has every problem found. See [settings](page:reference/settings).
 
 Logs older than 30 days are deleted, unless you change it in the settings.

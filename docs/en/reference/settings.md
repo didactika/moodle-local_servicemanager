@@ -12,7 +12,7 @@ order: 20
 |---|---|---|---|
 | **Notification emails** | `notification_emails` | empty | Comma-separated addresses that receive the health report, with or without an account on the site. |
 | **Also notify site administrators** | `notify_admins` | on | Sends the report to the site administrators too. |
-| **Notification level** | `notification_level` | Warning | **All (including healthy)** sends a report after every run. **Warning** and **Critical** send it when a schema is not healthy. |
+| **Notification level** | `notification_level` | Warning | **All (including healthy)** sends a report after every run. **Warning** sends it when a schema is not healthy. **Critical** sends it only when at least one schema is critical, with every issue found. |
 | **Enable health check** | `healthcheck_enabled` | on | Off, no schema is checked and no report is sent. |
 | **Enable log cleanup** | `cleanup_enabled` | on | Deletes old health logs. |
 | **Log retention (days)** | `cleanup_retention_days` | 30 | How long a health log is kept. |

@@ -28,7 +28,7 @@ Press **Import Schemas** in the dashboard.
 |---|---|
 | **Skip (keep existing)** | The schema of the site is left as it is. |
 | **Overwrite (replace existing)** | The schema of the site is updated with the file, following the [rules of versions](page:guides/versions-and-comparison#where-a-version-number-comes-from). |
-| **Rename (add .imported suffix)** | The file becomes a new schema with `.imported` added to its ID. Its `meta.name` must be different from the existing one. |
+| **Rename (add .imported suffix)** | The file becomes a new schema with `.imported` added to its ID. If its `meta.name` is already used, `(imported)` is added to the name, or `(imported 2)` and so on. |
 
 Then a page says, schema by schema, what was imported, left alone or failed, and why. A schema that fails does not stop the others.
 

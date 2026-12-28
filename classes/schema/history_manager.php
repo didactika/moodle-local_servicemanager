@@ -69,7 +69,7 @@ class history_manager {
      *
      * @param int $schemaid Schema ID.
      * @param int $limit Maximum number of records.
-     * @return array Array of history records.
+     * @return array Array of history records; the fields of the person are null when there is no such user.
      */
     public function get_history(int $schemaid, int $limit = 50): array {
         global $DB;
@@ -77,7 +77,7 @@ class history_manager {
         $sql = "SELECT h.*, u.firstname, u.lastname, u.middlename, u.alternatename,
                        u.firstnamephonetic, u.lastnamephonetic, u.picture, u.email, u.imagealt
                 FROM {" . self::TABLE . "} h
-                JOIN {user} u ON u.id = h.changedby
+                LEFT JOIN {user} u ON u.id = h.changedby
                 WHERE h.schemaid = :schemaid
                 ORDER BY h.timecreated DESC";
 
@@ -90,7 +90,7 @@ class history_manager {
      *
      * @param int $schemaid Schema ID.
      * @param int $limit Maximum number of records.
-     * @return array The versions, newest first, with the fields of the person who made each.
+     * @return array The versions, newest first, with the fields of the person who made each, null when there is no such user.
      */
     public function list_versions(int $schemaid, int $limit = 500): array {
         global $DB;
@@ -99,7 +99,7 @@ class history_manager {
                        u.firstname, u.lastname, u.middlename, u.alternatename,
                        u.firstnamephonetic, u.lastnamephonetic, u.picture, u.email, u.imagealt
                 FROM {" . self::TABLE . "} h
-                JOIN {user} u ON u.id = h.changedby
+                LEFT JOIN {user} u ON u.id = h.changedby
                 WHERE h.schemaid = :schemaid
                 ORDER BY h.timecreated DESC, h.id DESC";
 

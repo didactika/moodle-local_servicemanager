@@ -15,7 +15,7 @@ There is no token option: the token is [managed on the page of the schema](page:
 
 ## What saving does
 
-The role, the service and its functions are brought in line with what you wrote, including what the role could assign, override, switch to and see. A removed additional user is the exception: [remove the authorisation in Moodle](page:guides/troubleshooting).
+The role, the service and its functions are brought in line with what you wrote, including what the role could assign, override, switch to and see. An address removed from `additional_users` takes the authorisation on the service from that person.
 
 If you change the functions, the capabilities, the plugins, the file access or the role and leave the version as it is, the plugin saves the next one and says which. See [versions](page:guides/versions-and-comparison#where-a-version-number-comes-from).
 

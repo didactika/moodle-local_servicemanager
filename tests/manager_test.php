@@ -28,6 +28,7 @@ namespace local_servicemanager;
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_servicemanager\schema\manager
+ * @covers     \local_servicemanager\schema\importer
  */
 final class manager_test extends \advanced_testcase {
     /**
@@ -221,5 +222,69 @@ YAML;
                 $this->assertSame($expected, $e->getMessage());
             }
         }
+    }
+
+    /**
+     * The YAML of a schema with a name line written as given.
+     *
+     * @param string $nameline What follows "name:".
+     * @return string
+     */
+    private function yaml_named(string $nameline): string {
+        return "meta:\n  id: \"import.test\"\n  name: {$nameline}\n  version: \"1.0.0\"\n" .
+            "definition:\n  functions:\n    - core_webservice_get_site_info\n";
+    }
+
+    /**
+     * An import with rename gives the new schema a free name when the one in the file is taken.
+     */
+    public function test_an_import_with_rename_takes_a_free_name(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        (new \local_servicemanager\schema\manager())->create_schema($this->yaml_named('"Imported one"'));
+        $importer = new \local_servicemanager\schema\importer();
+
+        $first = $importer->import_single($this->yaml_named('"Imported one"'), 'rename');
+        $second = $importer->import_single($this->yaml_named('Imported one # The same.'), 'rename');
+
+        $this->assertSame([], array_merge($first['errors'], $second['errors']));
+        $this->assertSame('Imported one (imported)', $first['items'][0]['name']);
+        $this->assertSame('Imported one (imported 2)', $second['items'][0]['name']);
+        $this->assertTrue($DB->record_exists('local_servicemanager_schemas', ['name' => 'Imported one (imported 2)']));
+    }
+
+    /**
+     * An import with rename leaves a free name as it is.
+     */
+    public function test_an_import_with_rename_keeps_a_free_name(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        (new \local_servicemanager\schema\manager())->create_schema($this->yaml_named('"Original"'));
+
+        $result = (new \local_servicemanager\schema\importer())->import_single($this->yaml_named("'Another'"), 'rename');
+
+        $this->assertSame([], $result['errors']);
+        $this->assertSame('Another', $result['items'][0]['name']);
+        $this->assertTrue($DB->record_exists('local_servicemanager_schemas', ['name' => 'Another']));
+    }
+
+    /**
+     * A quoted name with quotes inside and a comment is rewritten as the YAML reads it.
+     */
+    public function test_an_import_with_rename_rewrites_a_quoted_name(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $yaml = $this->yaml_named('"The \\"CRM\\" link" # Shown to people.');
+        (new \local_servicemanager\schema\manager())->create_schema($yaml);
+
+        $result = (new \local_servicemanager\schema\importer())->import_single($yaml, 'rename');
+
+        $this->assertSame([], $result['errors']);
+        $this->assertSame('The "CRM" link (imported)', $result['items'][0]['name']);
+        $stored = $DB->get_field('local_servicemanager_schemas', 'yaml_content', ['schema_id' => 'import.test.imported']);
+        $this->assertStringContainsString('name: "The \\"CRM\\" link (imported)" # Shown to people.', $stored);
     }
 }

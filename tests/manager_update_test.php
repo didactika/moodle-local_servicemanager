@@ -372,4 +372,113 @@ YAML;
         $this->assertEquals('1.1.0', $after->version);
         $this->assertEquals($updateyaml, $after->yaml_content);
     }
+
+    /**
+     * The YAML of the test schema with a list of additional users.
+     *
+     * @param string[] $emails Their addresses.
+     * @return string
+     */
+    private function yaml_with_users(array $emails): string {
+        $yaml = $this->get_valid_yaml() . "\n";
+        if ($emails) {
+            $yaml .= "  additional_users:\n    - " . implode("\n    - ", $emails) . "\n";
+        }
+        return $yaml;
+    }
+
+    /**
+     * Whether a user is authorised on the service of a schema.
+     *
+     * @param int $id Schema record ID.
+     * @param int $userid User ID.
+     * @return bool
+     */
+    private function is_authorised(int $id, int $userid): bool {
+        global $DB;
+        $serviceid = $DB->get_field('local_servicemanager_schemas', 'serviceid', ['id' => $id]);
+        return $DB->record_exists('external_services_users', ['externalserviceid' => $serviceid, 'userid' => $userid]);
+    }
+
+    /**
+     * A user whose address is removed loses the authorisation, and a user authorised by hand keeps it.
+     */
+    public function test_a_removed_additional_user_loses_the_authorisation(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $removed = $generator->create_user(['email' => 'removed@example.com']);
+        $listed = $generator->create_user(['email' => 'listed@example.com']);
+        $byhand = $generator->create_user(['email' => 'byhand@example.com']);
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->yaml_with_users(['removed@example.com', 'listed@example.com']))['id'];
+        $serviceid = (int) $DB->get_field('local_servicemanager_schemas', 'serviceid', ['id' => $id]);
+        (new \local_servicemanager\automation\service_manager())->authorize_user($serviceid, $byhand->id);
+
+        $manager->update_schema($id, $this->yaml_with_users(['listed@example.com']));
+
+        $this->assertFalse($this->is_authorised($id, $removed->id));
+        $this->assertTrue($this->is_authorised($id, $listed->id));
+        $this->assertTrue($this->is_authorised($id, $byhand->id));
+    }
+
+    /**
+     * The service user stays authorised when its address is removed from the list.
+     */
+    public function test_the_service_user_stays_authorised_when_its_address_is_removed(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->get_valid_yaml())['id'];
+        $userid = (int) $DB->get_field('local_servicemanager_schemas', 'userid', ['id' => $id]);
+        $email = $DB->get_field('user', 'email', ['id' => $userid]);
+        $manager->update_schema($id, $this->yaml_with_users([$email]));
+
+        $manager->update_schema($id, $this->yaml_with_users([]));
+
+        $this->assertTrue($this->is_authorised($id, $userid));
+    }
+
+    /**
+     * Rolling back restores the authorisations of the version: the users it did not list lose theirs.
+     */
+    public function test_a_rollback_restores_the_additional_users(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $first = $generator->create_user(['email' => 'first@example.com']);
+        $second = $generator->create_user(['email' => 'second@example.com']);
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->yaml_with_users(['first@example.com']))['id'];
+        $manager->update_schema($id, $this->yaml_with_users(['second@example.com']));
+        $this->assertFalse($this->is_authorised($id, $first->id));
+        $version = $DB->get_record('local_servicemanager_history', ['schemaid' => $id, 'version' => '1.0.0'], '*', MUST_EXIST);
+
+        (new \local_servicemanager\schema\history_manager())->rollback($id, (int) $version->id);
+
+        $this->assertTrue($this->is_authorised($id, $first->id));
+        $this->assertFalse($this->is_authorised($id, $second->id));
+    }
+
+    /**
+     * The reason of a version names the schema, on creation and on update.
+     */
+    public function test_the_reason_of_a_version_names_the_schema(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->get_valid_yaml())['id'];
+        $manager->update_schema($id, $this->get_valid_yaml() . "\n    - core_user_get_users\n");
+
+        $reasons = $DB->get_records_menu('local_servicemanager_history', ['schemaid' => $id], 'id', 'version, change_reason');
+
+        $this->assertSame([
+            '1.0.0' => get_string('schema_created_success', 'local_servicemanager', 'Test Service'),
+            '1.0.1' => get_string('schema_updated_success', 'local_servicemanager', 'Test Service'),
+        ], $reasons);
+    }
 }
