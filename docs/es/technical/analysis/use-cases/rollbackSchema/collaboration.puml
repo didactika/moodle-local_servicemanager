@@ -1,20 +1,39 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 60
 top to bottom direction
 
-class "Maintainer" as user <<actor>>
-class "Version history" as screen <<boundary>>
-class "History manager" as history <<control>>
-class "Schema manager" as manager <<control>>
-class "Schema version" as version <<entity>>
-class "Schema" as schema <<entity>>
+actor "Responsable" as actor1
 
-user --> screen : 1: confirms the rollback
-screen --> history : 2: rollback(schema, version)
-history --> version : 3: keeps the state it leaves
-history --> manager : 4: restore(id, yaml)
-manager --> schema : 5: reconciles and stores
+package "Versiones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "RollbackSchemaView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaVersionController" as SchemaVersionController
+    control "SchemaController" as SchemaController
+    control "ExternalServiceController" as ExternalServiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "SchemaVersion" as SchemaVersion
+    entity "ServiceRole" as ServiceRole
+    entity "ExternalService" as ExternalService
+    entity "ServiceUser" as ServiceUser
+    entity "Schema" as Schema
+  }
+}
+
+actor1 -down-> view : 1: confirma la versión
+view -down-> SchemaVersionController : 2: rollBack(schema, version)
+SchemaVersionController -down-> SchemaVersion : 3: find(id)
+SchemaVersionController -down-> SchemaVersion : 4: createBackup(yaml)
+SchemaVersionController -right-> SchemaController : 5: restoreSchema(schema, yaml)
+SchemaController -down-> ExternalServiceController : 6: adjustResources(schema)
+ExternalServiceController -down-> ServiceRole : 7: replaceCapabilities()
+ExternalServiceController -down-> ExternalService : 8: replaceFunctions()
+ExternalServiceController -down-> ServiceUser : 9: update(name)
+SchemaController -down-> Schema : 10: update(data)
 
 @enduml

@@ -1,17 +1,18 @@
 @startsalt
-{
-  {* Dashboard | Settings }
-  ==
-  New schema
+{+
+  {/ <b>Guided form</b> | YAML editor }
+  <b>Identity</b>
+  { Schema ID | "crm.link        " }
+  { Name | "CRM link        " }
+  { Version | "1.0.0  " }
+  <b>Functions</b>
+  { Required functions | "core_user_get_users " }
+  { Optional functions | "mod_forum_get_forums " }
+  <b>Access and requirements</b>
+  { Additional users | "ana@example.com " }
+  <b>Token</b>
+  [X] Generate the token automatically
   --
-  {/ <b>Guided form | YAML editor }
-  {
-    Schema ID | "crm.sync            "
-    Name | "CRM synchronisation  "
-    Version | "                    "
-    Required functions | "core_user_get_users"
-    [X] Generate token automatically
-  }
-  [ Create schema ] | [ Cancel ]
+  { [Create schema] | [Review as YAML] | [Cancel] }
 }
 @endsalt

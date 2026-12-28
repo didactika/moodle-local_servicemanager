@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Estado" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ValidateSchemasController" as ValidateSchemasController
+    control "WebServiceFunctionController" as WebServiceFunctionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "WebServiceFunction" as WebServiceFunction
+  }
+}
+
+actor1 -down-> view : 1: llega la hora
+view -down-> ValidateSchemasController : 2: validateSchemas()
+ValidateSchemasController -down-> Schema : 3: findAll()
+ValidateSchemasController -right-> WebServiceFunctionController : 4: countMissing()
+WebServiceFunctionController -down-> WebServiceFunction : 5: find(names)
+
+@enduml

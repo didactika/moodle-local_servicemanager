@@ -1,0 +1,44 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Estado" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary ChangeWebServicesStatusView
+    boundary OpenHealthChecksView
+    boundary MoodleEvents
+  }
+  rectangle "Control" <<controlLayer>> {
+    control WebServiceStateController
+    control HealthLogController
+    control SchemaController
+    control ExternalServiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity WebServiceState
+    entity Schema
+    entity HealthLog
+    entity ExternalService
+    entity ServiceUser
+  }
+}
+
+ChangeWebServicesStatusView -down-> WebServiceStateController
+WebServiceStateController -down-> WebServiceState
+OpenHealthChecksView -down-> SchemaController
+SchemaController -down-> Schema
+OpenHealthChecksView -down-> HealthLogController
+HealthLogController -down-> HealthLog
+MoodleEvents -down-> SchemaController
+SchemaController -right-> ExternalServiceController
+ExternalServiceController -down-> ExternalService
+ExternalServiceController -down-> ServiceUser
+
+legend
+  No dibujadas: las clases de otros paquetes, ni las que inicia el planificador, en la vista siguiente
+end legend
+
+@enduml

@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: rollbackSchema
-title: Roll back a schema
+title: Restore an earlier version
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Roll back a schema — analysis realization
+# UC-003 Restore an earlier version — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,23 @@ Requirements: [README](../../../requirements/use-cases/rollbackSchema/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Version history | boundary | Lists the versions and asks for confirmation. |
-| History manager | control | Keeps the backup and restores a version. |
-| Schema manager | control | Applies the restored YAML. |
-| Schema version | entity | Each stored YAML. |
-| Schema | entity | The stored record. |
+| RollbackSchemaView | boundary | The history and its confirmation. |
+| SchemaVersionController | control | Keeps, reads, compares and restores the versions of a schema. |
+| SchemaController | control | Reads, creates and changes schemas, after checking what they say. |
+| ExternalServiceController | control | Creates, adjusts, suspends and removes the user, the role and the service of a schema. |
+| SchemaVersion | entity | The YAML of a schema as it was at one moment, with who saved it and why. |
+| ServiceRole | entity | The role of that user, only with the capabilities its functions need and the extra ones. |
+| ExternalService | entity | The external service of Moodle with the functions the consumer may call and the users authorised on it. |
+| ServiceUser | entity | The user of Moodle with which the consumer calls. |
+| Schema | entity | The YAML description of one consumer: its functions, extra capabilities, additional users and role, with the ID and the name that identify it. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view closes the window; nothing was asked for. |
+| A2 | `SchemaVersionController` refuses it after `find`. |
+| A3 | `SchemaController` refuses it in `restoreSchema`; `SchemaVersionController` already kept the backup. |
 
 ## Collaboration
 
@@ -31,4 +43,4 @@ Requirements: [README](../../../requirements/use-cases/rollbackSchema/README.md)
 
 ## Notes
 
-The backup is saved only when the current state differs from the last version in the history, so a rollback never copies a version that is already there.
+After a rollback the current version is an old row of the history, so the next backup and the retention of versions count it by its date.

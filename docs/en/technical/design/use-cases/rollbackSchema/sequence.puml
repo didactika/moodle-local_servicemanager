@@ -3,21 +3,36 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Maintainer" as actor
-participant "history page" as page
+actor "Maintainer" as A
+participant "history.js" as js
+participant "rollback_schema" as ws
 participant "history_manager" as history
-participant "schema manager" as manager
+participant "manager" as manager
 participant "provisioner" as provisioner
-database "history" as table
+database "history" as db
 
-actor -> page : Rollback on a version
-page -> history : rollback(schema, version)
-history -> table : keep the current state as "Backup before rollback" if it is not there
-history -> manager : restore_schema(id, yaml of the version)
-manager -> manager : check_rollback(existing, version)
-manager -> provisioner : reconcile(existing, definition)
-manager -> table : update schema
-history --> page : done
-page --> actor : the history with the new current version
+A -> js : Rollback
+js --> A : asks for confirmation
+opt A1 cancel
+  js --> A : closes the window
+end
+A -> js : confirms
+js -> ws : id, historyid
+ws -> history : rollback(id, historyid)
+alt of this schema
+  opt it leaves a state that is not the newest
+    history -> db : backup
+  end
+  history -> manager : restore_schema(id, yaml)
+  alt valid on this site
+    manager -> provisioner : reconcile()
+    ws --> js : version, rows
+    js --> A : the history, drawn again
+  else A3 not valid now
+    ws --> js : error_invalid_yaml
+  end
+else A2 of another schema
+  ws --> js : historynotfound
+end
 
 @enduml

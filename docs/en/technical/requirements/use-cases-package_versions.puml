@@ -1,0 +1,30 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Maintainer" as A_Maintainer
+actor "System" as A_System
+
+rectangle "local_servicemanager" {
+  package "Versions" {
+    usecase "Restore an earlier version" as UC_rollbackSchema
+    usecase "Open the version history" as UC_openVersions
+    usecase "Open a past version" as UC_openVersion
+    usecase "Compare two versions" as UC_compareVersions
+    usecase "Delete the old versions" as UC_deleteOldVersions
+  }
+}
+
+A_Maintainer --> UC_rollbackSchema
+A_Maintainer --> UC_openVersions
+A_Maintainer --> UC_openVersion
+A_Maintainer --> UC_compareVersions
+A_System --> UC_deleteOldVersions
+
+legend
+  Not drawn: 16 use cases of other packages
+end legend
+
+@enduml

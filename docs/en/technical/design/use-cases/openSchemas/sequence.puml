@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Reader" as A
+actor "Integration" as B
+participant "dashboard.php" as page
+participant "dashboard_page" as data
+participant "get_schemas" as ws
+participant "dashboard.js" as js
+database "schemas" as db
+
+A -> page : opens the dashboard
+page -> data : schemas and counts
+data -> db : up to 1,000 by name (A3)
+data --> js : what it shows
+opt A1 no schemas yet
+  js --> A : New schema, Import Schemas
+end
+loop each search or filter
+  A -> js : text, status, period
+  alt some
+    js --> A : the rows
+  else A2 none
+    js --> A : clear the search and every filter
+  end
+end
+B -> ws : asks for the list
+ws -> db : every schema
+ws --> B : id, name, version, enabled
+
+@enduml

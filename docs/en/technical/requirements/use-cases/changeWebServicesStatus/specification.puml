@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "changeWebServicesStatus" as changeWebServicesStatus {
+  state "State shown in the dashboard" as StateShown
+  state "Confirming" as Confirming
+  state saved <<choice>>
+  state "New state shown" as NewStateShown
+  [*] -down[bold]-> StateShown
+  StateShown -left[dashed]-> StateShown : [only looks] A3
+  StateShown -down[bold]-> saved : Administrator: turns something on
+  StateShown -down[dashed]-> Confirming : turns them off A1
+  Confirming -down[dashed]-> saved : confirms A1
+  saved -left[dashed]-> StateShown : error: [not saved] A2
+  saved -down[bold]-> NewStateShown : [saved]
+  NewStateShown -down[bold]-> [*]
+}
+
+@enduml

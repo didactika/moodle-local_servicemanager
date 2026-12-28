@@ -19,11 +19,15 @@ Analysis: [README](../../../analysis/use-cases/createSchema/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `create_schema` and `create_schema_with_token` of the schema manager | service | `classes/schema/manager.php:65` |
-| `validator::validate` | validation | `classes/schema/validator.php:53` |
-| `provisioner::provision` and `discard` | service | `classes/schema/provisioner.php:81` |
-| `version_resolver::resolve` | service | `classes/schema/version_resolver.php:94` |
-| `create_schema` external function | service | `classes/external/create_schema.php` |
+| `pages/create.php` | page | `pages/create.php:38` |
+| `guided_schema_form::validation` | form | `classes/form/guided_schema_form.php:377` |
+| `create_schema_form::validation` | form | `classes/form/create_schema_form.php:67` |
+| `create_schema::execute` | web service | `classes/external/create_schema.php:62` |
+| `get_suggestions::execute` | web service | `classes/external/get_suggestions.php:58` |
+| `manager::store_new_schema` | method | `classes/schema/manager.php:265` |
+| `validator::validate` | method | `classes/schema/validator.php:53` |
+| `provisioner::provision` | method | `classes/schema/provisioner.php:81` |
+| `history_manager::save_version` | method | `classes/schema/history_manager.php:40` |
 
 ## Sequence
 
@@ -33,12 +37,14 @@ Analysis: [README](../../../analysis/use-cases/createSchema/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `create_schema_with_token(yaml)` | the YAML of the schema | id, token, warnings | invalid schema, a part that fails to be created |
+| `pages/create.php` | `mode`, `reviewbutton`, `generatetoken`, the fields of the form | the page of the schema, with `newtoken=1` | errors next to the field, or `error_invalid_yaml` |
+| `local_servicemanager_create_schema` | `yamlcontent`, `generatetoken` | `id`, `status`, `message`, `token` | `error_invalid_yaml`; no capability |
+| `local_servicemanager_get_suggestions` | `kind`, `query` | up to 20 pairs of `value` and `label` | `invalid_parameter_exception` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_servicemanager_schemas` | insert |
-| `local_servicemanager_history` | insert |
-| `user`, `role`, `external_services`, `external_tokens` | insert |
+| `local_servicemanager_schemas`, `local_servicemanager_history` | create |
+| `user`, `role`, `role_capabilities`, `role_assignments`, `external_services`, `external_services_functions`, `external_services_users`, `external_tokens` | create |
+| session cache `newtoken` | create |

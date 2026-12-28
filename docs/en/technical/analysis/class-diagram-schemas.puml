@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary OpenSchemasView
+    boundary OpenSchemasApi
+    boundary OpenFormatReferenceView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SchemaController
+    control WebServiceStateController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Schema
+    entity WebServiceState
+  }
+}
+
+OpenSchemasView -down-> SchemaController
+OpenSchemasApi -down-> SchemaController
+SchemaController -down-> Schema
+OpenSchemasView -down-> WebServiceStateController
+WebServiceStateController -down-> WebServiceState
+OpenFormatReferenceView -down-> SchemaController
+
+legend
+  Not drawn: the classes of other packages, and those of one schema, in the next views
+end legend
+
+@enduml

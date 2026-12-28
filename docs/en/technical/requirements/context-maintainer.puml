@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 25
+skinparam ranksep 60
+top to bottom direction
+title Context - Maintainer
+
+state "SCHEMAS_IN_VIEW" as SCHEMAS_IN_VIEW
+state "SCHEMA_IN_USE" as SCHEMA_IN_USE
+state "VERSIONS_LISTED" as VERSIONS_LISTED
+state "TOKEN_READY" as TOKEN_READY
+state "VERSION_OPEN" as VERSION_OPEN
+state "CHANGES_KNOWN" as CHANGES_KNOWN
+state "STATUS_CHANGED" as STATUS_CHANGED
+state "FILE_READY" as FILE_READY
+state "SCHEMA_DELETED" as SCHEMA_DELETED
+
+[*] -down-> SCHEMAS_IN_VIEW
+SCHEMAS_IN_VIEW -down-> SCHEMA_IN_USE : createSchema
+SCHEMAS_IN_VIEW -down-> FILE_READY : exportSchemas
+FILE_READY -up-> SCHEMAS_IN_VIEW : importSchemas
+SCHEMA_IN_USE --> SCHEMA_IN_USE : editSchema
+SCHEMA_IN_USE -down-> TOKEN_READY : replaceToken
+SCHEMA_IN_USE -down-> STATUS_CHANGED : changeSchemaStatus
+SCHEMA_IN_USE -down-> VERSIONS_LISTED : openVersions
+SCHEMA_IN_USE -down-> SCHEMA_DELETED : deleteSchema
+VERSIONS_LISTED -up-> SCHEMA_IN_USE : rollbackSchema
+VERSIONS_LISTED -down-> VERSION_OPEN : openVersion
+VERSIONS_LISTED -down-> CHANGES_KNOWN : compareVersions
+STATUS_CHANGED -down-> [*]
+SCHEMA_DELETED -down-> [*]
+VERSION_OPEN -down-> [*]
+TOKEN_READY -down-> [*]
+CHANGES_KNOWN -down-> [*]
+
+@enduml

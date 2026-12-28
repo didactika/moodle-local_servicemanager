@@ -3,11 +3,11 @@
 hide empty members
 hide circle
 skinparam linetype polyline
-skinparam nodesep 60
+skinparam nodesep 40
 skinparam ranksep 70
 top to bottom direction
 
-package "Level 1 - Core" <<level1>> {
+package "Nivel 1 - Núcleo" <<level1>> {
   class Schema {
     schema_id
     name
@@ -17,40 +17,80 @@ package "Level 1 - Core" <<level1>> {
   }
 }
 
-package "Level 2 - Structural" <<level2>> {
+package "Nivel 2 - Estructural" <<level2>> {
   class SchemaVersion {
     version
     change_reason
   }
-  class ServiceUser
-  class ServiceRole
-  class ExternalService
-  class Token
+  class ExternalService {
+    shortname
+    enabled
+  }
+  class Token {
+    token
+  }
+  class ServiceUser {
+    username
+    suspended
+  }
+  class ServiceRole {
+    shortname
+  }
 }
 
-package "Level 3 - Detail" <<level3>> {
+package "Nivel 3 - Detalle" <<level3>> {
+  class HealthLog {
+    status
+    message
+  }
   class WebServiceFunction {
+    name
     critical
   }
-  class Capability
-  class RoleSettings
-  class HealthLog
+  class AdditionalUser {
+    email
+  }
+  class Capability {
+    name
+  }
+  class RoleSettings {
+    context_levels
+  }
 }
 
-package "Level 4 - Support" <<level4>> {
-  class SiteSettings
+package "Nivel 4 - Soporte" <<level4>> {
+  class SiteSettings {
+    notification_level
+    healthcheck_enabled
+    cleanup_retention_days
+    version_retention_max
+  }
+  class ExchangeFile {
+    schemas
+  }
+  class WebServiceState {
+    enablewebservices
+    webserviceprotocols
+  }
 }
 
-Schema "1" o-down- "1..*" SchemaVersion : keeps
-Schema "1" -down- "1" ServiceUser : provisions
-Schema "1" -down- "1" ServiceRole : provisions
-Schema "1" -down- "1" ExternalService : provisions
-Schema "1" -down- "0..1" Token : issues
-Schema "1" o-down- "0..*" HealthLog : is checked in
-ServiceRole "1" -down- "0..*" Capability : holds
-ServiceRole "1" -down- "0..1" RoleSettings : follows
-ExternalService "1" -down- "1..*" WebServiceFunction : offers
-SiteSettings ..> HealthLog : bounds
-SiteSettings ..> SchemaVersion : bounds
+Schema "1" *-down- "1..*" SchemaVersion : guarda
+Schema "1" *-down- "1" ExternalService : crea
+Schema "1" *-down- "0..1" Token : crea
+Schema "1" *-down- "1" ServiceUser : crea
+Schema "1" *-down- "1" ServiceRole : crea
+SchemaVersion -[hidden]down- HealthLog
+Schema "1" *-down- "0..*" HealthLog : se comprueba en
+ExternalService "1" o-down- "1..*" WebServiceFunction : ofrece
+ExternalService "1" o-down- "0..*" AdditionalUser : autoriza
+ServiceRole "1" o-down- "0..*" Capability : tiene
+ServiceRole "1" *-down- "0..1" RoleSettings : sigue
+HealthLog "0..*" -down- "1" SiteSettings : dura lo que dicen
+WebServiceFunction "0..*" -down- "1" WebServiceState : responde con
+AdditionalUser -[hidden]down- ExchangeFile
+
+legend
+  No dibujado: que ExchangeFile lleva esquemas, y que SiteSettings limita las versiones
+end legend
 
 @enduml

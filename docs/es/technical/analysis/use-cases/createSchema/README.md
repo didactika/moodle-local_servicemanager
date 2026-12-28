@@ -19,11 +19,30 @@ Requisitos: [README](../../../requirements/use-cases/createSchema/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Formulario del esquema y editor YAML | frontera | Recoge el YAML y muestra los errores en sus campos. |
-| Gestor de esquemas | control | Coordina la creación. |
-| Validador | control | Comprueba el esquema y su sección del rol. |
-| Aprovisionador | control | Crea el usuario, el rol, el servicio y el token, y los descarta si uno falla. |
-| Esquema | entidad | El registro guardado con su primera versión. |
+| CreateSchemaView | frontera | El formulario con sus dos pestañas. |
+| CreateSchemaApi | frontera | Las funciones de servicio web a las que llama un script. |
+| SchemaController | control | Lee, crea y cambia los esquemas, tras comprobar lo que dicen. |
+| WebServiceFunctionController | control | Busca y sugiere las funciones de Moodle, y cuenta las que faltan. |
+| ExternalServiceController | control | Crea, ajusta, suspende y elimina el usuario, el rol y el servicio de un esquema. |
+| TokenController | control | Crea, sustituye y elimina el token de un servicio. |
+| SchemaVersionController | control | Guarda, lee, compara y restaura las versiones de un esquema. |
+| WebServiceFunction | entidad | Una función de los servicios web de Moodle que enumera un esquema: crítica cuando el consumidor no puede trabajar sin ella. |
+| ServiceUser | entidad | El usuario de Moodle con el que llama el consumidor. |
+| ServiceRole | entidad | El rol de ese usuario, solo con las capacidades que necesitan sus funciones y las adicionales. |
+| ExternalService | entidad | El servicio externo de Moodle con las funciones a las que puede llamar el consumidor y los usuarios autorizados en él. |
+| Token | entidad | El secreto que el consumidor envía con cada llamada. |
+| Schema | entidad | La descripción YAML de un consumidor: sus funciones, capacidades adicionales, usuarios adicionales y rol, con el ID y el nombre que lo identifican. |
+| SchemaVersion | entidad | El YAML de un esquema como era en un momento, con quién lo guardó y por qué. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La vista pide el YAML de lo rellenado y lo muestra; no se guarda nada. |
+| A2 | `SchemaController` lo rechaza en `validateSchema`; la vista conserva lo escrito. |
+| A3 | `ExternalServiceController` responde con `discardResources`. |
+| A4 | `SchemaController` reúne las advertencias de las comprobaciones y de los usuarios adicionales. |
+| A5 | La vista vuelve sin pedir nada. |
 
 ## Colaboración
 
@@ -31,4 +50,4 @@ Requisitos: [README](../../../requirements/use-cases/createSchema/README.md)
 
 ## Notas
 
-El aprovisionamiento es una unidad: el plugin descarta lo que creó cuando falla una parte posterior, y también cuando falla guardar el registro.
+Las sugerencias son solo una ayuda: se puede escribir un nombre que nadie sugirió, y las comprobaciones deciden.

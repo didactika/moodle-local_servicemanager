@@ -1,0 +1,53 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+class provisioner {
+  +provision()
+  +reconcile()
+  +set_enabled()
+  +deprovision()
+  +discard()
+}
+class capability_calculator {
+  +get_capabilities_for_functions()
+}
+class user_manager {
+  +create_service_user()
+  +suspend_user()
+}
+class role_manager {
+  +create_service_role()
+  +update_service_role()
+}
+class service_manager {
+  +create_external_service()
+  +reset_functions()
+  +authorize_additional_users()
+  +deauthorize_users()
+}
+class token_manager {
+  +generate_token()
+  +regenerate_token()
+  +reattach_token()
+}
+class role_settings {
+  +from_array()
+}
+class service_settings {
+  +from_array()
+}
+
+provisioner -right-> capability_calculator
+provisioner -down-> user_manager
+provisioner -down-> role_manager
+provisioner -down-> service_manager
+provisioner -down-> token_manager
+role_manager -down-> role_settings
+service_manager -down-> service_settings
+
+@enduml

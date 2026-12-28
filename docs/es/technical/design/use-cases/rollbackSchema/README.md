@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: rollbackSchema
-title: Deshacer hasta una versión
+title: Revertir a una versión anterior
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Deshacer hasta una versión — realización del diseño
+# UC-003 Revertir a una versión anterior — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,13 @@ Análisis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `history_manager::rollback` | servicio | `classes/schema/history_manager.php:129` |
-| `manager::restore_schema` | servicio | `classes/schema/manager.php:102` |
-| `version_policy::check_rollback` | validación | `classes/schema/version_policy.php:53` |
-| Función externa `rollback_schema` | servicio | `classes/external/rollback_schema.php` |
+| `rollback_schema::execute` | servicio web | `classes/external/rollback_schema.php:60` |
+| `pages/history.php` | página | `pages/history.php:66` |
+| `history_manager::rollback` | método | `classes/schema/history_manager.php:129` |
+| `manager::restore_schema` | método | `classes/schema/manager.php:102` |
+| `version_policy::check_rollback` | método | `classes/schema/version_policy.php:53` |
+| `provisioner::reconcile` | método | `classes/schema/provisioner.php:135` |
+| `askRollback` | módulo AMD | `amd/src/history.js:233` |
 
 ## Secuencia
 
@@ -32,12 +35,13 @@ Análisis: [README](../../../analysis/use-cases/rollbackSchema/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `rollback(schemaid, historyid)` | el esquema y la versión | true | la versión no es del esquema |
+| `local_servicemanager_rollback_schema` | `id`, `historyid` | `id`, `version`, `rows` | `schema_not_found`, `historynotfound`, `error_invalid_yaml`; falta la capacidad |
+| `pages/history.php` | `id`, `action=rollback`, `historyid`, `confirm`, `sesskey` | la página del esquema, con un mensaje; es la vía sin scripts | el historial, con el motivo |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_servicemanager_history` | lectura, inserción (copia) |
+| `local_servicemanager_history` | lectura, y creación para la copia |
 | `local_servicemanager_schemas` | actualización |
-| `role`, `external_services_functions` | actualización |
+| `role_capabilities`, `external_services_functions`, `external_services_users` | creación y eliminación |

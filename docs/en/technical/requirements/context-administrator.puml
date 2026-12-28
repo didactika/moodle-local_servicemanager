@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Context - Administrator
+
+state "WEB_SERVICES_OFF" as WEB_SERVICES_OFF
+state "WEB_SERVICES_ON" as WEB_SERVICES_ON
+
+[*] -down-> WEB_SERVICES_OFF
+WEB_SERVICES_OFF -down-> WEB_SERVICES_ON : changeWebServicesStatus
+WEB_SERVICES_ON -up-> WEB_SERVICES_OFF : changeWebServicesStatus
+WEB_SERVICES_ON -down-> [*]
+
+@enduml

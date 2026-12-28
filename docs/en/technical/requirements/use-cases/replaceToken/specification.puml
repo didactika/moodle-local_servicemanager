@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "replaceToken" as replaceToken {
+  state "Page of the schema" as SchemaPage
+  state "Confirming" as Confirming
+  state made <<choice>>
+  state "Token shown once" as TokenShown
+  [*] -down[bold]-> SchemaPage
+  SchemaPage -down[bold]-> Confirming : Maintainer: selects the button of the token
+  Confirming -up[dotted]-> SchemaPage : cancel A1
+  Confirming -down[bold]-> made : Maintainer: confirms
+  made -left[dashed]-> SchemaPage : error: [not made] A2
+  made -down[bold]-> TokenShown : [made]
+  TokenShown -down[bold]-> [*] : Maintainer: copies it
+}
+
+@enduml

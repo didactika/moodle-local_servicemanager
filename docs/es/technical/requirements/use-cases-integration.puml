@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integración" as A_Integration
+
+rectangle "local_servicemanager" {
+  package "Esquemas" {
+    usecase "Crear un esquema" as UC_createSchema
+    usecase "Cambiar un esquema" as UC_editSchema
+    usecase "Abrir el panel de esquemas" as UC_openSchemas
+    usecase "Abrir un esquema" as UC_openSchema
+    usecase "Eliminar un esquema" as UC_deleteSchema
+  }
+}
+
+A_Integration --> UC_createSchema
+A_Integration --> UC_editSchema
+A_Integration --> UC_openSchemas
+A_Integration --> UC_openSchema
+A_Integration --> UC_deleteSchema
+
+legend
+  No dibujados: 16 casos de uso de otros actores
+end legend
+
+@enduml

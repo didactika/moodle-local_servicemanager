@@ -3,34 +3,41 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Maintainer" as actor
-participant "create_schema" as service
-participant "schema manager" as manager
-participant "version_resolver" as resolver
+actor "Maintainer" as A
+actor "Integration" as B
+participant "create.php" as page
+participant "create_schema" as ws
+participant "manager" as manager
 participant "validator" as validator
 participant "provisioner" as provisioner
-database "local_servicemanager_schemas" as table
+database "tables" as db
 
-actor -> service : yaml
-service -> manager : create_schema_with_token(yaml)
-manager -> resolver : resolve(yaml, none)
-resolver --> manager : yaml with a version
-manager -> validator : validate(yaml)
-alt not valid
-  validator --> manager : errors
-  manager --> actor : errors, at their fields
-else valid
-  manager -> provisioner : provision(definition, token)
-  provisioner -> provisioner : user, role and capabilities, service and functions, token
-  alt provisioning fails
-    provisioner -> provisioner : discard(what was created)
-    provisioner --> manager : error
-  else
-    provisioner --> manager : ids, token, warnings
-    manager -> table : insert schema
-    manager -> manager : record the first version
-    manager --> actor : schema page, token once
+A -> page : fills the form in
+opt A1 review as YAML
+  page --> A : the YAML editor, filled in
+end
+opt A5 cancel
+  page --> A : the dashboard
+end
+alt from the page
+  page -> manager : create_schema_with_token(yaml)
+else from an integration
+  B -> ws : yamlcontent, generatetoken
+  ws -> manager : create_schema(yaml)
+end
+manager -> validator : validate_content(yaml)
+alt A2 not valid
+  manager --> page : error_invalid_yaml
+else valid, with warnings in A4
+  manager -> provisioner : provision()
+  opt A3 a part fails
+    provisioner -> provisioner : discard(created)
+    provisioner --> page : error
   end
+  provisioner --> manager : ids, token, warnings
+  manager -> db : schema and first version
+  manager --> page : id, token, warnings
+  page --> A : page of the schema, token once
 end
 
 @enduml

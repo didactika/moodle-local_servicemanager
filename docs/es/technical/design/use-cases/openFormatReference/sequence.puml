@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Lector" as A
+participant "documentation.php" as page
+participant "documentation_page" as data
+participant "download_example.php" as example
+
+A -> page : abre la referencia
+page -> data : campos, nombres y ejemplo
+data --> A : la referencia
+opt A1 el ejemplo
+  A -> example : descarga
+  example --> A : YAML
+end
+
+@enduml

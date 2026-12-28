@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Maintainer" as actor1
+
+package "Exchange" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ImportSchemasView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ExchangeFileController" as ExchangeFileController
+    control "SchemaController" as SchemaController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "ExchangeFile" as ExchangeFile
+    entity "Schema" as Schema
+    entity "SchemaVersion" as SchemaVersion
+  }
+}
+
+actor1 -down-> view : 1: chooses the file and the action
+view -down-> ExchangeFileController : 2: importSchemas(file, action)
+ExchangeFileController -down-> ExchangeFile : 3: readSchemas()
+ExchangeFileController -right-> SchemaController : 4: createSchema(yaml)
+ExchangeFileController -right-> SchemaController : 5: editSchema(schema, yaml)
+SchemaController -down-> Schema : 6: create(data)
+SchemaController -down-> Schema : 7: update(data)
+SchemaController -down-> SchemaVersion : 8: create(version, yaml)
+
+@enduml

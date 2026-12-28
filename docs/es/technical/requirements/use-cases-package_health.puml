@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Lector" as A_Reader
+actor "Sistema" as A_System
+
+rectangle "local_servicemanager" {
+  package "Estado" {
+    usecase "Comprobar el estado de los esquemas" as UC_checkHealth
+    usecase "Activar o desactivar los servicios web" as UC_changeWebServicesStatus
+    usecase "Abrir las comprobaciones de un esquema" as UC_openHealthChecks
+    usecase "Seguir el estado de un servicio" as UC_followServiceState
+    usecase "Eliminar las comprobaciones antiguas" as UC_deleteOldChecks
+    usecase "Validar los esquemas guardados" as UC_validateSchemas
+  }
+}
+
+A_System --> UC_checkHealth
+A_Administrator --> UC_changeWebServicesStatus
+A_Reader --> UC_openHealthChecks
+A_System --> UC_followServiceState
+A_System --> UC_deleteOldChecks
+A_System --> UC_validateSchemas
+
+legend
+  No dibujados: 15 casos de uso de otros paquetes
+end legend
+
+@enduml

@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Acceso y requisitos</b>
+  { Token | Activo | [Regenerar token] }
+  { "8f14e45fceea167a5a36dedd4bea2543" | [Copiar] }
+  Cópielo ahora: no se vuelve a mostrar.
+}
+@endsalt

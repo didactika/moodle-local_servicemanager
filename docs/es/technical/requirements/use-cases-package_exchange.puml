@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Responsable" as A_Maintainer
+actor "Lector" as A_Reader
+
+rectangle "local_servicemanager" {
+  package "Intercambio" {
+    usecase "Importar esquemas" as UC_importSchemas
+    usecase "Exportar esquemas" as UC_exportSchemas
+  }
+}
+
+A_Maintainer --> UC_importSchemas
+A_Reader --> UC_exportSchemas
+A_Maintainer --> UC_exportSchemas
+
+legend
+  No dibujados: 19 casos de uso de otros paquetes
+end legend
+
+@enduml

@@ -1,20 +1,50 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 60
 top to bottom direction
 
-class "Maintainer" as user <<actor>>
-class "Schema form" as screen <<boundary>>
-class "Schema manager" as manager <<control>>
-class "Validator" as validator <<control>>
-class "Provisioner" as provisioner <<control>>
-class "Schema" as schema <<entity>>
+actor "Maintainer" as actor1
+actor "Integration" as actor2
 
-user --> screen : 1: submits
-screen --> manager : 2: create(yaml)
-manager --> validator : 3: validates
-manager --> provisioner : 4: provisions
-manager --> schema : 5: stores with its first version
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CreateSchemaView" as view
+    boundary "CreateSchemaApi" as api
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+    control "WebServiceFunctionController" as WebServiceFunctionController
+    control "ExternalServiceController" as ExternalServiceController
+    control "TokenController" as TokenController
+    control "SchemaVersionController" as SchemaVersionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "WebServiceFunction" as WebServiceFunction
+    entity "ServiceUser" as ServiceUser
+    entity "ServiceRole" as ServiceRole
+    entity "ExternalService" as ExternalService
+    entity "Token" as Token
+    entity "Schema" as Schema
+    entity "SchemaVersion" as SchemaVersion
+  }
+}
+
+actor1 -down-> view : 1: describes the service
+actor2 -down-> api : 2: sends the YAML
+view -down-> WebServiceFunctionController : 3: suggestFunctions(text)
+WebServiceFunctionController -down-> WebServiceFunction : 4: search(text)
+view -down-> SchemaController : 5: createSchema(yaml, withToken)
+api -down-> SchemaController : 6: createSchema(yaml, withToken)
+SchemaController -down-> ExternalServiceController : 7: createResources(schema)
+ExternalServiceController -down-> ServiceUser : 8: create(id, name)
+ExternalServiceController -down-> ServiceRole : 9: create(id, capabilities)
+ExternalServiceController -down-> ExternalService : 10: create(id, functions)
+ExternalServiceController -down-> TokenController : 11: createToken(user, service)
+TokenController -down-> Token : 12: create(user, service)
+SchemaController -down-> Schema : 13: create(data)
+SchemaController -left-> SchemaVersionController : 14: keepVersion(schema)
+SchemaVersionController -down-> SchemaVersion : 15: create(version, yaml)
 
 @enduml

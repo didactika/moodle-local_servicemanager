@@ -1,0 +1,42 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integración" as A_Integration
+actor "Responsable" as A_Maintainer
+actor "Lector" as A_Reader
+
+rectangle "local_servicemanager" {
+  package "Esquemas" {
+    usecase "Crear un esquema" as UC_createSchema
+    usecase "Cambiar un esquema" as UC_editSchema
+    usecase "Abrir el panel de esquemas" as UC_openSchemas
+    usecase "Abrir un esquema" as UC_openSchema
+    usecase "Activar o desactivar un esquema" as UC_changeSchemaStatus
+    usecase "Eliminar un esquema" as UC_deleteSchema
+    usecase "Crear o sustituir un token" as UC_replaceToken
+    usecase "Consultar la referencia del YAML" as UC_openFormatReference
+  }
+}
+
+A_Maintainer --> UC_createSchema
+A_Integration --> UC_createSchema
+A_Maintainer --> UC_editSchema
+A_Integration --> UC_editSchema
+A_Reader --> UC_openSchemas
+A_Integration --> UC_openSchemas
+A_Reader --> UC_openSchema
+A_Integration --> UC_openSchema
+A_Maintainer --> UC_changeSchemaStatus
+A_Maintainer --> UC_deleteSchema
+A_Integration --> UC_deleteSchema
+A_Maintainer --> UC_replaceToken
+A_Reader --> UC_openFormatReference
+
+legend
+  No dibujados: 13 casos de uso de otros paquetes
+end legend
+
+@enduml

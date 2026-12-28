@@ -1,0 +1,12 @@
+@startsalt
+{+
+  { <b>CRM link</b> | Version 1.0.2 | crm.link }
+  { Created | 3 December }
+  <b>Functions</b>
+  {#
+    core_user_get_users | Critical | 3 capabilities
+  }
+  <b>Role</b>
+  { Assignable in | The whole site }
+}
+@endsalt

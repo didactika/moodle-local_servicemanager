@@ -1,0 +1,9 @@
+@startsalt
+{+
+  { <b>CRM link</b> | Desactivado }
+  { [Editar] | [Exportar] | [Activar] | [Eliminar] }
+  --
+  La barra del panel
+  { 2 seleccionados | [Activar] | [Desactivar] | [Exportar] | [Eliminar] }
+}
+@endsalt

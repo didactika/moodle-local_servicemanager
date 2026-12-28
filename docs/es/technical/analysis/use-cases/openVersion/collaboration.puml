@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Responsable" as actor1
+
+package "Versiones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenVersionView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaVersionController" as SchemaVersionController
+    control "WebServiceFunctionController" as WebServiceFunctionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "SchemaVersion" as SchemaVersion
+    entity "WebServiceFunction" as WebServiceFunction
+  }
+}
+
+actor1 -down-> view : 1: elige una versión
+view -down-> SchemaVersionController : 2: findVersion(id)
+SchemaVersionController -down-> SchemaVersion : 3: find(id)
+view -down-> WebServiceFunctionController : 4: describeFunctions(version)
+WebServiceFunctionController -down-> WebServiceFunction : 5: find(names)
+
+@enduml

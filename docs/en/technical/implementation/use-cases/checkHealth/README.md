@@ -19,14 +19,22 @@ Design: [README](../../../design/use-cases/checkHealth/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `health_check::execute` | task | `classes/task/health_check.php:48` | yes |
-| `inspector::inspect` | service | `classes/health/inspector.php:76` | yes |
-| Task definitions | config | `db/tasks.php` | yes |
+| `health_check::execute` | scheduled task | `classes/task/health_check.php:48` | yes |
+| `health_check::report` | method | `classes/task/health_check.php:114` | yes |
+| `inspector::inspect` | method | `classes/health/inspector.php:76` | yes |
+| `status_summary::describe` | method | `classes/health/status_summary.php:39` | yes |
+| `manager::send_daily_report` | method | `classes/notification/manager.php:41` | yes |
+| `manager::adopt_service_state` | method | `classes/schema/manager.php:245` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Status of the checks | main flow, RN-008 | `tests/status_summary_test.php` |
-| Retention of the logs | main flow | `tests/log_retention_test.php` |
-| The health page | main flow | `tests/health_page_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The check runs by default | main flow | `tests/service_state_test.php:188` | passing |
+| The findings are said with strings of the plugin | main flow | `tests/status_summary_test.php:93` | passing |
+| It takes a state changed without an event | RN-014 | `tests/service_state_test.php:138` | passing |
+| Every address gets the report once | main flow | `tests/notification_manager_test.php:53` | passing |
+| The report is titled with the site | main flow | `tests/notification_manager_test.php:35` | passing |
+| The level says when the report is sent | A3, RN-015 | `tests/notification_manager_test.php:81` | passing |
+| With the check off nothing is checked | A1 | `tests/service_state_test.php:158` | passing |
+| No automated test | A2, A4 |  | not run |

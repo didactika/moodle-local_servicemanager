@@ -2,74 +2,82 @@
 id: UC-001
 name: createSchema
 title: Create a schema
-actor: Maintainer
+actor: Maintainer, Integration
 package: Schemas
 status: draft
 origin: code
 sourceOfTruth: code
-requirement: RF-001
-includes: 
-extends: 
+requirement: RF-001, RF-007
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-001 Create a schema
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/createSchema/README.md) | [Design](../../../design/use-cases/createSchema/README.md) | [Implementation](../../../implementation/use-cases/createSchema/README.md) | [Tests](../../../implementation/use-cases/createSchema/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/createSchema/README.md) | [Design](../../../design/use-cases/createSchema/README.md) | [Implementation](../../../implementation/use-cases/createSchema/README.md) | [Tests](../../../implementation/use-cases/createSchema/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
-| Actor | Maintainer |
+| Actor | Maintainer, Integration |
 | Package | Schemas |
-| Goal | Turn a YAML schema into a service user, a role, an external service and a token. |
+| Goal | Get a web service ready for one consumer from a description of what it needs. |
 | Type | Primary, essential |
 | Level | User goal |
-| Requirement | RF-001 |
-| Domain entities | Schema, SchemaVersion, ServiceUser, ServiceRole, ExternalService, Token, WebServiceFunction |
+| Requirement | RF-001, RF-007 |
+| Domain entities | Schema, SchemaVersion, WebServiceFunction, Capability, RoleSettings, AdditionalUser, ServiceUser, ServiceRole, ExternalService, Token |
 
 ## Context
 
-A consumer of the site needs its own way into the web services. The maintainer describes it in one schema and the plugin builds everything it needs, so the consumer reaches only what the schema declares.
+**New schema** opens a form with two tabs, **Guided form** and **YAML editor**. Both end in the same YAML and pass the same checks. An integration sends the YAML to `local_servicemanager_create_schema`.
+
+How it is done: [Create a schema](page:guides/administrators/create-a-schema).
 
 ## Preconditions
 
-- The maintainer holds `local/servicemanager:manage`.
-- The web services of the site are on, so the service can answer.
+- The person or the account of the integration has `local/servicemanager:manage`.
 
 ## Postconditions
 
-- Success: a schema exists with its first version, a service user, a role with the capabilities of its functions, an external service with those functions and, if asked, a token that is shown once.
-- Failure: nothing remains of what was created: the user, the role and the service are discarded.
+- Success: the schema exists, enabled, with its service user, its role, its external service and, when it was asked for, its token; its first version is in the history.
+- Failure: nothing is created and the reason is shown.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **New schema** and fills the guided form or writes the YAML. | Shows the two tabs. |
-| 2 | Submits. | Gives a version of 1.0.0 to a schema that has none. |
-| 3 |  | Validates the ID, the name, the functions, the plugins and the role section. |
-| 4 |  | Creates the service user, the role with its capabilities and settings, the external service with its functions and the authorised users, and the token if it was asked for. |
-| 5 |  | Stores the schema and its first version in the history. |
-| 6 |  | Opens the schema page and shows the token once, with the warnings, if any. |
+| 1 | Selects **New schema**. | Opens the guided form. |
+| 2 | Writes the ID and the name, and chooses the functions, the access and the role. | Suggests functions, capabilities, plugins and users while the person types. |
+| 3 | Selects **Create schema**. | Checks the schema (RN-001, RN-002, RN-019). |
+| 4 |  | Creates the service user, the role with its capabilities (RN-018), the external service with its functions and the token, and authorises the additional users (RN-012). |
+| 5 |  | Opens the page of the schema and shows the token once (RN-013). |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | The schema is not valid: a repeated ID or name, a critical function this Moodle lacks, a role that does not exist. | Shows each error at its field; nothing is created. | Step 1 |
-| A2 | 4 | Creating any part fails. | Discards what was created and shows the error. | Step 1 |
-| A3 | 4 | A function that is not critical, a plugin, a capability or an additional user is missing. | Creates the schema and shows a warning. | Step 5 |
+| A1 | 2 | The maintainer chooses the YAML editor or **Review as YAML**. | Shows the YAML, with what was filled in when it comes from the guided form. | Step 3 |
+| A2 | 3 | The schema has an error: the ID or the name is taken, a critical function is missing, a role does not exist or the YAML is not valid. | Says which one and keeps what was written. | Step 2 |
+| A3 | 4 | Something fails while the resources are created. | Removes what was already created (RN-003) and says why. | Step 2 |
+| A4 | 4 | An optional function, a plugin, a capability or an additional user is not found. | Creates the schema with the status **Warning** and lists what is missing. | Step 5 |
+| A5 | 2 | The maintainer cancels. | Goes back to the dashboard. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-001 | The ID and the name of a schema are unique. |
-| RN-002 | A critical function that is missing blocks the creation; a non-critical one only warns. |
-| RN-003 | Everything created is discarded if any part fails. |
+| RN-001 | The ID and the name of a schema are unique, because the names of its user, its role and its service come from them. |
+| RN-002 | A critical function that the site does not have, a function listed twice and a role that does not exist are errors: the schema is not saved. An optional function, a plugin, a capability or an additional user that is not found only warns. |
+| RN-003 | Everything a new schema creates is removed when any part fails. |
+| RN-012 | The additional users are authorised on the service. Whoever is removed from the list loses it, also with an import or a rollback; whoever was authorised by hand in Moodle keeps it, and so does the service user. |
+| RN-013 | A token is shown once, to whoever made it. A new token invalidates the previous one at once. An import never makes one. |
+| RN-018 | The role has the capabilities that its functions declare, the extra ones, and `webservice/rest:use` and `webservice/soap:use`. |
+| RN-019 | An ID has only letters, digits and dots, and at most 50 characters. |
 
 ## Specification
 
@@ -80,3 +88,11 @@ Behaviour source of truth: [specification.puml](./specification.puml)
 ## Wireframes
 
 ![Wireframes](./wireframes.svg)
+
+| Field | Goes to |
+| --- | --- |
+| Schema ID | `Schema.schema_id` |
+| Required functions | `WebServiceFunction.critical` |
+| Optional functions | `WebServiceFunction.critical` |
+| Additional users | `AdditionalUser.email` |
+| Generate the token automatically | A parameter of the creation; it is not stored. |

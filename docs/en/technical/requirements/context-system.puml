@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 25
+skinparam ranksep 60
+top to bottom direction
+title Context - System
+
+state "SCHEMAS_IN_USE" as SCHEMAS_IN_USE
+state "STATE_FOLLOWED" as STATE_FOLLOWED
+state "SCHEMAS_VALIDATED" as SCHEMAS_VALIDATED
+state "CHECKS_KEPT" as CHECKS_KEPT
+state "HISTORY_CLEAN" as HISTORY_CLEAN
+state "LOG_CLEAN" as LOG_CLEAN
+
+[*] -down-> SCHEMAS_IN_USE
+SCHEMAS_IN_USE -down-> STATE_FOLLOWED : followServiceState
+SCHEMAS_IN_USE -down-> CHECKS_KEPT : checkHealth
+SCHEMAS_IN_USE -down-> SCHEMAS_VALIDATED : validateSchemas
+CHECKS_KEPT -down-> LOG_CLEAN : deleteOldChecks
+SCHEMAS_IN_USE -down-> HISTORY_CLEAN : deleteOldVersions
+STATE_FOLLOWED -down-> [*]
+LOG_CLEAN -down-> [*]
+SCHEMAS_VALIDATED -down-> [*]
+HISTORY_CLEAN -down-> [*]
+
+@enduml

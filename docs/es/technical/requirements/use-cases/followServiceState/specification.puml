@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "followServiceState" as followServiceState {
+  state "Servicio cambiado" as ServiceChanged
+  state differs <<choice>>
+  state "Estado adoptado" as StateAdopted
+  state "Nada que cambiar" as NothingToChange
+  [*] -down[bold]-> ServiceChanged : Sistema: se actualizó un servicio
+  ServiceChanged -down[bold]-> differs : Sistema: busca su esquema
+  differs -down[bold]-> StateAdopted : [otro estado]
+  differs -down[dashed]-> NothingToChange : [ninguno, o el mismo] A1
+  StateAdopted -down[bold]-> [*]
+  NothingToChange -down-> [*]
+}
+
+@enduml

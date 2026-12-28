@@ -1,0 +1,9 @@
+@startsalt
+{+
+  { Web services: Operational | [REST] | [SOAP] | [Turn off web services] }
+  --
+  <b>Turn off web services</b>
+  Every web service of the site stops answering.
+  { [Cancel] | [Turn off web services] }
+}
+@endsalt

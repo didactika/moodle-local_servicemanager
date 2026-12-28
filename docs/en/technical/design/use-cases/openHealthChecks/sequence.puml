@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Reader" as A
+participant "health.php" as page
+participant "health_page" as data
+database "local_servicemanager_logs" as db
+
+loop each status, page or size
+  A -> page : id, status, page, perpage
+  page -> data : clean values (A3)
+  data -> db : counts and one page
+  alt some
+    data --> A : the checks
+  else A2 none with that status
+    data --> A : no check has this status
+  else A1 never checked
+    data --> A : not checked yet
+  end
+end
+
+@enduml

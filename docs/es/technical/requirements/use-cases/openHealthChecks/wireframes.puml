@@ -1,0 +1,12 @@
+@startsalt
+{+
+  { <b>Comprobaciones de estado</b> | CRM link }
+  { [Todos 30] | [Correcto 28] | [Advertencia 2] | [Crítico 0] }
+  {#
+    Hora | Estado | Mensaje
+    12 dic, 07:00 | Correcto | Todas las comprobaciones se superaron
+    11 dic, 07:00 | Advertencia | El servicio está desactivado
+  }
+  { Filas por página | ^12^ | 1 a 12 de 30 | [<] | [>] }
+}
+@endsalt

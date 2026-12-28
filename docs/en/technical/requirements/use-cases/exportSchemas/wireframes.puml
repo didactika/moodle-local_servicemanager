@@ -1,0 +1,9 @@
+@startsalt
+{+
+  The dashboard
+  { [Documentation] | [Export All] | [Import Schemas] }
+  --
+  The bar of the chosen schemas
+  { 2 selected | [Enable] | [Disable] | [Export] | [Delete] }
+}
+@endsalt

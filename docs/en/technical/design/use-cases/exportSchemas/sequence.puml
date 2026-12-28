@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Reader" as A
+actor "Maintainer" as B
+participant "export.php" as page
+participant "bulk_action.php" as bulk
+participant "manager" as manager
+
+alt one schema
+  A -> page : id
+  page -> manager : get_schema(id)
+  page --> A : id.yaml
+else A1 every schema
+  A -> page : all
+  page -> manager : get_all_schemas()
+  page --> A : ZIP, manifest.json
+else A2 chosen in the dashboard
+  B -> bulk : export, ids, sesskey
+  bulk -> manager : get_schema(id)
+  bulk --> B : ZIP, manifest.json
+else A3 none
+  page --> A : reason
+end
+
+@enduml

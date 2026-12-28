@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openVersion" as openVersion {
+  state found <<choice>>
+  state "Versión mostrada" as VersionShown
+  state "Error mostrado" as ErrorShown
+  [*] -down[bold]-> found : Responsable: selecciona Ver
+  found -down[bold]-> VersionShown : [encontrada]
+  found -down[dashed]-> ErrorShown : error: [no encontrada] A1
+  VersionShown -down[bold]-> [*]
+  ErrorShown -down-> [*]
+}
+
+@enduml

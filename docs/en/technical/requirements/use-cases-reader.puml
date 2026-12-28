@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Reader" as A_Reader
+
+rectangle "local_servicemanager" {
+  package "Schemas" {
+    usecase "Open the dashboard of schemas" as UC_openSchemas
+    usecase "Open a schema" as UC_openSchema
+    usecase "Read the reference of the YAML" as UC_openFormatReference
+  }
+  package "Exchange" {
+    usecase "Export schemas" as UC_exportSchemas
+  }
+  package "Health" {
+    usecase "Open the health checks of a schema" as UC_openHealthChecks
+  }
+}
+
+A_Reader --> UC_openSchemas
+A_Reader --> UC_openSchema
+A_Reader --> UC_exportSchemas
+A_Reader --> UC_openHealthChecks
+A_Reader --> UC_openFormatReference
+
+legend
+  Not drawn: 16 use cases of other actors
+end legend
+
+@enduml

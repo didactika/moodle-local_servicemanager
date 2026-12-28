@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "deleteOldChecks" as deleteOldChecks {
+  state enabled <<choice>>
+  state "Comprobaciones antiguas eliminadas" as ChecksDeleted
+  state "Nada eliminado" as NothingDeleted
+  [*] -down[bold]-> enabled : Sistema: se ejecuta la tarea
+  enabled -down[bold]-> ChecksDeleted : [limpieza activada]
+  enabled -down[dashed]-> NothingDeleted : [limpieza desactivada] A1
+  ChecksDeleted -down[bold]-> [*]
+  NothingDeleted -down-> [*]
+}
+
+@enduml

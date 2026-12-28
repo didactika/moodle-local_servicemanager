@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Sistema" as A
+participant "version_cleanup_task" as task
+database "local_servicemanager_history" as db
+
+A -> task : 02:00
+opt A1 desactivada o no válida
+  task --> A : registro de la tarea
+end
+task -> db : versiones, la más reciente primero
+loop cada esquema sobre el límite
+  task -> db : elimina las más antiguas
+end
+task --> A : registro de la tarea
+
+@enduml

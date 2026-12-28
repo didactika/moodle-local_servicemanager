@@ -3,7 +3,7 @@
 hide empty members
 hide circle
 skinparam linetype polyline
-skinparam nodesep 60
+skinparam nodesep 40
 skinparam ranksep 70
 top to bottom direction
 
@@ -22,35 +22,75 @@ package "Level 2 - Structural" <<level2>> {
     version
     change_reason
   }
-  class ServiceUser
-  class ServiceRole
-  class ExternalService
-  class Token
+  class ExternalService {
+    shortname
+    enabled
+  }
+  class Token {
+    token
+  }
+  class ServiceUser {
+    username
+    suspended
+  }
+  class ServiceRole {
+    shortname
+  }
 }
 
 package "Level 3 - Detail" <<level3>> {
+  class HealthLog {
+    status
+    message
+  }
   class WebServiceFunction {
+    name
     critical
   }
-  class Capability
-  class RoleSettings
-  class HealthLog
+  class AdditionalUser {
+    email
+  }
+  class Capability {
+    name
+  }
+  class RoleSettings {
+    context_levels
+  }
 }
 
 package "Level 4 - Support" <<level4>> {
-  class SiteSettings
+  class SiteSettings {
+    notification_level
+    healthcheck_enabled
+    cleanup_retention_days
+    version_retention_max
+  }
+  class ExchangeFile {
+    schemas
+  }
+  class WebServiceState {
+    enablewebservices
+    webserviceprotocols
+  }
 }
 
-Schema "1" o-down- "1..*" SchemaVersion : keeps
-Schema "1" -down- "1" ServiceUser : provisions
-Schema "1" -down- "1" ServiceRole : provisions
-Schema "1" -down- "1" ExternalService : provisions
-Schema "1" -down- "0..1" Token : issues
-Schema "1" o-down- "0..*" HealthLog : is checked in
-ServiceRole "1" -down- "0..*" Capability : holds
-ServiceRole "1" -down- "0..1" RoleSettings : follows
-ExternalService "1" -down- "1..*" WebServiceFunction : offers
-SiteSettings ..> HealthLog : bounds
-SiteSettings ..> SchemaVersion : bounds
+Schema "1" *-down- "1..*" SchemaVersion : keeps
+Schema "1" *-down- "1" ExternalService : creates
+Schema "1" *-down- "0..1" Token : creates
+Schema "1" *-down- "1" ServiceUser : creates
+Schema "1" *-down- "1" ServiceRole : creates
+SchemaVersion -[hidden]down- HealthLog
+Schema "1" *-down- "0..*" HealthLog : is checked in
+ExternalService "1" o-down- "1..*" WebServiceFunction : offers
+ExternalService "1" o-down- "0..*" AdditionalUser : authorises
+ServiceRole "1" o-down- "0..*" Capability : has
+ServiceRole "1" *-down- "0..1" RoleSettings : follows
+HealthLog "0..*" -down- "1" SiteSettings : lasts as they say
+WebServiceFunction "0..*" -down- "1" WebServiceState : answers with
+AdditionalUser -[hidden]down- ExchangeFile
+
+legend
+  Not drawn: that ExchangeFile carries schemas, and SiteSettings limits the versions
+end legend
 
 @enduml

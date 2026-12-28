@@ -1,0 +1,37 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Maintainer" as A
+actor "Integration" as B
+participant "delete.php" as page
+participant "bulk_action.php" as bulk
+participant "delete_schema" as ws
+participant "manager" as manager
+participant "provisioner" as provisioner
+database "tables" as db
+
+alt one schema
+  A -> page : id
+  page --> A : asks for confirmation
+  opt A1 cancel
+    page --> A : the dashboard
+  end
+  A -> page : confirm, sesskey
+  page -> manager : delete_schema(id)
+else A2 several schemas
+  A -> bulk : delete, ids
+  bulk -> manager : delete_schema(id)
+else an integration
+  B -> ws : id
+  ws -> manager : delete_schema(id)
+end
+opt A3 not found
+  manager --> ws : false, schema_not_found
+end
+manager -> provisioner : deprovision()
+manager -> db : checks, versions, schema
+page --> A : the dashboard, with a message
+
+@enduml

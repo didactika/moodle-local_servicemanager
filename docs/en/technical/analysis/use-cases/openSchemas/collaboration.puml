@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Reader" as actor1
+actor "Integration" as actor2
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenSchemasView" as view
+    boundary "OpenSchemasApi" as api
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+    control "WebServiceStateController" as WebServiceStateController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "WebServiceState" as WebServiceState
+  }
+}
+
+actor1 -down-> view : 1: opens, searches and filters
+actor2 -down-> api : 2: asks for the list
+view -down-> SchemaController : 3: listSchemas()
+api -down-> SchemaController : 4: listSchemas()
+SchemaController -down-> Schema : 5: findAll()
+view -down-> WebServiceStateController : 6: readState()
+WebServiceStateController -down-> WebServiceState : 7: read()
+
+@enduml

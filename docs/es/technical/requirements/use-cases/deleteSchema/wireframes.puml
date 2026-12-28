@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Eliminar</b>
+  ¿Seguro que desea eliminar el esquema «CRM link»?
+  Esto también eliminará el usuario, el rol y el servicio asociados.
+  --
+  { [Cancelar] | [Continuar] }
+}
+@endsalt

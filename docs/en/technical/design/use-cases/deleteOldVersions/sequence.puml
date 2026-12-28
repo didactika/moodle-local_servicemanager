@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "System" as A
+participant "version_cleanup_task" as task
+database "local_servicemanager_history" as db
+
+A -> task : 02:00
+opt A1 off or not valid
+  task --> A : log of the task
+end
+task -> db : versions, newest first
+loop each schema over the limit
+  task -> db : deletes the oldest
+end
+task --> A : log of the task
+
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Responsable" as A
+participant "view_history.php" as page
+participant "history_manager" as history
+participant "schema_page" as data
+participant "yaml_parser" as parser
+
+A -> page : historyid
+page -> history : get_version(historyid)
+alt encontrada
+  page -> data : for_history(version)
+  data -> parser : parse_stored(yaml)
+  data --> A : el esquema como era
+else A1 no encontrada
+  page --> A : historynotfound
+end
+
+@enduml

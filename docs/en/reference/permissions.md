@@ -6,8 +6,8 @@ order: 40
 
 | Capability | Given by default to | What it allows |
 |---|---|---|
-| `local/servicemanager:view` | Managers | The dashboard, the page of a schema, its health checks, exporting and the documentation inside Moodle. |
-| `local/servicemanager:manage` | Site administrators only | Create, edit, import, enable, disable and delete schemas, see the version history, compare, roll back and make tokens. |
+| `local/servicemanager:view` | Managers | The dashboard, the page of a schema, its health checks, exporting and the documentation inside Moodle. Also a past version and the comparison of two, by their address. |
+| `local/servicemanager:manage` | Site administrators only | Create, edit, import, enable, disable and delete schemas, see the version history, roll back and make tokens. |
 
 Both are checked for the whole site.
 

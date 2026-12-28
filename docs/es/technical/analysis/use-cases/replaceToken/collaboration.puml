@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Responsable" as actor1
+
+package "Esquemas" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ReplaceTokenView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "TokenController" as TokenController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "Token" as Token
+  }
+}
+
+actor1 -down-> view : 1: confirma el token nuevo
+view -down-> TokenController : 2: replaceToken(schema)
+TokenController -down-> Schema : 3: find(id)
+TokenController -down-> Token : 4: delete()
+TokenController -down-> Token : 5: create(user, service)
+TokenController -down-> Schema : 6: setToken(token)
+
+@enduml

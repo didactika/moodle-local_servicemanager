@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openFormatReference" as openFormatReference {
+  state "Referencia mostrada" as ReferenceShown
+  state "Ejemplo descargado" as ExampleDownloaded
+  [*] -down[bold]-> ReferenceShown : Lector: abre la referencia
+  ReferenceShown -down[bold]-> [*]
+  ReferenceShown -right[dashed]-> ExampleDownloaded : Lector: descarga el ejemplo A1
+  ExampleDownloaded -down-> [*]
+}
+
+@enduml

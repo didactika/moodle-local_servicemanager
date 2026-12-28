@@ -1,0 +1,65 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 20
+skinparam ranksep 90
+top to bottom direction
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary CreateSchemaView
+    boundary CreateSchemaApi
+    boundary EditSchemaView
+    boundary EditSchemaApi
+    boundary ChangeSchemaStatusView
+    boundary DeleteSchemaView
+    boundary DeleteSchemaApi
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SchemaController
+    control WebServiceFunctionController
+    control ExternalServiceController
+    control TokenController
+    control SchemaVersionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity WebServiceFunction
+    entity ServiceUser
+    entity ServiceRole
+    entity ExternalService
+    entity Token
+    entity Schema
+    entity SchemaVersion
+    entity HealthLog
+  }
+}
+
+CreateSchemaView -down-> WebServiceFunctionController
+WebServiceFunctionController -down-> WebServiceFunction
+CreateSchemaView -down-> SchemaController
+CreateSchemaApi -down-> SchemaController
+SchemaController -down-> ExternalServiceController
+ExternalServiceController -down-> ServiceUser
+ExternalServiceController -down-> ServiceRole
+ExternalServiceController -down-> ExternalService
+ExternalServiceController -down-> TokenController
+TokenController -down-> Token
+SchemaController -down-> Schema
+SchemaController -right-> SchemaVersionController
+SchemaVersionController -down-> SchemaVersion
+EditSchemaView -down-> SchemaController
+EditSchemaApi -down-> SchemaController
+ChangeSchemaStatusView -down-> SchemaController
+DeleteSchemaView -down-> SchemaController
+DeleteSchemaApi -down-> SchemaController
+SchemaController -down-> HealthLog
+SchemaController -down-> SchemaVersion
+CreateSchemaView -[hidden]down- ChangeSchemaStatusView
+CreateSchemaApi -[hidden]down- DeleteSchemaView
+EditSchemaView -[hidden]down- DeleteSchemaApi
+
+legend
+  Not drawn: the classes of other packages, and those that show the schemas, in the previous views
+end legend
+
+@enduml

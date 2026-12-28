@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 60
+top to bottom direction
+
+actor "Responsable" as actor1
+actor "Integración" as actor2
+
+package "Esquemas" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "EditSchemaView" as view
+    boundary "EditSchemaApi" as api
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+    control "ExternalServiceController" as ExternalServiceController
+    control "SchemaVersionController" as SchemaVersionController
+    control "TokenController" as TokenController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "SchemaVersion" as SchemaVersion
+    entity "ServiceUser" as ServiceUser
+    entity "ServiceRole" as ServiceRole
+    entity "ExternalService" as ExternalService
+    entity "Token" as Token
+    entity "Schema" as Schema
+  }
+}
+
+actor1 -down-> view : 1: cambia el esquema
+actor2 -down-> api : 2: envía el YAML
+view -down-> SchemaController : 3: editSchema(schema, yaml)
+api -down-> SchemaController : 4: editSchema(schema, yaml)
+SchemaController -left-> SchemaVersionController : 5: resolveVersion(schema, yaml)
+SchemaVersionController -down-> SchemaVersion : 6: create(version, yaml)
+SchemaController -down-> ExternalServiceController : 7: adjustResources(schema)
+ExternalServiceController -down-> ServiceUser : 8: update(name)
+ExternalServiceController -down-> ServiceRole : 9: replaceCapabilities()
+ExternalServiceController -down-> ExternalService : 10: replaceFunctions()
+ExternalServiceController -down-> TokenController : 11: moveToken(service)
+TokenController -down-> Token : 12: setService(service)
+SchemaController -down-> Schema : 13: update(data)
+
+@enduml

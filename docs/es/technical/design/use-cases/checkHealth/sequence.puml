@@ -3,25 +3,34 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-participant "Moodle scheduler" as cron
-participant "health_check task" as task
-participant "schema manager" as manager
+actor "Sistema" as A
+participant "health_check" as task
+participant "schema\manager" as manager
 participant "inspector" as inspector
-database "schemas and logs" as table
-participant "notification manager" as notifier
+participant "notification\manager" as notifier
+database "local_servicemanager_logs" as db
 
-cron -> task : execute()
-task -> manager : adopt_service_state(each schema)
-alt checks turned off
-  task --> cron : nothing is checked
-else
-  loop each enabled schema
-    task -> inspector : inspect(schema)
-    inspector -> inspector : functions, user, service, token
-    inspector --> task : status, message, details
-    task -> table : update status, write the log
+A -> task : 07:00
+loop cada esquema
+  task -> manager : adopt_service_state(schema)
+end
+opt A1 comprobación desactivada
+  task --> A : registro de la tarea
+end
+loop cada esquema activado (A4 deja fuera el resto)
+  task -> inspector : inspect(schema)
+  alt YAML leído
+    inspector --> task : peor estado, hallazgos
+  else A2 sin leer
+    inspector --> task : crítico, motivo
   end
+  task -> manager : update_status(id, status)
+  task -> db : la comprobación
+end
+alt se pide el informe
   task -> notifier : send_daily_report(issues, healthy)
+else A3 no se pide
+  task --> A : registro de la tarea
 end
 
 @enduml

@@ -2,22 +2,29 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "checkHealth" as checkHealth {
-  state " " as Adopting
-  state " " as Inspecting
-  state " " as Recording
-  state " " as Reporting
-
-  [*] --> Adopting : Moodle runs the scheduled task
-  Adopting --> Inspecting : System takes the state of a web service changed outside the plugin
-  Inspecting --> Recording : System checks functions, user, service and token of each enabled schema
-  Recording --> Reporting : System keeps the worst status of each schema and its log
-  Reporting --> [*] : System sends the report to the people set in the settings
-
-  note on link
-    System: inspects, records, reports
-  end note
+  state "Taking the state of the services" as TakingState
+  state enabled <<choice>>
+  state "Checking a schema" as CheckingSchema
+  state "Reason of the failure" as ReasonFound
+  state "Checks kept" as ChecksKept
+  state report <<choice>>
+  state "Report sent" as ReportSent
+  [*] -down[bold]-> TakingState : System: the task runs
+  TakingState -down[bold]-> enabled
+  enabled -right[dashed]-> [*] : [check off] A1
+  enabled -down[bold]-> CheckingSchema : [check on]
+  CheckingSchema -left[dashed]-> CheckingSchema : [disabled] A4
+  CheckingSchema -down[bold]-> ChecksKept : System: the worst status
+  CheckingSchema -down[dashed]-> ReasonFound : error: [YAML not read] A2
+  ReasonFound -down[dashed]-> ChecksKept : critical A2
+  ChecksKept -down[bold]-> report
+  report -down[bold]-> ReportSent : [asked for]
+  report -right[dashed]-> [*] : [not asked for] A3
+  ReportSent -down[bold]-> [*]
 }
 
 @enduml

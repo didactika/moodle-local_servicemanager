@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openSchema" as openSchema {
+  state found <<choice>>
+  state "Schema shown" as SchemaShown
+  state "Capabilities shown" as CapabilitiesShown
+  state "Dashboard with a warning" as DashboardWarned
+  [*] -down[bold]-> found : Reader: selects a schema
+  found -down[bold]-> SchemaShown : [found]
+  found -down[dashed]-> DashboardWarned : error: [not found] A1
+  DashboardWarned -down-> [*]
+  SchemaShown -left[dashed]-> SchemaShown : [functions missing] A2
+  SchemaShown -down[bold]-> CapabilitiesShown : Reader: opens those of a function
+  CapabilitiesShown -down[bold]-> [*]
+}
+
+@enduml

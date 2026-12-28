@@ -1,72 +1,78 @@
 ---
 id: UC-003
 name: rollbackSchema
-title: Deshacer hasta una versión
+title: Revertir a una versión anterior
 actor: Maintainer
-package: Schemas
+package: Versions
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-003
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-003 Deshacer hasta una versión
+# UC-003 Revertir a una versión anterior
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/rollbackSchema/README.md) | [Diseño](../../../design/use-cases/rollbackSchema/README.md) | [Implementación](../../../implementation/use-cases/rollbackSchema/README.md) | [Pruebas](../../../implementation/use-cases/rollbackSchema/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/rollbackSchema/README.md) | [Diseño](../../../design/use-cases/rollbackSchema/README.md) | [Implementación](../../../implementation/use-cases/rollbackSchema/README.md) | [Pruebas](../../../implementation/use-cases/rollbackSchema/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
 | Actor | Responsable |
-| Paquete | Schemas |
+| Paquete | Versiones |
 | Objetivo | Devolver un esquema, y lo que creó, a una versión anterior. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-003 |
-| Entidades del dominio | Schema, SchemaVersion, ServiceRole, ExternalService |
+| Entidades del dominio | Schema, SchemaVersion, ServiceUser, ServiceRole, ExternalService, AdditionalUser |
 
 ## Contexto
 
-Un cambio resultó equivocado. El responsable elige una versión anterior y el plugin devuelve el esquema y todo lo que creó a ella, sin perder el estado que deja.
+**Revertir** está en todas las versiones del historial menos en la actual.
+
+Cómo se hace: [Versiones y comparación](page:guides/versions-and-comparison).
 
 ## Precondiciones
 
 - El responsable tiene `local/servicemanager:manage`.
-- El esquema tiene una versión anterior en su historial.
+- El historial tiene una versión que no es la actual.
 
 ## Postcondiciones
 
-- Éxito: el esquema, su rol, su servicio y sus funciones coinciden con la versión elegida; el estado que se dejó está en el historial como copia de seguridad.
-- Fallo: el esquema queda como estaba.
+- Éxito: el esquema, su rol, su servicio, sus funciones y sus usuarios adicionales son los de la versión elegida.
+- Fallo: el esquema se queda como estaba y un mensaje lo indica; una copia de seguridad ya hecha se queda en el historial.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre el **Historial de versiones** de un esquema. | Lista sus versiones, con la actual marcada. |
-| 2 | Pulsa **Deshacer hasta aquí** en una versión anterior. | Pide confirmación en una ventana. |
-| 3 | Confirma. | Guarda el estado actual en el historial como copia de seguridad cuando no está ya. |
-| 4 |  | Restaura el YAML de la versión elegida, el único camino que puede mover la versión hacia atrás, y pone al día el usuario, el rol, el servicio y sus funciones. |
-| 5 |  | Muestra el historial con la nueva versión actual, sin añadir una fila por el propio retroceso. |
+| 1 | Selecciona **Revertir** en una versión. | Pide confirmación. |
+| 2 | Confirma. | Conserva el estado que deja cuando no es el más reciente del historial (RN-006). |
+| 3 |  | Comprueba el YAML de esa versión con el sitio (RN-002), lo devuelve al esquema con su número (RN-007) y ajusta los recursos, incluidos los usuarios adicionales (RN-012). |
+| 4 |  | Muestra el historial con la nueva versión actual, sin una fila para la propia reversión. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | El responsable cancela. | Cierra la ventana y no cambia nada. | Paso 1 |
-| A2 | 4 | La versión no pertenece al esquema. | Lo rechaza con un error. | Paso 1 |
+| A1 | 2 | El responsable cancela. | No cambia nada. | Fin |
+| A2 | 2 | La versión no es de este esquema, o ya no existe. | La rechaza. | Paso 1 |
+| A3 | 3 | La versión ya no es válida en este sitio: falta una función crítica o un rol. | La rechaza; la copia del paso 2 se queda. | Paso 1 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-006 | Un retroceso conserva el estado que deja, así que no se pierde nada. |
-| RN-007 | Un retroceso es la única forma en que un esquema vuelve a un número de versión más bajo. |
+| RN-002 | Una función crítica que el sitio no tiene, una función repetida y un rol que no existe son errores: el esquema no se guarda. Una función opcional, un plugin, una capacidad o un usuario adicional que no se encuentra solo avisa. |
+| RN-006 | Una reversión conserva primero el estado que deja, salvo que ese estado sea la versión más reciente del historial. |
+| RN-007 | Solo una reversión lleva un esquema a una versión inferior. |
+| RN-012 | Los usuarios adicionales están autorizados en el servicio. Quien se quita de la lista pierde la autorización, también con una importación o una reversión; quien se autorizó a mano en Moodle la conserva, y el usuario del servicio también. |
 
 ## Especificación
 

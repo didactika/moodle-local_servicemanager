@@ -1,0 +1,44 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Health" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary ChangeWebServicesStatusView
+    boundary OpenHealthChecksView
+    boundary MoodleEvents
+  }
+  rectangle "Control" <<controlLayer>> {
+    control WebServiceStateController
+    control HealthLogController
+    control SchemaController
+    control ExternalServiceController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity WebServiceState
+    entity Schema
+    entity HealthLog
+    entity ExternalService
+    entity ServiceUser
+  }
+}
+
+ChangeWebServicesStatusView -down-> WebServiceStateController
+WebServiceStateController -down-> WebServiceState
+OpenHealthChecksView -down-> SchemaController
+SchemaController -down-> Schema
+OpenHealthChecksView -down-> HealthLogController
+HealthLogController -down-> HealthLog
+MoodleEvents -down-> SchemaController
+SchemaController -right-> ExternalServiceController
+ExternalServiceController -down-> ExternalService
+ExternalServiceController -down-> ServiceUser
+
+legend
+  Not drawn: the classes of other packages, and those that the scheduler starts, in the next view
+end legend
+
+@enduml

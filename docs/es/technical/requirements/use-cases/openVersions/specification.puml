@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openVersions" as openVersions {
+  state "Historial abierto" as HistoryOpen
+  state matches <<choice>>
+  state "Versiones mostradas" as VersionsShown
+  state "Nada encontrado" as NothingFound
+  state loaded <<choice>>
+  state "YAML mostrado" as YamlShown
+  [*] -down[bold]-> HistoryOpen : Responsable: selecciona Historial de versiones
+  HistoryOpen -left[dashed]-> HistoryOpen : [autor desconocido] A1
+  HistoryOpen -down[bold]-> matches : Responsable: busca o filtra
+  matches -down[bold]-> VersionsShown : [alguna]
+  matches -right[dashed]-> NothingFound : [ninguna] A2
+  NothingFound -up[dashed]-> HistoryOpen : quita la búsqueda A2
+  VersionsShown -down[bold]-> loaded : Responsable: abre el YAML de una
+  loaded -right[dashed]-> VersionsShown : error: [sin cargar] A3
+  loaded -down[bold]-> YamlShown : [cargado]
+  YamlShown -down[bold]-> [*]
+}
+
+@enduml

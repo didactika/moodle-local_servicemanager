@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Reader" as actor1
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenFormatReferenceView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Schema" as Schema
+  }
+}
+
+actor1 -down-> view : 1: opens the reference
+view -down-> SchemaController : 2: describeFormat()
+view -down-> SchemaController : 3: buildExample()
+SchemaController -down-> Schema : 4: describeFields()
+
+@enduml

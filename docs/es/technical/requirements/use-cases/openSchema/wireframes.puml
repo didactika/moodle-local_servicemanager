@@ -1,0 +1,16 @@
+@startsalt
+{+
+  { <b>CRM link</b> | Correcto | crm.link }
+  { <b>Información del esquema</b> | [Editar] | [Historial de versiones] | [Exportar] | [Desactivar] | [Eliminar] }
+  { Versión | 1.0.3 | Responsable | IT }
+  <b>Funciones</b>
+  {#
+    core_user_get_users | Lectura | Crítica | 3 capacidades
+  }
+  <b>Recursos creados</b>
+  { Usuario del servicio | ws.crm.link }
+  { Servicio externo | ws_crm_link }
+  <b>Acceso y requisitos</b>
+  { Token | Activo | [Regenerar token] }
+}
+@endsalt

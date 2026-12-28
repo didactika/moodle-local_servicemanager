@@ -1,20 +1,46 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 60
 top to bottom direction
 
-class "Moodle scheduler" as user <<actor>>
-class "Health task" as task <<control>>
-class "Health inspector" as inspector <<control>>
-class "Notifier" as notifier <<control>>
-class "Schema" as schema <<entity>>
-class "Health log" as log <<entity>>
+actor "Sistema" as actor1
 
-user --> task : 1: runs
-task --> schema : 2: takes the state of the web service
-task --> inspector : 3: inspects each enabled schema
-inspector --> log : 4: writes the status and its details
-task --> notifier : 5: sends the report
+package "Estado" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "CheckHealthController" as CheckHealthController
+    control "SchemaController" as SchemaController
+    control "WebServiceFunctionController" as WebServiceFunctionController
+    control "ExternalServiceController" as ExternalServiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "SiteSettings" as SiteSettings
+    entity "Schema" as Schema
+    entity "WebServiceFunction" as WebServiceFunction
+    entity "ServiceUser" as ServiceUser
+    entity "ExternalService" as ExternalService
+    entity "Token" as Token
+    entity "HealthLog" as HealthLog
+  }
+}
+boundary "SiteMail" as external
+
+actor1 -down-> view : 1: llega la hora
+view -down-> CheckHealthController : 2: checkSchemas()
+CheckHealthController -down-> SiteSettings : 3: readLevel()
+CheckHealthController -down-> SchemaController : 4: adoptState(schema)
+SchemaController -down-> Schema : 5: setStatus(status)
+CheckHealthController -down-> WebServiceFunctionController : 6: countMissing()
+WebServiceFunctionController -down-> WebServiceFunction : 7: find(names)
+CheckHealthController -down-> ExternalServiceController : 8: checkParts()
+ExternalServiceController -down-> ServiceUser : 9: isSuspended()
+ExternalServiceController -down-> ExternalService : 10: isEnabled()
+ExternalServiceController -down-> Token : 11: isValid()
+CheckHealthController -down-> HealthLog : 12: create(status)
+CheckHealthController -down-> external : 13: sendReport()
 
 @enduml

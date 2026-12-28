@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Propósito
 
-Un sitio Moodle da servicios web a los sistemas que lo rodean. Hacerlo a mano supone un usuario, un rol, una lista de capacidades, un servicio externo y un token por cada consumidor, y nada dice si siguen coincidiendo con lo que se quería. Web Service Manager nombra ese conjunto como un **esquema** y mantiene las partes al día con él. Este modelo nombra los conceptos que hay detrás de esa decisión.
+Un sitio Moodle da servicios web a los sistemas que lo rodean. A mano, cada uno es un usuario, un rol, una lista de capacidades, un servicio externo y un token. Web Service Manager nombra ese conjunto como un esquema, crea sus partes y las mantiene iguales a lo que dice el esquema. Este modelo nombra los conceptos que hay detrás; las palabras están en el [glosario](./glossary.md).
 
 ## Jerarquía de entidades
 
@@ -17,11 +17,10 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 
 | Nivel | Significado | Entidades | Por qué están aquí |
 | --- | --- | --- | --- |
-| 1 | Núcleo: el proyecto no puede existir sin ellas | Schema | El plugin existe para convertir una descripción en un servicio y mantener ambos iguales. |
-| 2 | Estructurales: dependen directamente del núcleo | SchemaVersion, ServiceUser, ServiceRole, ExternalService, Token | Lo que crea un esquema, y el historial que conserva. |
-| 3 | Detalle: cualifican o especializan el nivel 2 | WebServiceFunction, Capability, RoleSettings, HealthLog | Lo que define el servicio y su rol, y el registro de sus comprobaciones. |
-| 4 | Soporte: catálogos, auditoría, configuración | SiteSettings | Acotan la retención de versiones y registros y las notificaciones. |
-| WebServiceState | 4 | Si los servicios web del sitio están activados y qué protocolos responden; el panel lo muestra y los activa o desactiva. | `enablewebservices`, `webserviceprotocols` | Son ajustes de Moodle, no una tabla del plugin. |
+| 1 | Núcleo: el proyecto no puede existir sin ellas | Schema | El plugin existe para convertir una descripción en un servicio y mantener los dos iguales. |
+| 2 | Estructurales: dependen directamente del núcleo | SchemaVersion, ServiceUser, ServiceRole, ExternalService, Token | Lo que crea un esquema en Moodle, y las versiones que ha tenido. |
+| 3 | Detalle: califican o especializan el nivel 2 | WebServiceFunction, Capability, RoleSettings, AdditionalUser, HealthLog | Dicen qué ofrece el servicio, qué puede hacer su rol, quién más lo usa y cómo ha estado. |
+| 4 | Soporte: catálogos, auditoría, configuración | SiteSettings, WebServiceState, ExchangeFile | Fijan qué conserva el sitio y si responde, y llevan esquemas entre sitios. |
 
 ## Diagramas
 
@@ -31,38 +30,48 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 
 ## Diccionario de entidades
 
-| Entidad | Nivel | Definición | Atributos clave | Atributos omitidos y por qué |
+| Entidad | Nivel | Definición | Atributos clave | Atributos omitidos y motivo |
 | --- | --- | --- | --- | --- |
-| Schema | 1 | Una descripción YAML de un consumidor: sus funciones, capacidades adicionales, usuarios adicionales y rol, con el ID y el nombre que lo identifican. | `schema_id`, `name`, `version`, `enabled`, `status` | La descripción, el responsable, el hash y las fechas están en el [modelo de datos](../design/data-model/data-model.svg). |
-| SchemaVersion | 2 | Un estado guardado del YAML de un esquema, con quién lo guardó y por qué. | `version`, `change_reason` | |
-| ServiceUser | 2 | El usuario de Moodle con el que llama el consumidor. | nombre de usuario `ws.{id}` | Es el `user` de Moodle, no una tabla del plugin. |
-| ServiceRole | 2 | El rol de ese usuario, con solo las capacidades que necesitan sus funciones. | nombre corto `ws_{id}` | Es el `role` de Moodle. |
-| ExternalService | 2 | La lista de funciones que el consumidor puede llamar. | nombre corto `ws_{id}` | Es el `external_services` de Moodle. |
-| Token | 2 | Lo que el consumidor envía en cada llamada; se muestra una vez. | | Es el `external_tokens` de Moodle. |
-| WebServiceFunction | 3 | Una función de los servicios web de Moodle que lista el esquema, crítica o no. | `critical` | |
-| Capability | 3 | Una capacidad dada al rol: derivada de las funciones, o adicional. | | |
-| RoleSettings | 3 | Dónde puede asignarse el rol y qué roles puede asignar, anular, cambiar y ver. | | |
-| HealthLog | 3 | El resultado de una comprobación de un esquema. | `status`, `message`, `details` | |
-| SiteSettings | 4 | Los ajustes del plugin: notificación, comprobación de salud, retención de registros y de versiones. | | Son ajustes de Moodle, no una tabla. |
+| Schema | 1 | La descripción YAML de un consumidor: sus funciones, capacidades adicionales, usuarios adicionales y rol, con el ID y el nombre que lo identifican. | `schema_id`, `name`, `version`, `enabled`, `status` | Descripción, responsable, hash, fechas y enlaces a lo que creó: en el [modelo de datos](../design/data-model/data-model.svg). |
+| SchemaVersion | 2 | El YAML de un esquema como era en un momento, con quién lo guardó y por qué. | `version`, `change_reason`, `changedby`, `timecreated` | Hash: solo para comparar. |
+| ServiceUser | 2 | El usuario de Moodle con el que llama el consumidor. | `username` (`ws.{id}`), `suspended` | El resto pertenece a la tabla `user` de Moodle. |
+| ServiceRole | 2 | El rol de ese usuario, solo con las capacidades que necesitan sus funciones y las adicionales. | `shortname` (`ws_{id}`) | El resto pertenece a la tabla `role` de Moodle. |
+| ExternalService | 2 | El servicio externo de Moodle con las funciones a las que puede llamar el consumidor y los usuarios autorizados en él. | `shortname` (`ws_{id}`), `enabled`, `downloadfiles`, `uploadfiles` | El resto pertenece a la tabla `external_services` de Moodle. |
+| Token | 2 | El secreto que el consumidor envía con cada llamada. | `token`, `lastaccess` | El resto pertenece a la tabla `external_tokens` de Moodle. |
+| WebServiceFunction | 3 | Una función de los servicios web de Moodle que enumera un esquema: crítica cuando el consumidor no puede trabajar sin ella. | `name`, `critical` | Ninguno. |
+| Capability | 3 | Una capacidad que se da al rol: una que declara una función, o una adicional. | `name` | Ninguno. |
+| RoleSettings | 3 | Lo que dice la sección `role`: dónde se asigna el rol, qué impide y qué prohíbe, y los roles que puede asignar, modificar, tomar y ver. | `context_levels`, `prevent`, `prohibit`, `allow_assign`, `allow_override`, `allow_switch`, `allow_view` | Ninguno. |
+| AdditionalUser | 3 | La dirección de una persona del sitio que también puede usar el servicio. | `email` | Ninguno. |
+| HealthLog | 3 | El resultado de una comprobación de un esquema. | `status`, `message`, `details`, `timecreated` | Ninguno. |
+| SiteSettings | 4 | Los ajustes del plugin: a quién se avisa, si se comprueban los esquemas, y cuánto se conservan las comprobaciones y las versiones. | `notification_level`, `healthcheck_enabled`, `cleanup_retention_days`, `version_retention_max` | Los otros cuatro: en la [configuración del proyecto](../design/project-configuration.md). |
+| WebServiceState | 4 | Si los servicios web del sitio están activados y qué protocolos responden. | `enablewebservices`, `webserviceprotocols` | Son ajustes de Moodle, no una tabla del plugin. |
+| ExchangeFile | 4 | El fichero YAML, o el ZIP con varios, que lleva esquemas entre sitios. | `schemas` | El `manifest.json` del ZIP: la importación no lo lee. |
 
 ## Reglas de negocio
 
 | ID | Regla | Entidades | Fuente |
 | --- | --- | --- | --- |
-| RN-001 | El ID y el nombre de un esquema son únicos, porque de ellos salen los nombres del rol y del servicio. | Schema | `validator::validate` |
-| RN-002 | Una función crítica que este Moodle no tiene bloquea la creación; una no crítica, un plugin ausente, una capacidad desconocida o un usuario adicional que no se encuentra solo avisan. | WebServiceFunction | `validator::validate` |
-| RN-003 | Todo lo que crea un esquema se descarta si alguna parte falla. | Schema | `provisioner::provision` |
-| RN-004 | Un cambio de la definición sube la versión por sí mismo cuando no es más alta que las que ha tenido el esquema; cambiar solo el nombre, el responsable o la descripción la conserva. | SchemaVersion | `version_resolver::resolve` |
-| RN-005 | El ID de un esquema no cambia nunca. | Schema | `manager::apply_update` |
-| RN-006 | Un retroceso conserva como copia de seguridad el estado que deja. | SchemaVersion | `history_manager::rollback` |
-| RN-007 | Un retroceso es la única forma en que un esquema vuelve a una versión más baja. | SchemaVersion | `version_policy::check_rollback` |
-| RN-008 | Un esquema toma el peor estado de sus partes: correcto, con aviso o crítico. | HealthLog | `inspector::inspect` |
-| RN-009 | Un esquema deshabilitado suspende su usuario y su servicio y no se comprueba. | Schema | `provisioner::set_enabled`, `health_check::execute` |
-| RN-010 | Los servicios web y sus protocolos solo los cambia una persona que puede cambiar la configuración del sitio, y cada cambio queda en el registro de la configuración con su valor anterior. | WebServiceState | `pages/web_services.php` |
-| RN-011 | La lista del panel se acota con una búsqueda, con uno o varios estados (cada uno con sus esquemas, contados dentro de los demás filtros) y con un periodo de la última modificación que nunca queda al revés; su caja toma la altura que le deja la ventana y sus columnas conservan el ancho. Cuando nada coincide, el estado vacío toma la altura de la lista y de su paginador; cuando los filtros se reúnen en un menú, el botón que quita la búsqueda y todos los filtros es lo último de ese menú. | Schema | `amd/src/dashboard.js`, `amd/src/filters.js`, `js/esm/src/Dashboard.tsx`, `js/esm/src/ds/Filters.tsx` |
+| RN-001 | El ID y el nombre de un esquema son únicos, porque de ellos salen los nombres de su usuario, su rol y su servicio. | Schema | `classes/schema/validator.php:88` |
+| RN-002 | Una función crítica que el sitio no tiene, una función repetida y un rol que no existe son errores: el esquema no se guarda. Una función opcional, un plugin, una capacidad o un usuario adicional que no se encuentra solo avisa. | WebServiceFunction, Capability, RoleSettings, AdditionalUser | `classes/schema/validator.php:136`, `classes/schema/validator.php:173` |
+| RN-003 | Todo lo que crea un esquema nuevo se elimina cuando falla alguna parte. | ServiceUser, ServiceRole, ExternalService, Token | `classes/schema/provisioner.php:81`, `classes/schema/provisioner.php:210` |
+| RN-004 | Un cambio de la definición es una versión nueva: la escrita cuando nunca se usó y no es inferior a la última; si no, la última con su último número aumentado en uno. Un cambio solo del nombre, el responsable o la descripción mantiene la versión. Un esquema sin versión empieza en la 1.0.0. | SchemaVersion | `classes/schema/version_resolver.php:94`, `classes/schema/version_resolver.php:53` |
+| RN-005 | El ID de un esquema no cambia nunca. | Schema | `classes/schema/manager.php:328` |
+| RN-006 | Una reversión conserva primero el estado que deja, salvo que ese estado sea la versión más reciente del historial. | SchemaVersion | `classes/schema/history_manager.php:129` |
+| RN-007 | Solo una reversión lleva un esquema a una versión inferior. | Schema, SchemaVersion | `classes/schema/version_policy.php:53`, `classes/schema/version_policy.php:41` |
+| RN-008 | Un esquema toma el peor estado de sus funciones, su usuario, su servicio y su token: correcto, advertencia o crítico. | Schema, HealthLog | `classes/health/inspector.php:126` |
+| RN-009 | Desactivar un esquema desactiva su servicio y suspende su usuario; no se elimina nada, y el esquema no se comprueba mientras está desactivado. | Schema, ServiceUser, ExternalService | `classes/schema/provisioner.php:230`, `classes/task/health_check.php:48` |
+| RN-010 | Los servicios web del sitio y sus protocolos solo los cambia quien tiene `moodle/site:config`, y cada cambio queda en el registro de la configuración de Moodle. | WebServiceState | `classes/external/set_web_services.php:67`, `classes/local/web_services.php:38` |
+| RN-011 | Una búsqueda encuentra los esquemas que tienen todas las palabras en su nombre, su ID o su versión. Los estados, la activación y el periodo del último cambio la reducen más. | Schema | `amd/src/listing.js:91` |
+| RN-012 | Los usuarios adicionales están autorizados en el servicio. Quien se quita de la lista pierde la autorización, también con una importación o una reversión; quien se autorizó a mano en Moodle la conserva, y el usuario del servicio también. | AdditionalUser, ExternalService | `classes/schema/provisioner.php:167`, `classes/automation/service_manager.php:168` |
+| RN-013 | Un token se muestra una vez, a quien lo creó. Un token nuevo invalida el anterior al momento. Una importación nunca crea ninguno. | Token | `classes/automation/token_manager.php:72`, `classes/cache_provider.php:35` |
+| RN-014 | Un esquema está activado o desactivado como lo está su servicio en Moodle. | Schema, ExternalService | `classes/schema/manager.php:232`, `classes/schema/manager.php:245` |
+| RN-015 | Con el nivel **Crítico** el informe solo se envía cuando un esquema es crítico, con todo lo encontrado; con **Advertencia**, cuando hay algo que decir; con **Todos**, siempre. | HealthLog, SiteSettings | `classes/task/health_check.php:114` |
+| RN-016 | **Renombrar** añade `.imported` al ID, después `.imported1`, `.imported2`, hasta que queda libre. El nombre recibe `(imported)`, después `(imported 2)`, solo cuando está en uso. | ExchangeFile, Schema | `classes/schema/importer.php:272`, `classes/schema/importer.php:206` |
+| RN-017 | Las comprobaciones se conservan 30 días y cada esquema conserva sus 10 versiones más recientes, salvo que los ajustes indiquen otra cosa o desactiven la limpieza. | HealthLog, SchemaVersion, SiteSettings | `classes/task/cleanup_logs.php:41`, `classes/task/version_cleanup_task.php:41` |
+| RN-018 | El rol tiene las capacidades que declaran sus funciones, las adicionales, y `webservice/rest:use` y `webservice/soap:use`. | ServiceRole, Capability | `classes/schema/provisioner.php:388` |
+| RN-019 | Un ID solo tiene letras, dígitos y puntos, y como máximo 50 caracteres. | Schema | `classes/schema/yaml_parser.php:92` |
+| RN-020 | El usuario de un esquema es `ws.{id}`; su rol y su servicio son `ws_{id}`, con los puntos cambiados por guiones bajos. | ServiceUser, ServiceRole, ExternalService | `classes/automation/user_manager.php:41`, `classes/schema/yaml_parser.php:102` |
 
 ## Ciclos de vida
-
-Diagrama de estados de un esquema: [entity-states](./entity-states/entity-states.svg).
 
 ![Ciclo de vida de un esquema](./entity-states/entity-states.svg)

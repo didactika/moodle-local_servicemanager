@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 60
+top to bottom direction
+
+actor "Reader" as actor1
+actor "Integration" as actor2
+
+package "Schemas" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenSchemaView" as view
+    boundary "OpenSchemaApi" as api
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SchemaController" as SchemaController
+    control "WebServiceFunctionController" as WebServiceFunctionController
+    control "ExternalServiceController" as ExternalServiceController
+    control "HealthLogController" as HealthLogController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Schema" as Schema
+    entity "WebServiceFunction" as WebServiceFunction
+    entity "ServiceUser" as ServiceUser
+    entity "ServiceRole" as ServiceRole
+    entity "ExternalService" as ExternalService
+    entity "HealthLog" as HealthLog
+  }
+}
+
+actor1 -down-> view : 1: chooses a schema
+actor2 -down-> api : 2: asks for a schema
+view -down-> SchemaController : 3: findSchema(id)
+api -down-> SchemaController : 4: findSchema(id)
+SchemaController -down-> Schema : 5: find(id)
+view -down-> WebServiceFunctionController : 6: listFunctions(schema)
+WebServiceFunctionController -down-> WebServiceFunction : 7: find(names)
+view -down-> ExternalServiceController : 8: findResources(schema)
+ExternalServiceController -down-> ServiceUser : 9: find(id)
+ExternalServiceController -down-> ServiceRole : 10: find(id)
+ExternalServiceController -down-> ExternalService : 11: find(id)
+view -down-> HealthLogController : 12: sumUp(schema)
+HealthLogController -down-> HealthLog : 13: findLatest(schema)
+
+@enduml

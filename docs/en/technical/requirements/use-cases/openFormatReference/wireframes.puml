@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>YAML Schema Reference</b>
+  {#
+    Field | Required | Description
+    id | Yes | Letters, numbers and dots
+    name | Yes | Unique in the site
+    version | No | Raised by itself
+  }
+  [Download the example]
+}
+@endsalt

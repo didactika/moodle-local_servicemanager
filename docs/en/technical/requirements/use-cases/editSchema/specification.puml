@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "editSchema" as editSchema {
+  state "Editing" as Editing
+  state valid <<choice>>
+  state "Working out the version" as WorkingOutVersion
+  state "Next version" as NextVersion
+  state "Bringing the resources in line" as Reconciling
+  state "Page of the schema" as SchemaPage
+  [*] -down[bold]-> Editing : Maintainer: selects Edit
+  Editing -down[bold]-> valid : Maintainer: saves the changes
+  valid -up[dashed]-> Editing : error: [not valid] A1
+  valid -down[dashed]-> SchemaPage : [says the same] A2
+  valid -down[bold]-> WorkingOutVersion : [changed]
+  WorkingOutVersion -down[bold]-> Reconciling : System: a version higher than the others
+  WorkingOutVersion -down[dashed]-> NextVersion : [used or lower] A3
+  NextVersion -down[dashed]-> Reconciling : saves it A3
+  WorkingOutVersion -right[dashed]-> WorkingOutVersion : same version A4
+  Reconciling -down[bold]-> SchemaPage : System: updates them
+  Reconciling -left[dashed]-> Reconciling : creates what is gone A5
+  SchemaPage -down[bold]-> [*]
+  Editing -left[dotted]-> [*] : cancel A6
+}
+
+@enduml
