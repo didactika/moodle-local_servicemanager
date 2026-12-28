@@ -20,6 +20,7 @@ use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_servicemanager\local\access;
 use local_servicemanager\schema\history_manager;
 
 /**
@@ -56,7 +57,7 @@ class get_version extends external_api {
 
         $context = \context_system::instance();
         self::validate_context($context);
-        require_capability('local/servicemanager:view', $context);
+        access::require_view($context);
 
         $version = (new history_manager())->get_version($historyid);
         if (!$version) {

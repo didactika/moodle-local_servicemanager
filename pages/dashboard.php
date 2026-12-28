@@ -28,9 +28,7 @@ require_once(__DIR__ . '/../../../config.php');
 
 require_login();
 $context = context_system::instance();
-if (!has_capability('local/servicemanager:manage', $context)) {
-    require_capability('local/servicemanager:view', $context);
-}
+\local_servicemanager\local\access::require_view($context);
 
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/servicemanager/pages/dashboard.php'));

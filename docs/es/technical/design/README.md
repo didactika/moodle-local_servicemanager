@@ -11,7 +11,7 @@ sourceOfTruth: code
 
 Web Service Manager es un plugin local de Moodle con tres capas:
 
-- **Puntos de entrada**: las páginas de `pages/`, once funciones de servicio web, cuatro formularios, cuatro tareas programadas, un observador de eventos, y los componentes React de las páginas, con un módulo AMD para las sugerencias de los formularios.
+- **Puntos de entrada**: las páginas de `pages/`, once funciones de servicio web, tres formularios, cuatro tareas programadas, un observador de eventos, y los componentes React de las páginas, con un módulo AMD para las sugerencias de los formularios.
 - **Servicios**: `schema\manager` cambia los esquemas y pide a `schema\provisioner` su usuario, su rol, su servicio y su token; `schema\history_manager` guarda sus versiones; `automation\*` tiene una clase para cada recurso de Moodle; `health\inspector` los comprueba y `notification\manager` envía el informe.
 - **Persistencia**: tres tablas, `local_servicemanager_schemas`, `local_servicemanager_history` y `local_servicemanager_logs`, una caché de sesión para los tokens nuevos, y los usuarios, los roles, los servicios externos y los tokens de Moodle.
 

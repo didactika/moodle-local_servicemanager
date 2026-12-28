@@ -38,6 +38,7 @@ class version_rows {
      */
     public static function describe(\stdClass $schema, \moodle_page $page): array {
         $rows = [];
+        $canmanage = has_capability('local/servicemanager:manage', \context_system::instance());
         foreach ((new history_manager())->list_versions((int) $schema->id) as $record) {
             [$name, $pictureurl] = self::author($record, $page);
             $reason = $record->change_reason ? format_string($record->change_reason) : '';
@@ -51,8 +52,8 @@ class version_rows {
                 'at' => (int) $record->timecreated,
                 'reason' => $reason,
                 'iscurrent' => $current,
-                // A version that is the one the schema has now cannot be rolled back to.
-                'canrollback' => !$current,
+                // The version the schema has now cannot be rolled back to, and only whoever can manage rolls back.
+                'canrollback' => $canmanage && !$current,
                 'text' => $record->version . ' ' . $name . ' ' . $reason,
                 'viewurl' => (new \moodle_url(
                     '/local/servicemanager/pages/view_history.php',

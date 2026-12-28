@@ -5,6 +5,23 @@ All notable changes to the Web Service Manager plugin will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.4-m503] - 2026-12-28
+
+### Changed
+
+- The **Web Service Manager** menu of the administration is there for people who have `local/servicemanager:view` or `local/servicemanager:manage` without the capability to configure the site: the dashboard with either, the import with `local/servicemanager:manage`. The settings still need the configuration of the site.
+- The version history opens with `local/servicemanager:view` too, from the dashboard and the page of a schema. Rolling back still needs `local/servicemanager:manage`.
+
+### Removed
+
+- The page `pages/upload.php`, which nothing linked to. A file is imported with **Import Schemas**, and its token is made on the page of the schema.
+
+### Fixed
+
+- A person who has `local/servicemanager:manage` and not `local/servicemanager:view` can do everything that viewing allows: the health checks, the version history and the past versions of a schema, comparing them, the documentation, the export and the functions that read schemas.
+- A service user or a service that an update creates again for a disabled schema stays disabled: the user is suspended until the schema is enabled, and the new service no longer enables the schema again.
+- A token that no longer exists when a schema is updated, such as the one of a deleted service user, is forgotten: the page of the schema offers to make one, and the health check no longer reports it as deleted. No token is made on its own.
+
 ## [1.2.3-m503] - 2026-12-28
 
 ### Changed

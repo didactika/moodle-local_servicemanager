@@ -21,6 +21,7 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_servicemanager\local\access;
 use local_servicemanager\schema\manager;
 
 /**
@@ -52,7 +53,7 @@ class get_schemas extends external_api {
 
         $context = \context_system::instance();
         self::validate_context($context);
-        require_capability('local/servicemanager:view', $context);
+        access::require_view($context);
 
         $schemas = $DB->get_records('local_servicemanager_schemas');
         $states = (new manager())->service_states();

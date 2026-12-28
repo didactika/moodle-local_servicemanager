@@ -1,7 +1,7 @@
 entry_point,kind,location,use_case,reason
-local_servicemanager_get_schemas,route,classes/external/get_schemas.php:50,openSchemas,
-local_servicemanager_get_schema,route,classes/external/get_schema.php:52,openSchema,
-local_servicemanager_get_version,route,classes/external/get_version.php:54,openVersions,
+local_servicemanager_get_schemas,route,classes/external/get_schemas.php:51,openSchemas,
+local_servicemanager_get_schema,route,classes/external/get_schema.php:53,openSchema,
+local_servicemanager_get_version,route,classes/external/get_version.php:55,openVersions,
 local_servicemanager_set_enabled,route,classes/external/set_enabled.php:53,changeSchemaStatus,
 local_servicemanager_set_web_services,route,classes/external/set_web_services.php:62,changeWebServicesStatus,
 local_servicemanager_rollback_schema,route,classes/external/rollback_schema.php:56,rollbackSchema,
@@ -18,7 +18,6 @@ scheduled_validation_task,job,classes/task/scheduled_validation_task.php:41,vali
 pages/dashboard.php,page,pages/dashboard.php:29,openSchemas,
 pages/view.php,page,pages/view.php:29,openSchema,
 pages/create.php,page,pages/create.php:33,createSchema,
-pages/upload.php,page,pages/upload.php:29,createSchema,
 pages/edit.php,page,pages/edit.php:30,editSchema,
 pages/delete.php,page,pages/delete.php:29,deleteSchema,
 pages/bulk_action.php,page,pages/bulk_action.php:28,changeSchemaStatus,Also deleteSchema and exportSchemas
@@ -35,7 +34,6 @@ pages/download_example.php,page,pages/download_example.php:29,openFormatReferenc
 settings.php,page,settings.php:68,,The settings are changed on the settings page of Moodle
 guided_schema_form,form,classes/form/guided_schema_form.php:41,createSchema,Also editSchema
 create_schema_form,form,classes/form/create_schema_form.php:31,createSchema,Also editSchema
-upload_schema_form,form,classes/form/upload_schema_form.php:32,createSchema,
 import_schema_form,form,classes/form/import_schema_form.php:31,importSchemas,
 privacy provider,api,classes/privacy/provider.php:45,,Moodle calls it to export or delete the data of a person
 xmldb_local_servicemanager_upgrade,installation,db/upgrade.php:33,,Moodle runs it once for each new release

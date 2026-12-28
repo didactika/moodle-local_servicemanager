@@ -23,7 +23,7 @@ Design: [README](../../../design/use-cases/openSchemas/README.md)
 | `dashboard_page` | class | `classes/output/dashboard_page.php:59` | yes |
 | `ws_status::describe` | method | `classes/output/ws_status.php:44` | yes |
 | `manager::service_states` | method | `classes/schema/manager.php:211` | yes |
-| `get_schemas::execute` | web service | `classes/external/get_schemas.php:50` | yes |
+| `get_schemas::execute` | web service | `classes/external/get_schemas.php:51` | yes |
 | `Dashboard` | React component | `js/esm/src/Dashboard.tsx:58` | yes |
 
 ## Tests

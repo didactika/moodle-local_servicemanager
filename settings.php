@@ -26,29 +26,29 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Create category for our plugin.
+$ADMIN->add('server', new admin_category(
+    'local_servicemanager_category',
+    get_string('pluginname', 'local_servicemanager')
+));
+
+// Add dashboard link.
+$ADMIN->add('local_servicemanager_category', new admin_externalpage(
+    'local_servicemanager_dashboard',
+    get_string('dashboard', 'local_servicemanager'),
+    new moodle_url('/local/servicemanager/pages/dashboard.php'),
+    \local_servicemanager\local\access::VIEW_CAPABILITIES
+));
+
+// Add import page link.
+$ADMIN->add('local_servicemanager_category', new admin_externalpage(
+    'local_servicemanager_import',
+    get_string('import_schemas', 'local_servicemanager'),
+    new moodle_url('/local/servicemanager/pages/import.php'),
+    'local/servicemanager:manage'
+));
+
 if ($hassiteconfig) {
-    // Create category for our plugin.
-    $ADMIN->add('server', new admin_category(
-        'local_servicemanager_category',
-        get_string('pluginname', 'local_servicemanager')
-    ));
-
-    // Add dashboard link.
-    $ADMIN->add('local_servicemanager_category', new admin_externalpage(
-        'local_servicemanager_dashboard',
-        get_string('dashboard', 'local_servicemanager'),
-        new moodle_url('/local/servicemanager/pages/dashboard.php'),
-        'local/servicemanager:view'
-    ));
-
-    // Add import page link.
-    $ADMIN->add('local_servicemanager_category', new admin_externalpage(
-        'local_servicemanager_import',
-        get_string('import_schemas', 'local_servicemanager'),
-        new moodle_url('/local/servicemanager/pages/import.php'),
-        'local/servicemanager:manage'
-    ));
-
     // Create settings page with tabs.
     $settings = new admin_settingpage(
         'local_servicemanager_settings',

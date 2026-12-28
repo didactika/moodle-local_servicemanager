@@ -21,9 +21,9 @@ Analysis: [README](../../../analysis/use-cases/openVersions/README.md)
 | --- | --- | --- |
 | `pages/history.php` | page | `pages/history.php:33` |
 | `version_rows::describe` | method | `classes/output/version_rows.php:39` |
-| `version_rows::author` | method | `classes/output/version_rows.php:73` |
+| `version_rows::author` | method | `classes/output/version_rows.php:74` |
 | `history_manager::list_versions` | method | `classes/schema/history_manager.php:95` |
-| `get_version::execute` | web service | `classes/external/get_version.php:54` |
+| `get_version::execute` | web service | `classes/external/get_version.php:55` |
 | `getVersionYaml` | service module | `js/esm/src/services/api.ts:30` |
 
 ## Sequence

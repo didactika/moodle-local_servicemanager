@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/openSchemas/README.md)
 | `dashboard_page` | clase | `classes/output/dashboard_page.php:59` |
 | `ws_status::describe` | método | `classes/output/ws_status.php:44` |
 | `manager::service_states` | método | `classes/schema/manager.php:211` |
-| `get_schemas::execute` | servicio web | `classes/external/get_schemas.php:50` |
+| `get_schemas::execute` | servicio web | `classes/external/get_schemas.php:51` |
 | `Dashboard` | componente React | `js/esm/src/Dashboard.tsx:58` |
 
 ## Secuencia

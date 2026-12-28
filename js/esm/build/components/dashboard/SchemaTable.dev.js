@@ -220,7 +220,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
             columnNumber: 35
           }
         ),
-        canManage && /* @__PURE__ */ jsxDEV(
+        /* @__PURE__ */ jsxDEV(
           "a",
           {
             className: "btn btn-link btn-icon btn-sm text-info",
@@ -238,7 +238,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
           {
             fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
             lineNumber: 81,
-            columnNumber: 35
+            columnNumber: 21
           }
         ),
         /* @__PURE__ */ jsxDEV(RowMenu, { row, canManage, onToggle, text }, void 0, false, {
