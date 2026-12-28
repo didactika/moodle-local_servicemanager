@@ -91,7 +91,7 @@ class upload_schema_form extends \moodleform {
             $validator = new \local_servicemanager\schema\validator();
             $result = $validator->validate_content($content);
             if (!empty($result['errors'])) {
-                $errors['yamlfile'] = implode('<br>', $result['errors']);
+                $errors['yamlfile'] = implode('<br>', array_map('s', $result['errors']));
             }
         }
 

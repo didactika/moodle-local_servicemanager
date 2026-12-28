@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/changeSchemaStatus/README.md)
 | `set_enabled::execute` | web service | `classes/external/set_enabled.php:53` | yes |
 | `pages/bulk_action.php` | page | `pages/bulk_action.php:30` | yes |
 | `manager::set_enabled` | method | `classes/schema/manager.php:191` | yes |
-| `provisioner::set_enabled` | method | `classes/schema/provisioner.php:230` | yes |
+| `provisioner::set_enabled` | method | `classes/schema/provisioner.php:237` | yes |
 | `setSchemaEnabled` | service module | `js/esm/src/services/api.ts:42` | yes |
 
 ## Tests

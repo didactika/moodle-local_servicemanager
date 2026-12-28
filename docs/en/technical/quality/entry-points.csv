@@ -37,6 +37,6 @@ guided_schema_form,form,classes/form/guided_schema_form.php:41,createSchema,Also
 create_schema_form,form,classes/form/create_schema_form.php:31,createSchema,Also editSchema
 upload_schema_form,form,classes/form/upload_schema_form.php:32,createSchema,
 import_schema_form,form,classes/form/import_schema_form.php:31,importSchemas,
-privacy provider,api,classes/privacy/provider.php:41,,Moodle calls it to export or delete the data of a person
+privacy provider,api,classes/privacy/provider.php:45,,Moodle calls it to export or delete the data of a person
 xmldb_local_servicemanager_upgrade,installation,db/upgrade.php:33,,Moodle runs it once for each new release
 xmldb_local_servicemanager_uninstall,installation,db/uninstall.php:24,,Moodle runs it once and it removes what the schemas created

@@ -291,6 +291,101 @@ YAML;
         $this->assertTrue($DB->record_exists('user', ['id' => $after->userid, 'deleted' => 0]));
         $newuser = $DB->get_record('user', ['id' => $after->userid]);
         $this->assertEquals('ws.test.service', $newuser->username);
+
+        $this->assertTrue(user_has_role_assignment($after->userid, $after->roleid, \context_system::instance()->id));
+        $this->assertTrue($this->is_authorised($id, (int) $after->userid));
+    }
+
+    /**
+     * A version that could not be applied to the Moodle objects is not kept in the history.
+     */
+    public function test_a_version_that_fails_to_apply_is_not_kept(): void {
+        global $DB, $CFG;
+        require_once($CFG->dirroot . '/user/lib.php');
+        $this->preventResetByRollback();
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->get_valid_yaml())['id'];
+        $userid = $DB->get_field('local_servicemanager_schemas', 'userid', ['id' => $id]);
+        delete_user($DB->get_record('user', ['id' => $userid]));
+        $this->getDataGenerator()->create_user(['username' => 'ws.test.service']);
+
+        try {
+            $manager->update_schema($id, $this->get_valid_yaml() . "\n    - core_user_get_users\n");
+            $this->fail('The update should not have been applied.');
+        } catch (\dml_exception $e) {
+            $this->assertSame(1, $DB->count_records('local_servicemanager_history', ['schemaid' => $id]));
+        }
+    }
+
+    /**
+     * A schema at version 1.1.0 whose stored YAML the history does not end in, so that a rollback has a state to back up.
+     *
+     * @return array The schema record id and the history record of version 1.0.0.
+     */
+    private function schema_with_unrecorded_state(): array {
+        global $DB;
+        $manager = new \local_servicemanager\schema\manager();
+        $id = $manager->create_schema($this->get_valid_yaml())['id'];
+        $manager->update_schema($id, $this->get_valid_yaml() . "\n    - core_user_get_users\n");
+        $stored = $DB->get_field('local_servicemanager_schemas', 'yaml_content', ['id' => $id]);
+        $DB->set_field('local_servicemanager_schemas', 'yaml_content', $stored . "\n# Changed.\n", ['id' => $id]);
+        $version = $DB->get_record('local_servicemanager_history', ['schemaid' => $id, 'version' => '1.0.0'], '*', MUST_EXIST);
+        return [$id, $version];
+    }
+
+    /**
+     * A rollback that succeeds keeps the state it leaves.
+     */
+    public function test_a_rollback_keeps_a_backup(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        [$id, $version] = $this->schema_with_unrecorded_state();
+
+        (new \local_servicemanager\schema\history_manager())->rollback($id, (int) $version->id);
+
+        $this->assertTrue($DB->record_exists('local_servicemanager_history', [
+            'schemaid' => $id,
+            'change_reason' => get_string('rollback_backup', 'local_servicemanager'),
+        ]));
+    }
+
+    /**
+     * A rollback that is refused keeps no backup.
+     */
+    public function test_a_refused_rollback_keeps_no_backup(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        [$id, $version] = $this->schema_with_unrecorded_state();
+        $invalid = $version->yaml_content . "\n    - core_fake_function_that_does_not_exist\n";
+        $DB->set_field('local_servicemanager_history', 'yaml_content', $invalid, ['id' => $version->id]);
+
+        try {
+            (new \local_servicemanager\schema\history_manager())->rollback($id, (int) $version->id);
+            $this->fail('The rollback should have been refused.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame(2, $DB->count_records('local_servicemanager_history', ['schemaid' => $id]));
+        }
+    }
+
+    /**
+     * A version is only given for the schema it belongs to.
+     */
+    public function test_a_version_of_another_schema_is_not_given(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $manager = new \local_servicemanager\schema\manager();
+        $id = (int) $manager->create_schema($this->get_valid_yaml())['id'];
+        $historyid = (int) $DB->get_field('local_servicemanager_history', 'id', ['schemaid' => $id]);
+        $history = new \local_servicemanager\schema\history_manager();
+
+        $this->assertEquals($historyid, $history->require_version($id, $historyid)->id);
+        $this->expectException(\moodle_exception::class);
+        $history->require_version($id + 1, $historyid);
     }
 
     /**

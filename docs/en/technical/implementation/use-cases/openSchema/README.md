@@ -19,7 +19,7 @@ Design: [README](../../../design/use-cases/openSchema/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `pages/view.php` | page | `pages/view.php:43` | yes |
+| `pages/view.php` | page | `pages/view.php:45` | yes |
 | `schema_page::for_schema` | method | `classes/output/schema_page.php:65` | yes |
 | `health_page::summary` | method | `classes/output/health_page.php:147` | yes |
 | `manager::is_enabled` | method | `classes/schema/manager.php:232` | yes |

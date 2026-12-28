@@ -186,8 +186,8 @@ class importer {
         if ($action === 'rename') {
             $newid = $this->free_id($schemaid);
             $yaml = preg_replace(
-                '/^(\s*id:\s*["\']?)' . preg_quote($schemaid, '/') . '(["\']?\s*)$/m',
-                '${1}' . $newid . '${2}',
+                '/^(\s*id[ \t]*:[ \t]*)(["\']?)' . preg_quote($schemaid, '/') . '\2([ \t]+#.*?)?([ \t]*\r?)$/m',
+                '${1}${2}' . $newid . '${2}${3}${4}',
                 $yamlcontent
             );
             return ['newid' => $newid] + $this->with_free_name($yaml, $name);

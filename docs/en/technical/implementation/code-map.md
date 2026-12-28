@@ -44,7 +44,7 @@ sourceOfTruth: code
 | Check of a schema | class | `classes/health/inspector.php:40` | yes |
 | Report by mail | class | `classes/notification/manager.php:28` | yes |
 | Suggestions of the form | class | `classes/schema/suggester.php:29` | yes |
-| Personal data | class | `classes/privacy/provider.php:41` | yes |
+| Personal data | class | `classes/privacy/provider.php:45` | yes |
 | `local_servicemanager_schemas` | table | `db/install.xml:4` | yes |
 | `local_servicemanager_logs` | table | `db/install.xml:32` | yes |
 | `local_servicemanager_history` | table | `db/install.xml:49` | yes |

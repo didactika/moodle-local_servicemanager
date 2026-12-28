@@ -37,12 +37,12 @@ $tasks = [
         'month' => '*',
         'dayofweek' => '*',
     ],
-    // Log cleanup every minute (checks if enabled internally).
+    // Log cleanup daily at 2:00 AM, on a random minute (checks if enabled internally).
     [
         'classname' => 'local_servicemanager\task\cleanup_logs',
         'blocking' => 0,
-        'minute' => '*',
-        'hour' => '*',
+        'minute' => 'R',
+        'hour' => '2',
         'day' => '*',
         'month' => '*',
         'dayofweek' => '*',

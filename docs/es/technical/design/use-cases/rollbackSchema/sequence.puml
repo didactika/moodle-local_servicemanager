@@ -20,12 +20,12 @@ A -> js : confirma
 js -> ws : id, historyid
 ws -> history : rollback(id, historyid)
 alt de este esquema
-  opt deja un estado que no es el más reciente
-    history -> db : copia de seguridad
-  end
   history -> manager : restore_schema(id, yaml)
   alt válida en este sitio
     manager -> provisioner : reconcile()
+    opt deja un estado que no es el más reciente
+      history -> db : copia de seguridad
+    end
     ws --> js : version, rows
     js --> A : el historial, dibujado de nuevo
   else A3 ya no es válida

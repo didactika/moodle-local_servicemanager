@@ -77,7 +77,7 @@ class inspector {
         try {
             $yamldata = $this->parser->parse_stored($schema->yaml_content);
             $functions = schema_extractor::functions($yamldata);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return [
                 'status' => 'critical',
                 'message' => get_string('health_msg_yaml_invalid', 'local_servicemanager', $e->getMessage()),
