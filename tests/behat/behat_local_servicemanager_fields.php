@@ -62,12 +62,13 @@ class behat_local_servicemanager_fields extends behat_base {
      */
     public function i_search_for_in_the_field_and_choose_the_first_suggestion($value, $field) {
         $input = $this->type_in_suggesting_field($field, $value);
+        $this->wait_for_pending_js();
         $suggestion = $input->getParent()->getParent()->find('css', '.form-autocomplete-suggestions > [role=option]');
         if ($suggestion === null) {
             throw new Exception("The field '{$field}' did not suggest anything for '{$value}'");
         }
-        $this->execute_js_on_node($suggestion, '{{ELEMENT}}.scrollIntoView({block: "center", behavior: "instant"});');
-        $suggestion->click();
+        // The fixed footer of the form can cover the suggestion, so the click goes to the element and not to its position.
+        $this->execute_js_on_node($suggestion, '{{ELEMENT}}.click();');
         behat_base::type_keys($this->getSession(), [behat_keys::ESCAPE]);
     }
 
