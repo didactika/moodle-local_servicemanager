@@ -26,5 +26,4 @@ In scope: what the [vision](../requirements/vision.md) says, on Moodle 5.3. The 
 
 | ID | Assumption | Needs confirmation from |
 | --- | --- | --- |
-| S-001 | The priorities of the catalogue, read from the code and the change log (Q-004). | The product owner |
-| S-002 | The exposure of the risks, estimated from the code. | The product owner |
+| S-002 | The exposure of the risks. | The product owner |
