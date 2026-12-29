@@ -24,8 +24,6 @@ A Moodle site gives web services to the systems around it. By hand, each one mea
 - Whoever answers for a service knows that it broke before its consumer says so.
 - A schema goes from one site to another with a file.
 
-How success is measured is not known yet: Q-001.
-
 ## Out of scope
 
 - Writing web service functions: a schema uses those of Moodle and of the plugins installed.
