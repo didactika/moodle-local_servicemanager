@@ -40,10 +40,7 @@ const rollbackSchema = /* @__PURE__ */ __name(async (id, historyid) => {
     }))
   };
 }, "rollbackSchema");
-const regenerateToken = /* @__PURE__ */ __name(async (id) => {
-  const result = await call("local_servicemanager_regenerate_token", { id });
-  return result.token;
-}, "regenerateToken");
+const regenerateToken = /* @__PURE__ */ __name((id) => call("local_servicemanager_regenerate_token", { id }), "regenerateToken");
 export {
   getVersionYaml,
   regenerateToken,

@@ -58,5 +58,22 @@ function xmldb_local_servicemanager_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026101401, 'local', 'servicemanager');
     }
 
+    // The table that keeps what the nightly validation found in each schema.
+    if ($oldversion < 2026101409) {
+        $table = new xmldb_table('local_servicemanager_results');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('schemaid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('errors', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
+        $table->add_field('warnings', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
+        $table->add_field('timevalidated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('schemaid_fk', XMLDB_KEY_FOREIGN_UNIQUE, ['schemaid'], 'local_servicemanager_schemas', ['id']);
+        if (!$DB->get_manager()->table_exists($table)) {
+            $DB->get_manager()->create_table($table);
+        }
+
+        upgrade_plugin_savepoint(true, 2026101409, 'local', 'servicemanager');
+    }
+
     return true;
 }

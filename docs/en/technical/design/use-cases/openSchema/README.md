@@ -20,11 +20,14 @@ Analysis: [README](../../../analysis/use-cases/openSchema/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `pages/view.php` | page | `pages/view.php:43` |
-| `schema_page::for_schema` | method | `classes/output/schema_page.php:65` |
+| `schema_page::for_schema` | method | `classes/output/schema_page.php:67` |
 | `health_page::summary` | method | `classes/output/health_page.php:147` |
-| `manager::is_enabled` | method | `classes/schema/manager.php:232` |
+| `validation_store::describe` | method | `classes/schema/validation_store.php:104` |
+| `token_manager::describe_expiry` | method | `classes/automation/token_manager.php:113` |
+| `manager::is_enabled` | method | `classes/schema/manager.php:245` |
 | `get_schema::execute` | web service | `classes/external/get_schema.php:53` |
 | `FunctionsPanel` | React component | `js/esm/src/components/schema/FunctionsPanel.tsx:28` |
+| `ValidationPanel` | React component | `js/esm/src/components/schema/ValidationPanel.tsx:21` |
 
 ## Sequence
 
@@ -41,5 +44,5 @@ Analysis: [README](../../../analysis/use-cases/openSchema/README.md)
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_servicemanager_schemas`, `local_servicemanager_logs` | read |
+| `local_servicemanager_schemas`, `local_servicemanager_logs`, `local_servicemanager_results` | read |
 | `user`, `role`, `external_services`, `external_functions` | read |

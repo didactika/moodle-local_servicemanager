@@ -59,8 +59,10 @@ class regenerate_token extends external_api {
         if (!(new manager())->get_schema($id)) {
             throw new \moodle_exception('schema_not_found', 'local_servicemanager');
         }
-        $result = (new token_manager())->regenerate_token($id);
-        return ['id' => $id, 'token' => $result['token']];
+        $tokenmanager = new token_manager();
+        $result = $tokenmanager->regenerate_token($id);
+        $expiry = $tokenmanager->describe_expiry($result['tokenid']);
+        return ['id' => $id, 'token' => $result['token'], 'validuntil' => $expiry['validuntil'], 'expires' => $expiry['text']];
     }
 
     /**
@@ -72,6 +74,8 @@ class regenerate_token extends external_api {
         return new external_single_structure([
             'id' => new external_value(PARAM_INT, 'Id of the schema'),
             'token' => new external_value(PARAM_RAW, 'The new token'),
+            'validuntil' => new external_value(PARAM_INT, 'When the token expires, 0 when it does not'),
+            'expires' => new external_value(PARAM_TEXT, 'The expiry as the page says it, empty when the token does not expire'),
         ]);
     }
 }

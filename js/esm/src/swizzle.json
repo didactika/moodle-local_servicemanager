@@ -246,5 +246,9 @@
   "components/schema/TokenAlert": {
     "eject": "risky",
     "wrap": "risky"
+  },
+  "components/schema/ValidationPanel": {
+    "eject": "risky",
+    "wrap": "risky"
   }
 }

@@ -25,6 +25,7 @@ import DetailsPanel from './components/schema/DetailsPanel';
 import FunctionsPanel from './components/schema/FunctionsPanel';
 import HealthPanel from './components/schema/HealthPanel';
 import ResourcesPanel from './components/schema/ResourcesPanel';
+import ValidationPanel from './components/schema/ValidationPanel';
 import RolePanel from './components/schema/RolePanel';
 import TokenAlert from './components/schema/TokenAlert';
 import {createText} from './engine/text';
@@ -38,6 +39,7 @@ const SchemaDetail = (props: SchemaDetailProps) => {
     const hasResources = Boolean(resources.user || resources.role || resources.service);
     const [enabled, setEnabled] = useState(schema.enabled);
     const [hasToken, setHasToken] = useState(schema.hasToken);
+    const [expiry, setExpiry] = useState(props.expiry);
     const [freshToken, setFreshToken] = useState<string | null>(null);
     const [confirming, setConfirming] = useState(false);
     const [busy, setBusy] = useState(false);
@@ -58,8 +60,9 @@ const SchemaDetail = (props: SchemaDetailProps) => {
     const makeToken = () => {
         setConfirming(false);
         setBusy(true);
-        regenerateToken(schema.id).then((token) => {
+        regenerateToken(schema.id).then(({token, expires}) => {
             setHasToken(true);
+            setExpiry({text: expires, expired: false});
             setFreshToken(token);
             return addToast(text('token_regenerated'), {type: 'success'});
         }).catch(failed).finally(() => setBusy(false));
@@ -84,11 +87,12 @@ const SchemaDetail = (props: SchemaDetailProps) => {
                     <DetailsPanel schema={current} urls={urls} canManage={canManage} isHistory={isHistory} busy={busy} onToggle={toggle} text={text} />
                     {props.functions.length > 0 && <FunctionsPanel functions={props.functions} text={text} />}
                     {hasResources && <ResourcesPanel resources={resources} text={text} />}
+                    {props.validation.hasany && <ValidationPanel validation={props.validation} text={text} />}
                     {props.health.hasAny && <HealthPanel health={props.health} text={text} />}
                 </div>
                 <div className="col-lg-4">
                     <AccessPanel
-                        props={{...props, schema: current}}
+                        props={{...props, schema: current, expiry}}
                         freshToken={freshToken}
                         busy={busy}
                         onMakeToken={() => setConfirming(true)}

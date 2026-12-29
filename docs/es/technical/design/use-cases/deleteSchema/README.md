@@ -42,6 +42,7 @@ Análisis: [README](../../../analysis/use-cases/deleteSchema/README.md)
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_servicemanager_schemas`, `local_servicemanager_history`, `local_servicemanager_logs` | eliminación |
+| `local_servicemanager_schemas`, `local_servicemanager_history`, `local_servicemanager_logs`, `local_servicemanager_results` | eliminación |
 | `external_tokens`, `external_services`, `external_services_functions`, `external_services_users`, `role` | eliminación |
 | `user` | marca de eliminado, con la función de Moodle |
+| Registro del sitio | creación (`schema_deleted`) |

@@ -29,7 +29,15 @@ import type {DashboardProps, SchemaRow, Text} from './types';
 type BulkAction = 'enable' | 'disable' | 'export' | 'delete';
 
 /** What a row gives the filters to look at. */
-const findable = (row: SchemaRow) => ({texts: [row.name, row.schemaId, row.version], status: row.status, at: row.modifiedAt});
+const findable = (row: SchemaRow) => ({
+    texts: [row.name, row.schemaId, row.version],
+    status: row.status,
+    validation: row.validation,
+    at: row.modifiedAt,
+});
+
+/** What a validation can have found, in the order of the menu. */
+const VALIDATIONS = ['errors', 'warnings'];
 
 /**
  * The menu of the documentation: the reference of the format, the user manual and the documentation of Moodle.
@@ -67,9 +75,16 @@ const Dashboard = (props: DashboardProps) => {
         const state: ListState = {...list.state, status: ''};
         const dayOf = dayFormatter(props.timezone);
         return schemas.filter((row) => matches(findable(row), state, dayOf));
-    }, [schemas, list.state.query, list.state.from, list.state.to]);
+    }, [schemas, list.state.query, list.state.validation, list.state.from, list.state.to]);
     const counts = useMemo(() => countBy(withoutStatus), [withoutStatus]);
     const chosen = list.state.status ? list.state.status.split(',') : [];
+    const chosenValidations = list.state.validation ? list.state.validation.split(',') : [];
+    // The validation results count the rows of the other filters, as the statuses do.
+    const invalid = useMemo(() => {
+        const state: ListState = {...list.state, validation: ''};
+        const dayOf = dayFormatter(props.timezone);
+        return countBy(schemas.filter((row) => matches(findable(row), state, dayOf)).map((row) => ({status: row.validation})));
+    }, [schemas, list.state.query, list.state.status, list.state.from, list.state.to]);
     const found = useMemo(
         () => (list.state.status ? withoutStatus.filter((row) => list.state.status.split(',').includes(row.status)) : withoutStatus),
         [withoutStatus, list.state.status]
@@ -77,13 +92,14 @@ const Dashboard = (props: DashboardProps) => {
     const allCounts = useMemo(() => countBy(schemas), [schemas]);
     const page = paginate(found, list.state.page, list.state.perpage);
     const selection = useBulkSelection(page.rows, schemas);
-    const narrowed = list.state.query !== '' || chosen.length > 0 || list.extras > 0;
+    const narrowed = list.state.query !== '' || chosen.length > 0 || chosenValidations.length > 0 || list.extras > 0;
     // The button that clears the search and every filter: at the end of the row, or at the end of the group of filters.
     const resetButton = <button type="button" className="btn btn-link btn-icon" disabled={!narrowed} title={text('filters_reset')}
         aria-label={text('filters_reset')} onClick={list.reset}>
         <Icon name="i/reload" text={text} />
     </button>;
-    const applied = (chosen.length > 0 ? 1 : 0) + (list.state.from || list.state.to ? 1 : 0);
+    const applied = (chosen.length > 0 ? 1 : 0) + (chosenValidations.length > 0 ? 1 : 0)
+        + (list.state.from || list.state.to ? 1 : 0);
 
     const send = (action: BulkAction, ids: number[]) => postForm(urls.bulkAction, {sesskey: props.sesskey, action, ids});
     const act = (action: BulkAction) => (action === 'delete' ? setDeleting(true) : send(action, [...selection.chosen]));
@@ -124,6 +140,18 @@ const Dashboard = (props: DashboardProps) => {
                                 chosen={chosen}
                                 text={text}
                                 onChange={(statuses) => list.set({status: statuses.join(',')})}
+                            />
+                            <StatusMenu
+                                name="validation"
+                                label={text('filter_validation')}
+                                statuses={VALIDATIONS.map((key) => ({
+                                    key,
+                                    label: text(`validation_filter_${key}`),
+                                    count: invalid[key] ?? 0,
+                                }))}
+                                chosen={chosenValidations}
+                                text={text}
+                                onChange={(validations) => list.set({validation: validations.join(',')})}
                             />
                             <DateMenu
                                 label={text('schema_modified')}

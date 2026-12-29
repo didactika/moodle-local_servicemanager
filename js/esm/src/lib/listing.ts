@@ -17,6 +17,8 @@ export interface ListState {
     query: string;
     /** The statuses chosen, separated by commas, or an empty text for all of them. */
     status: string;
+    /** The validation results chosen, separated by commas, or an empty text for all of them. */
+    validation: string;
     /** First day of the range, as a date field writes it. */
     from: string;
     /** Last day of the range, as a date field writes it. */
@@ -31,6 +33,7 @@ export interface Findable {
     /** Texts that the search looks in. */
     texts: string[];
     status?: string;
+    validation?: string;
     /** Unix time of the row. */
     at: number;
 }
@@ -52,6 +55,7 @@ export const parseState = (search: string, perpage: number, options: number[]): 
     return {
         query: params.get('q') ?? '',
         status: params.get('status') ?? '',
+        validation: params.get('validation') ?? '',
         from,
         to,
         perpage: params.has('perpage') && options.includes(asked) ? asked : perpage,
@@ -73,6 +77,9 @@ export const stateQuery = (state: ListState, perpage: number): string => {
     }
     if (state.status) {
         params.set('status', state.status);
+    }
+    if (state.validation) {
+        params.set('validation', state.validation);
     }
     if (state.from) {
         params.set('from', state.from);
@@ -109,6 +116,9 @@ const boundDay = (day: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(day) && !N
 export const matches = (row: Findable, state: ListState, dayOf: (date: Date) => string): boolean => {
     // The status may name several, separated by commas: the row is shown when it has any of them.
     if (state.status && !state.status.split(',').includes(row.status ?? '')) {
+        return false;
+    }
+    if (state.validation && !state.validation.split(',').includes(row.validation ?? '')) {
         return false;
     }
     const from = boundDay(state.from);

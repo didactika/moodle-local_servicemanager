@@ -53,7 +53,7 @@ export const useListState = (perpage: number, options: number[]): ListControl =>
     }, []);
 
     const reset = useCallback(() => {
-        setState({query: '', status: '', from: '', to: '', perpage, page: 0});
+        setState({query: '', status: '', validation: '', from: '', to: '', perpage, page: 0});
     }, [perpage]);
 
     // The size of the page is not a filter: the pager under the list chooses it.

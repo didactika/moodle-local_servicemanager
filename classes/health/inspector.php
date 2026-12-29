@@ -41,6 +41,9 @@ class inspector {
     /** Health levels, least severe first. */
     const LEVELS = ['healthy', 'warning', 'critical'];
 
+    /** How long before a token expires the check starts to warn. */
+    const TOKEN_NOTICE = 14 * DAYSECS;
+
     /** @var yaml_parser */
     protected $parser;
 
@@ -209,11 +212,11 @@ class inspector {
         }
 
         $details = $this->check_token_valid($schema->tokenid);
-        if (!$details['exists']) {
+        if (!$details['exists'] || !$details['valid']) {
             return ['details' => $details, 'status' => 'critical'];
         }
 
-        return ['details' => $details, 'status' => $details['valid'] ? self::LEVELS[0] : 'warning'];
+        return ['details' => $details, 'status' => isset($details['expiresin']) ? 'warning' : self::LEVELS[0]];
     }
 
     /**
@@ -297,10 +300,16 @@ class inspector {
             return ['exists' => false, 'error' => get_string('health_msg_token_deleted', 'local_servicemanager')];
         }
 
-        return [
+        $details = [
             'exists' => true,
             'valid' => $this->tokenmanager->is_token_valid($tokenid),
             'last_access' => $this->tokenmanager->get_last_access($tokenid),
         ];
+        $validuntil = (int) $this->tokenmanager->get_token($tokenid)->validuntil;
+        if ($details['valid'] && $validuntil && $validuntil - time() <= self::TOKEN_NOTICE) {
+            $details['expiresin'] = $validuntil - time();
+        }
+
+        return $details;
     }
 }

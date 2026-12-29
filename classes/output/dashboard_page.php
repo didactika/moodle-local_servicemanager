@@ -18,6 +18,7 @@ namespace local_servicemanager\output;
 
 use core\output\react_component_renderable;
 use local_servicemanager\schema\manager;
+use local_servicemanager\schema\validation_store;
 
 /**
  * The dashboard: the schemas, the state of the web services of the site and the tools to filter and act on them.
@@ -73,8 +74,10 @@ class dashboard_page implements react_component_renderable, \renderable {
         );
         // What is shown is whether each service can be called, which Moodle decides, and not what the plugin stored.
         $states = (new manager())->service_states();
+        $validations = (new validation_store())->worst();
         foreach ($records as $record) {
             $record->enabled = $states[$record->id] ?? (bool) $record->enabled;
+            $record->validation = $validations[$record->id] ?? '';
         }
 
         return (object) [
@@ -127,6 +130,7 @@ class dashboard_page implements react_component_renderable, \renderable {
             'version' => $schema->version,
             'status' => $schema->status,
             'statusLabel' => get_string('status_' . $schema->status, 'local_servicemanager'),
+            'validation' => $schema->validation,
             'enabled' => (bool) $schema->enabled,
             'modified' => userdate($schema->timemodified),
             'modifiedAt' => (int) $schema->timemodified,

@@ -18,7 +18,7 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon, Menu } from "./ui";
 import { datePresets, todayIn } from "./dates";
-function StatusMenu({ label, statuses, chosen, text, onChange }) {
+function StatusMenu({ label, name = "status", statuses, chosen, text, onChange }) {
   const id = useId();
   const options = statuses;
   let button = label;
@@ -27,7 +27,7 @@ function StatusMenu({ label, statuses, chosen, text, onChange }) {
   } else if (chosen.length > 1) {
     button = `${label}: ${chosen.length}`;
   }
-  return /* @__PURE__ */ jsxDEV(Menu, { button, label, name: "status", active: chosen.length > 0, text, onClear: () => onChange([]), children: () => options.map((option) => /* @__PURE__ */ jsxDEV("label", { className: "dropdown-item", htmlFor: `${id}-${option.key}`, children: [
+  return /* @__PURE__ */ jsxDEV(Menu, { button, label, name, active: chosen.length > 0, text, onClear: () => onChange([]), children: () => options.map((option) => /* @__PURE__ */ jsxDEV("label", { className: "dropdown-item", htmlFor: `${id}-${option.key}`, children: [
     /* @__PURE__ */ jsxDEV(
       "input",
       {
@@ -41,28 +41,28 @@ function StatusMenu({ label, statuses, chosen, text, onChange }) {
       false,
       {
         fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-        lineNumber: 52,
+        lineNumber: 54,
         columnNumber: 13
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("span", { children: option.label }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-      lineNumber: 61,
+      lineNumber: 63,
       columnNumber: 13
     }, this),
     option.count >= 0 && /* @__PURE__ */ jsxDEV("span", { className: "badge text-bg-secondary ms-auto", children: option.count }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-      lineNumber: 62,
+      lineNumber: 64,
       columnNumber: 35
     }, this)
   ] }, option.key, true, {
     fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-    lineNumber: 51,
+    lineNumber: 53,
     columnNumber: 40
   }, this)) }, void 0, false, {
     fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-    lineNumber: 50,
+    lineNumber: 52,
     columnNumber: 12
   }, this);
 }
@@ -106,21 +106,21 @@ function DateMenu({ label, from, to, timezone, text, onChange }) {
       false,
       {
         fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-        lineNumber: 114,
+        lineNumber: 116,
         columnNumber: 36
       },
       this
     )),
     /* @__PURE__ */ jsxDEV("hr", {}, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-      lineNumber: 125,
+      lineNumber: 127,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-2 px-3 pt-2 pb-3", children: /* @__PURE__ */ jsxDEV("div", { className: "d-flex gap-2", children: [
       /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("label", { className: "form-label small mb-1", htmlFor: fromId, children: text("filter_date_from") }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-          lineNumber: 129,
+          lineNumber: 131,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -137,20 +137,20 @@ function DateMenu({ label, from, to, timezone, text, onChange }) {
           false,
           {
             fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-            lineNumber: 130,
+            lineNumber: 132,
             columnNumber: 25
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-        lineNumber: 128,
+        lineNumber: 130,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("label", { className: "form-label small mb-1", htmlFor: toId, children: text("filter_date_to") }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-          lineNumber: 134,
+          lineNumber: 136,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -167,32 +167,32 @@ function DateMenu({ label, from, to, timezone, text, onChange }) {
           false,
           {
             fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-            lineNumber: 135,
+            lineNumber: 137,
             columnNumber: 25
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-        lineNumber: 133,
+        lineNumber: 135,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-      lineNumber: 127,
+      lineNumber: 129,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-      lineNumber: 126,
+      lineNumber: 128,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-    lineNumber: 113,
+    lineNumber: 115,
     columnNumber: 21
   }, this) }, void 0, false, {
     fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-    lineNumber: 112,
+    lineNumber: 114,
     columnNumber: 12
   }, this);
 }
@@ -232,14 +232,14 @@ function FilterGroup({ count, text, reset, children }) {
       button: /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV(Icon, { name: "i/filter", text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-          lineNumber: 188,
+          lineNumber: 190,
           columnNumber: 23
         }, this),
         " ",
         count > 0 ? `${text("filters")} (${count})` : text("filters")
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-        lineNumber: 188,
+        lineNumber: 190,
         columnNumber: 21
       }, this),
       label: text("filters"),
@@ -250,12 +250,12 @@ function FilterGroup({ count, text, reset, children }) {
         children,
         reset && /* @__PURE__ */ jsxDEV("div", { className: "d-flex justify-content-end", children: reset }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-          lineNumber: 196,
+          lineNumber: 198,
           columnNumber: 27
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-        lineNumber: 194,
+        lineNumber: 196,
         columnNumber: 20
       }, this)
     },
@@ -263,13 +263,13 @@ function FilterGroup({ count, text, reset, children }) {
     false,
     {
       fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-      lineNumber: 187,
+      lineNumber: 189,
       columnNumber: 20
     },
     this
   ) : children }, void 0, false, {
     fileName: "public/local/servicemanager/js/esm/src/ds/Filters.tsx",
-    lineNumber: 186,
+    lineNumber: 188,
     columnNumber: 12
   }, this);
 }

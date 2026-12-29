@@ -34,5 +34,6 @@ Design: [README](../../../design/use-cases/deleteSchema/README.md)
 | The role is deleted | main flow | `tests/role_manager_test.php:166` | passing |
 | The user is deleted | main flow | `tests/user_manager_test.php:118` | passing |
 | The service is deleted | main flow | `tests/service_manager_test.php:131` | passing |
-| Deleting the chosen schemas asks first | A1, A2 | `tests/behat/dashboard.feature:80` | passing |
+| Deleting the chosen schemas asks first | A1, A2 | `tests/behat/dashboard.feature:95` | passing |
 | Deleting a schema that does not exist is refused | A3 | `tests/external_crud_test.php:88` | passing |
+| Each real change is logged once | RN-021 | `tests/events_test.php:69` | passing |

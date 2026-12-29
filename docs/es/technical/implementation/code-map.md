@@ -44,13 +44,13 @@ sourceOfTruth: code
 | Comprobación de un esquema | clase | `classes/health/inspector.php:40` | sí |
 | Informe por correo | clase | `classes/notification/manager.php:28` | sí |
 | Sugerencias del formulario | clase | `classes/schema/suggester.php:29` | sí |
-| Datos personales | clase | `classes/privacy/provider.php:45` | sí |
+| Datos personales | clase | `classes/privacy/provider.php:50` | sí |
 | `local_servicemanager_schemas` | tabla | `db/install.xml:4` | sí |
 | `local_servicemanager_logs` | tabla | `db/install.xml:32` | sí |
-| `local_servicemanager_history` | tabla | `db/install.xml:49` | sí |
-| Panel, en el navegador | módulo | `js/esm/src/Dashboard.tsx:58` | sí |
-| Página de un esquema, en el navegador | módulo | `js/esm/src/SchemaDetail.tsx:35` | sí |
+| `local_servicemanager_history` | tabla | `db/install.xml:62` | sí |
+| Panel, en el navegador | módulo | `js/esm/src/Dashboard.tsx:66` | sí |
+| Página de un esquema, en el navegador | módulo | `js/esm/src/SchemaDetail.tsx:36` | sí |
 | Historial, en el navegador | módulo | `js/esm/src/History.tsx:39` | sí |
 | Comparación, en el navegador | módulo | `js/esm/src/Compare.tsx:25` | sí |
 | Sugerencias, en el navegador | módulo | `amd/src/suggest.js:51` | sí |
-| Listas, en el navegador | módulo | `js/esm/src/lib/listing.ts:115` | sí |
+| Listas, en el navegador | módulo | `js/esm/src/lib/listing.ts:125` | sí |

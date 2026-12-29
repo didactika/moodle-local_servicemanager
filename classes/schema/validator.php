@@ -235,7 +235,11 @@ class validator {
      */
     protected function user_exists_by_email(string $email): bool {
         global $DB;
-        return $DB->record_exists('user', ['email' => $email, 'deleted' => 0]);
+        return $DB->record_exists_select(
+            'user',
+            'LOWER(email) = :email AND deleted = 0',
+            ['email' => \core_text::strtolower($email)]
+        );
     }
 
     /**

@@ -170,7 +170,7 @@ class service_manager {
         $users = $this->users_by_email($emails);
 
         foreach ($emails as $email) {
-            $user = $users[$email] ?? null;
+            $user = $users[\core_text::strtolower((string) $email)] ?? null;
             if ($user) {
                 $this->authorize_user($serviceid, $user->id);
             } else {
@@ -198,7 +198,7 @@ class service_manager {
         $users = $this->users_by_email($emails);
 
         foreach ($emails as $email) {
-            $user = $users[$email] ?? null;
+            $user = $users[\core_text::strtolower((string) $email)] ?? null;
             if ($user && !in_array((int) $user->id, $keep, true)) {
                 $webservicemanager->remove_ws_authorised_user($user, $serviceid);
             }
@@ -219,20 +219,32 @@ class service_manager {
     }
 
     /**
-     * The account of each email address that has one; when several have the same address the first is the one.
+     * The account of each email address that has one, compared without regard to case; when several have the same address
+     * the first is the one.
      *
      * @param array $emails Email addresses
-     * @return \stdClass[] Users by address, deleted accounts left out
+     * @return \stdClass[] Users by address in lower case, deleted accounts left out
      */
     private function users_by_email(array $emails): array {
         global $DB;
 
         $users = [];
-        foreach (array_chunk(array_values($emails), 100) as $chunk) {
-            $found = $DB->get_records_list('user', 'email', $chunk, 'id', 'id, email, deleted', 0, count($chunk) * 10);
+        $addresses = array_map(static fn($email): string => \core_text::strtolower((string) $email), array_values($emails));
+        foreach (array_chunk($addresses, 100) as $chunk) {
+            [$insql, $params] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED);
+            $found = $DB->get_records_select(
+                'user',
+                "LOWER(email) {$insql}",
+                $params,
+                'id',
+                'id, email, deleted',
+                0,
+                count($chunk) * 10
+            );
             foreach ($found as $candidate) {
                 if (!$candidate->deleted) {
-                    $users[$candidate->email] = $users[$candidate->email] ?? $candidate;
+                    $address = \core_text::strtolower($candidate->email);
+                    $users[$address] = $users[$address] ?? $candidate;
                 }
             }
         }

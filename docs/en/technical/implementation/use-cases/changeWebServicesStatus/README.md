@@ -29,7 +29,7 @@ Design: [README](../../../design/use-cases/changeWebServicesStatus/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| The web services and a protocol are turned on and off | main flow, A1 | `tests/behat/dashboard.feature:90` | passing |
+| The web services and a protocol are turned on and off | main flow, A1 | `tests/behat/dashboard.feature:105` | passing |
 | The state is shown on the dashboard only | main flow | `tests/behat/schema_actions.feature:21` | passing |
 | There is no link when it cannot be used or is not needed | A3 | `tests/ws_status_test.php:48` | passing |
 | No automated test | A2 |  | not run |

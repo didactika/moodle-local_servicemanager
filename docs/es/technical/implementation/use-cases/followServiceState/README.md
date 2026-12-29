@@ -20,8 +20,8 @@ Diseño: [README](../../../design/use-cases/followServiceState/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `observer::webservice_service_updated` | observador | `classes/observer.php:35` | sí |
-| `manager::adopt_service_state` | método | `classes/schema/manager.php:245` | sí |
-| `manager::is_enabled` | método | `classes/schema/manager.php:232` | sí |
+| `manager::adopt_service_state` | método | `classes/schema/manager.php:258` | sí |
+| `manager::is_enabled` | método | `classes/schema/manager.php:245` | sí |
 | `provisioner::set_enabled` | método | `classes/schema/provisioner.php:242` | sí |
 
 ## Pruebas

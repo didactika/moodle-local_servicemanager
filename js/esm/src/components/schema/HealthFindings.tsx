@@ -14,7 +14,7 @@ import type {HealthCheck} from '../../types';
 import Icon from '../common/Icon';
 
 interface HealthFindingsProps {
-    check: HealthCheck;
+    check: Pick<HealthCheck, 'tone' | 'icon' | 'findings'>;
 }
 
 const HealthFindings = ({check}: HealthFindingsProps) => <ul className="list-unstyled d-grid gap-1 mb-0">

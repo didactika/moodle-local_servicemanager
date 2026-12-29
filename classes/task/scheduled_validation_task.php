@@ -45,12 +45,20 @@ class scheduled_validation_task extends \core\task\scheduled_task {
 
         $schemas = $DB->get_records('local_servicemanager_schemas');
         $validator = new \local_servicemanager\schema\validator();
+        $store = new \local_servicemanager\schema\validation_store();
         $issues = 0;
+        $newfailures = [];
 
         foreach ($schemas as $schema) {
             mtrace("Validating schema: {$schema->name} (ID: {$schema->id})");
 
             $result = $validator->validate_content($schema->yaml_content, $schema->id);
+            if ($store->record((int) $schema->id, $result['errors'], $result['warnings'])) {
+                $newfailures[] = [
+                    'schema' => $schema,
+                    'result' => ['status' => 'critical', 'message' => implode('; ', $result['errors'])],
+                ];
+            }
 
             if (!empty($result['errors'])) {
                 $issues++;
@@ -58,7 +66,6 @@ class scheduled_validation_task extends \core\task\scheduled_task {
                 foreach ($result['errors'] as $error) {
                     mtrace("    - $error");
                 }
-                // Here we could potentially send a notification to admins.
             } else if (!empty($result['warnings'])) {
                 mtrace("  [WARNING] Validation passed with warnings:");
                 foreach ($result['warnings'] as $warning) {
@@ -67,6 +74,10 @@ class scheduled_validation_task extends \core\task\scheduled_task {
             } else {
                 mtrace("  [OK] Schema is valid.");
             }
+        }
+
+        if ($newfailures) {
+            (new \local_servicemanager\notification\manager())->send_validation_report($newfailures);
         }
 
         mtrace("Validation completed. Found issues in $issues schemas.");

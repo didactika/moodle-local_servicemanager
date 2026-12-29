@@ -24,7 +24,7 @@ Analysis: [README](../../../analysis/use-cases/createSchema/README.md)
 | `create_schema_form::validation` | form | `classes/form/create_schema_form.php:67` |
 | `create_schema::execute` | web service | `classes/external/create_schema.php:58` |
 | `get_suggestions::execute` | web service | `classes/external/get_suggestions.php:54` |
-| `manager::store_new_schema` | method | `classes/schema/manager.php:265` |
+| `manager::store_new_schema` | method | `classes/schema/manager.php:278` |
 | `validator::validate` | method | `classes/schema/validator.php:53` |
 | `provisioner::provision` | method | `classes/schema/provisioner.php:81` |
 | `history_manager::save_version` | method | `classes/schema/history_manager.php:40` |
