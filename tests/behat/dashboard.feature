@@ -55,6 +55,21 @@ Feature: Schema dashboard
     And "[data-menu='status'] [data-menu-clear]" "css_element" should be visible
 
   @javascript
+  Scenario: A schema that failed the nightly validation is marked, filtered and explained
+    Given the following schemas exist:
+      | id            | name           | version |
+      | crm.sync      | CRM sync       | 1.0.0   |
+      | reports.daily | Daily reports  | 1.0.0   |
+    And the schema "crm.sync" failed its validation with "A function is missing"
+    And I reload the page
+    Then I should see "Validation failed" in the "crm.sync" "table_row"
+    When I click on "Validation" "button"
+    And I click on "With errors" "text" in the "[data-menu='validation']" "css_element"
+    Then I should not see "Daily reports"
+    When I click on "CRM sync" "link"
+    Then I should see "A function is missing" in the "[data-region='validation']" "css_element"
+
+  @javascript
   Scenario: Choose a schema and the actions on it appear
     Given I have uploaded a schema with id "test.service"
     And I reload the page

@@ -20,8 +20,8 @@ Analysis: [README](../../../analysis/use-cases/followServiceState/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `observer::webservice_service_updated` | observer | `classes/observer.php:35` |
-| `manager::adopt_service_state` | method | `classes/schema/manager.php:245` |
-| `manager::is_enabled` | method | `classes/schema/manager.php:232` |
+| `manager::adopt_service_state` | method | `classes/schema/manager.php:258` |
+| `manager::is_enabled` | method | `classes/schema/manager.php:245` |
 | `provisioner::set_enabled` | method | `classes/schema/provisioner.php:242` |
 
 ## Sequence

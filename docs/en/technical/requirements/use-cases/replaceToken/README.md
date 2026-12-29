@@ -34,7 +34,7 @@ interface: screens
 
 ## Context
 
-The page of a schema says whether it has a token, and its button makes one or replaces it. The value is shown once and cannot be read again in the plugin.
+The page of a schema says whether it has a token, and its button makes one or replaces it. The value is shown once and cannot be read again in the plugin. When the site sets a lifetime, the page also says the day the token expires.
 
 How it is done: [Make or replace a token](page:guides/administrators/replace-a-token).
 
@@ -44,7 +44,7 @@ How it is done: [Make or replace a token](page:guides/administrators/replace-a-t
 
 ## Postconditions
 
-- Success: the schema has a new permanent token, shown once; the one before no longer works.
+- Success: the schema has a new token, shown once; the one before no longer works.
 - Failure: a message says that the token could not be made.
 
 ## Main flow
@@ -52,7 +52,7 @@ How it is done: [Make or replace a token](page:guides/administrators/replace-a-t
 | Step | Actor | System |
 | --- | --- | --- |
 | 1 | Selects **Generate Token** or **Regenerate Token**. | Asks for confirmation. |
-| 2 | Confirms. | Deletes the token there was, makes a new one and shows it on the same page, with a button to copy it (RN-013). |
+| 2 | Confirms. | Deletes the token there was, makes a new one and shows it on the same page, with a button to copy it (RN-013). With a lifetime set, it expires that many days later (RN-022). Writes it to the log of the site (RN-021). |
 
 ## Alternative flows
 
@@ -66,6 +66,8 @@ How it is done: [Make or replace a token](page:guides/administrators/replace-a-t
 | ID | Rule |
 | --- | --- |
 | RN-013 | A token is shown once, to whoever made it. A new token invalidates the previous one at once. An import never makes one. |
+| RN-021 | What is done to a schema and to its token is written to the log of the site, once for each real change, with who did it, the ID of the schema and its version; never a token or an address. |
+| RN-022 | A token expires only when the site sets a lifetime, which applies to those made from then on. The check warns in its last 14 days and is critical once it has expired. |
 
 ## Specification
 

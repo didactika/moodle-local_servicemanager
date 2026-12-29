@@ -49,6 +49,15 @@ entity "local_servicemanager_logs" as logs {
   * timecreated : int
 }
 
+entity "local_servicemanager_results" as results {
+  * id : int <<PK>>
+  --
+  * schemaid : int <<FK, UK>>
+  * errors : text (JSON)
+  * warnings : text (JSON)
+  * timevalidated : int
+}
+
 entity "user (of Moodle)" as user {
   * id : int <<PK>>
 }
@@ -64,6 +73,7 @@ entity "external_tokens (of Moodle)" as tokens {
 
 schemas ||-right-o{ history : keeps
 schemas ||-left-o{ logs : is checked in
+schemas ||-up-o| results : was validated as
 schemas |o-down-o| user : userid
 schemas |o-down-o| role : roleid
 schemas |o-down-o| services : serviceid

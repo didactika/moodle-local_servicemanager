@@ -20,11 +20,12 @@ Design: [README](../../../design/use-cases/openSchemas/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `pages/dashboard.php` | page | `pages/dashboard.php:31` | yes |
-| `dashboard_page` | class | `classes/output/dashboard_page.php:45` | yes |
+| `dashboard_page` | class | `classes/output/dashboard_page.php:46` | yes |
 | `ws_status::describe` | method | `classes/output/ws_status.php:44` | yes |
-| `manager::service_states` | method | `classes/schema/manager.php:211` | yes |
+| `validation_store::worst` | method | `classes/schema/validation_store.php:135` | yes |
+| `manager::service_states` | method | `classes/schema/manager.php:224` | yes |
 | `get_schemas::execute` | web service | `classes/external/get_schemas.php:55` | yes |
-| `render` | AMD module | `amd/src/dashboard.js:228` | yes |
+| `render` | AMD module | `amd/src/dashboard.js:248` | yes |
 
 ## Tests
 
@@ -33,6 +34,7 @@ Design: [README](../../../design/use-cases/openSchemas/README.md)
 | The summary says how healthy the schemas are | main flow | `tests/behat/dashboard.feature:20` | passing |
 | Typing in the search leaves the schemas that match | main flow, RN-011 | `tests/behat/dashboard.feature:37` | passing |
 | The status is chosen in its menu | main flow, RN-011 | `tests/behat/dashboard.feature:48` | passing |
+| A schema that failed is marked, filtered and explained | main flow | `tests/behat/dashboard.feature:58` | passing |
 | The state shown is that of the service | RN-014 | `tests/service_state_test.php:62` | passing |
 | Every schema is read | main flow | `tests/manager_test.php:140` | passing |
 | An empty dashboard | A1 | `tests/behat/dashboard.feature:12` | passing |

@@ -73,6 +73,7 @@ How it is done: [Health checks](page:guides/health-checks).
 | RN-009 | Disabling a schema disables its service and suspends its user; nothing is deleted, and the schema is not checked while it is disabled. |
 | RN-014 | A schema is enabled or disabled as its service is in Moodle. |
 | RN-015 | With the level **Critical** the report is sent only when a schema is critical, with everything that was found; with **Warning**, when there is anything to say; with **All**, always. |
+| RN-022 | A token expires only when the site sets a lifetime, which applies to those made from then on. The check warns in its last 14 days and is critical once it has expired. |
 
 ## Specification
 

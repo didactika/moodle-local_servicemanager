@@ -28,6 +28,7 @@
     * hasschemas - Whether there is any schema
     * schemas - The schemas
     * statuses - The statuses a schema can have
+    * validations - What the last validation of a schema can have found, with how many schemas each
     * ws - State of the web services
     * total - Number of schemas
     * urls - Places the actions lead to
@@ -40,6 +41,7 @@
         "hasschemas": false,
         "schemas": [],
         "statuses": [{"key": "healthy", "label": "Healthy", "tone": "success", "count": 0, "share": 0}],
+        "validations": [{"key": "errors", "label": "With errors", "count": 0}],
         "truncated": false,
         "ws": {"tone": "success", "label": "Operational", "protocols": [], "canconfigure": false, "enabled": true},
         "total": 0,
@@ -138,6 +140,23 @@
                                 {{/statuses}}
                             </div>
                         </div>
+                        <div class="dropdown d-inline-flex" data-menu="validation">
+                            <button type="button" class="custom-select form-select" data-menu-toggle aria-haspopup="true" aria-expanded="false"
+                                aria-label="{{#str}}filter_validation, local_servicemanager{{/str}}"><span data-region="menu-label"
+                                data-label="{{#str}}filter_validation, local_servicemanager{{/str}}">{{#str}}filter_validation, local_servicemanager{{/str}}</span></button>
+                            <button type="button" class="btn btn-link p-0" data-menu-clear hidden
+                                title="{{#str}}filter_clear, local_servicemanager{{/str}}: {{#str}}filter_validation, local_servicemanager{{/str}}"
+                                aria-label="{{#str}}filter_clear, local_servicemanager{{/str}}: {{#str}}filter_validation, local_servicemanager{{/str}}">{{#pix}}e/cancel, core{{/pix}}</button>
+                            <div class="dropdown-menu show" role="group" aria-label="{{#str}}filter_validation, local_servicemanager{{/str}}" hidden>
+                                {{#validations}}
+                                    <label class="dropdown-item" for="lsm-validation-{{key}}">
+                                        <input type="checkbox" class="form-check-input" id="lsm-validation-{{key}}" value="{{key}}" data-label="{{label}}">
+                                        <span>{{label}}</span>
+                                        <span class="badge text-bg-secondary ms-auto" data-validation-count="{{key}}">{{count}}</span>
+                                    </label>
+                                {{/validations}}
+                            </div>
+                        </div>
                         {{> local_servicemanager/date_menu }}
                         <div class="dropdown" data-menu="filters" hidden>
                             <button type="button" class="custom-select form-select" data-menu-toggle aria-haspopup="true" aria-expanded="false"
@@ -174,7 +193,7 @@
                     </thead>
                     <tbody>
                         {{#schemas}}
-                            <tr data-region="schema-row" data-id="{{id}}" data-status="{{status}}" data-enabled="{{enabledvalue}}"
+                            <tr data-region="schema-row" data-id="{{id}}" data-status="{{status}}" data-enabled="{{enabledvalue}}" data-validation="{{validation}}"
                                 data-modified="{{modifiedat}}" data-text="{{name}} {{schemaid}} {{version}}"{{#hidden}} hidden{{/hidden}}>
                                 {{#canmanage}}
                                     <td class="align-middle" data-column="select">
@@ -192,7 +211,7 @@
                                     </span>
                                 </td>
                                 <td>{{version}}</td>
-                                <td><span class="badge rounded-pill text-bg-{{tone}}">{{statuslabel}}</span></td>
+                                <td><span class="badge rounded-pill text-bg-{{tone}}">{{statuslabel}}</span>{{#validation}} <span class="badge rounded-pill text-bg-{{validationtone}}">{{validationlabel}}</span>{{/validation}}</td>
                                 <td class="d-none d-md-table-cell"><small class="text-muted">{{modified}}</small></td>
                                 <td class="text-end text-nowrap" data-column="actions">
                                     <a class="btn btn-link btn-icon btn-sm text-primary" href="{{viewurl}}" title="{{#str}}action_view, local_servicemanager{{/str}}"

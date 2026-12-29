@@ -32,6 +32,8 @@ Each change is saved as the administration of Moodle saves it, and appears in th
 
 1. Open **Status** and tick one or more statuses. The number next to each one counts the schemas inside the search and the date.
 
+**Validation** narrows the list to the schemas whose last nightly validation found errors (**With errors**) or only warnings (**With warnings**); those schemas also carry the badge **Validation failed** or **Validation warnings** next to their status.
+
 **Last Modified** takes today, the last seven days, the current month, the last thirty days or two dates. What you ask for is kept in the address, so a link that you share shows the same list. The reload button at the end of the row removes the search and every filter. On a narrow screen the menus are gathered in **Filters**.
 
 ## The list

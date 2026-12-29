@@ -14,6 +14,7 @@ order: 20
 | **Notificar también a los administradores del sitio** | `notify_admins` | activado | Envía el informe también a los administradores. |
 | **Nivel de notificación** | `notification_level` | Advertencia | **Todos (incluido el estado correcto)** envía un informe tras cada ejecución. **Advertencia** lo envía cuando un esquema no está correcto. **Crítico** lo envía solo cuando al menos un esquema está en estado crítico, con todos los problemas encontrados. |
 | **Habilitar comprobación de estado** | `healthcheck_enabled` | activado | Desactivado, no se comprueba ningún esquema ni se envía informe. |
+| **Duración de los tokens** | `token_lifetime` | 0 | Días que dura un token; con 0 no caduca. Se aplica a los tokens que se creen o sustituyan a partir de entonces; los existentes conservan la caducidad que tienen. |
 | **Habilitar limpieza de registros** | `cleanup_enabled` | activado | Elimina los registros antiguos de comprobación. |
 | **Retención de registros (días)** | `cleanup_retention_days` | 30 | Cuánto se conserva un registro de comprobación. |
 | **Habilitar retención de versiones** | `version_retention_enabled` | activado | Elimina las versiones más antiguas de cada esquema. |
@@ -26,6 +27,6 @@ En **Administración del sitio > Servidor > Tareas programadas**. Las horas por 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
 | Comprobación de estado de los esquemas de servicio (`\local_servicemanager\task\health_check`) | Cada día a las 07:00 | [Comprueba cada esquema habilitado](page:guides/health-checks) y envía el informe. |
-| Validación programada de esquemas (`\local_servicemanager\task\scheduled_validation_task`) | Cada día a las 03:00 | Escribe lo que encuentra en el registro de la tarea. |
+| Validación programada de esquemas (`\local_servicemanager\task\scheduled_validation_task`) | Cada día a las 03:00 | Guarda el último resultado de cada esquema, que muestran el [panel](page:guides/dashboard) y la [página del esquema](page:guides/schema-page), y lo escribe en el registro de la tarea. Un fallo nuevo o distinto se envía a las direcciones de **Correos de notificación** y, salvo que se desactive, a los administradores del sitio, con cualquier nivel de notificación. |
 | Limpiar versiones antiguas de esquemas (`\local_servicemanager\task\version_cleanup_task`) | Cada día a las 02:00 | Aplica la retención de versiones. |
 | Limpieza de registros de esquemas de servicio (`\local_servicemanager\task\cleanup_logs`) | Una vez al día, en un minuto al azar a partir de las 02:00 | Aplica la retención de los registros de comprobación. |

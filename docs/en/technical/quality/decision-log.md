@@ -21,6 +21,8 @@ sourceOfTruth: code
 | DEC-008 | 2026-10-16 | Changing schemas is only for site administrators by default. | A schema creates a role with any capability, and the form looks up the people of the site. |
 | DEC-009 | 2026-11-23 | The web services are turned on and off as the administration of Moodle does it. | The change is in the log of the configuration. |
 | DEC-010 | 2026-12-28 | Whoever is removed from the additional users loses the authorisation; whoever was authorised by hand keeps it. | The schema rules over what it gave, not over what a person decided in Moodle. |
+| DEC-011 | 2026-12-29 | The result of the nightly validation has a table of its own, one row for each schema. | The log of checks is the history of the health, which is paged, counted and deleted after 30 days. |
+| DEC-012 | 2026-12-29 | Tokens expire only when the site sets a lifetime, and those already made keep theirs. | A consumer that works today does not stop by upgrading. |
 
 ## Discarded
 

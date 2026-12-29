@@ -10,7 +10,7 @@ state "validateSchemas" as validateSchemas {
   state result <<choice>>
   state "Errores contados" as ErrorsCounted
   state "Avisos enumerados" as WarningsListed
-  state "Resultado en el registro" as ResultLogged
+  state "Resultado guardado" as ResultLogged
   [*] -down[bold]-> ValidatingSchema : Sistema: se ejecuta la tarea
   ValidatingSchema -down[bold]-> result
   result -left[dashed]-> ErrorsCounted : error: [errores] A1
@@ -18,7 +18,8 @@ state "validateSchemas" as validateSchemas {
   result -right[dashed]-> WarningsListed : [advertencias] A2
   ErrorsCounted -down[dashed]-> ResultLogged : sigue A1
   WarningsListed -down[dashed]-> ResultLogged : sigue A2
-  ResultLogged -down[bold]-> [*]
+  ResultLogged -down[bold]-> [*] : envía los fallos nuevos
+  ResultLogged -right[dashed]-> [*] : [nada nuevo que enviar] A3
 }
 
 @enduml

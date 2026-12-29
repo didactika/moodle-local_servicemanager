@@ -13,12 +13,14 @@ Pulse el nombre de un esquema, o **Ver**, en el [panel](page:guides/dashboard).
 3. **Funciones**: lo que puede llamar el servicio, con **Lectura** o **Escritura** y **Crítica** para las requeridas. Una función que este Moodle no tiene queda señalada.
 4. **Recursos creados**: el usuario de servicio, el rol y el servicio externo, cada uno con un enlace a su página en Moodle.
 5. La comprobación de estado: el último resultado y **Ver todas las comprobaciones de estado**.
-6. **Acceso y requisitos**: el token, el acceso a archivos, los plugins requeridos y las capacidades adicionales.
+6. **Acceso y requisitos**: el token, con la fecha en que caduca si la tiene, el acceso a archivos, los plugins requeridos y las capacidades adicionales.
 7. **Rol**: dónde se puede asignar, qué se le impide o prohíbe y qué roles puede asignar, anular, adoptar y ver. Aparece cuando el esquema dice algo del rol.
 
 En **Acceso a archivos**, una etiqueta gris significa que el servicio **no** puede hacer lo que nombra, y una verde que sí. Pase el puntero por encima para leerlo.
 
 Una lista larga de etiquetas muestra las primeras y un botón `+N` que las abre todas.
+
+Cuando la validación nocturna ha revisado el esquema, una sección **Validación** dice cuándo y enumera sus **Errores** y **Advertencias**, o **Sin errores ni advertencias**. Al guardar una definición que supera la validación, la sección desaparece.
 
 ## Las capacidades de una función
 

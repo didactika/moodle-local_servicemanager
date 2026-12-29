@@ -259,6 +259,20 @@ YAML;
     }
 
     /**
+     * Keep a validation result of a schema, as the nightly task does.
+     *
+     * @Given the schema :schemaid failed its validation with :error
+     * @param string $schemaid Id of the schema.
+     * @param string $error The error found.
+     */
+    public function the_schema_failed_its_validation($schemaid, $error) {
+        global $DB;
+
+        $id = $DB->get_field('local_servicemanager_schemas', 'id', ['schema_id' => $schemaid], MUST_EXIST);
+        (new \local_servicemanager\schema\validation_store())->record((int) $id, [$error], []);
+    }
+
+    /**
      * Open the health checks of a schema.
      *
      * @Given I am on the health checks page of the schema :schemaid

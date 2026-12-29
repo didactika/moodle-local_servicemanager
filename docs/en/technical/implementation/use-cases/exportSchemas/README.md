@@ -21,7 +21,7 @@ Design: [README](../../../design/use-cases/exportSchemas/README.md)
 | --- | --- | --- | --- |
 | `pages/export.php` | page | `pages/export.php:57` | yes |
 | `pages/bulk_action.php` | page | `pages/bulk_action.php:90` | yes |
-| `manager::get_all_schemas` | method | `classes/schema/manager.php:156` | yes |
+| `manager::get_all_schemas` | method | `classes/schema/manager.php:158` | yes |
 
 ## Tests
 

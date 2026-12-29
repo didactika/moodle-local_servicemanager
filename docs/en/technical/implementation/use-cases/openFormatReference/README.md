@@ -27,6 +27,6 @@ Design: [README](../../../design/use-cases/openFormatReference/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| The reference opens from the documentation menu | main flow | `tests/behat/dashboard.feature:72` | passing |
+| The reference opens from the documentation menu | main flow | `tests/behat/dashboard.feature:87` | passing |
 | The sample schema is valid | main flow | `tests/yaml_parser_test.php:145` | passing |
 | No automated test | A1 |  | not run |

@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/changeWebServicesStatus/README.m
 | `pages/web_services.php` | página | `pages/web_services.php:33` |
 | `web_services::apply` | método | `classes/local/web_services.php:38` |
 | `ws_status::describe` | método | `classes/output/ws_status.php:44` |
-| `sendWebServices` | módulo AMD | `amd/src/dashboard.js:85` |
+| `sendWebServices` | módulo AMD | `amd/src/dashboard.js:88` |
 
 ## Secuencia
 

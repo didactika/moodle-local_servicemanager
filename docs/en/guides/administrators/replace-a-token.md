@@ -14,4 +14,6 @@ Open the [page of the schema](page:guides/schema-page). **Access and requirement
 
 1. Confirm. The new token appears on the same page, with a button to copy it.
 
+When **Token lifetime** is set in the [settings](page:reference/settings), the new token expires after those days, and the page shows the date. Replacing it counts them again. Moodle deletes an expired token the first time it is used.
+
 The token is shown **once**. A new token stops the old one at once, so give it to the consumer right away. Send it by a safe channel and do not write it in a ticket, a chat or a repository.

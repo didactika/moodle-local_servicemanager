@@ -20,9 +20,11 @@ Análisis: [README](../../../analysis/use-cases/openSchema/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `pages/view.php` | página | `pages/view.php:43` |
-| `schema_page::for_schema` | método | `classes/output/schema_page.php:71` |
+| `schema_page::for_schema` | método | `classes/output/schema_page.php:73` |
 | `health_page::summary` | método | `classes/output/health_page.php:155` |
-| `manager::is_enabled` | método | `classes/schema/manager.php:232` |
+| `validation_store::describe` | método | `classes/schema/validation_store.php:104` |
+| `token_manager::describe_expiry` | método | `classes/automation/token_manager.php:113` |
+| `manager::is_enabled` | método | `classes/schema/manager.php:245` |
 | `get_schema::execute` | servicio web | `classes/external/get_schema.php:57` |
 | `showCapabilities` | módulo AMD | `amd/src/schema.js:39` |
 
@@ -41,5 +43,5 @@ Análisis: [README](../../../analysis/use-cases/openSchema/README.md)
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_servicemanager_schemas`, `local_servicemanager_logs` | lectura |
+| `local_servicemanager_schemas`, `local_servicemanager_logs`, `local_servicemanager_results` | lectura |
 | `user`, `role`, `external_services`, `external_functions` | lectura |

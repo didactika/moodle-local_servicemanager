@@ -116,6 +116,10 @@ class status_summary {
             return get_string('health_msg_token_expired', 'local_servicemanager');
         }
 
+        if (isset($details['token']['expiresin'])) {
+            return get_string('health_msg_token_expiring', 'local_servicemanager', format_time($details['token']['expiresin']));
+        }
+
         return null;
     }
 

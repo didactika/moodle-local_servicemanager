@@ -20,11 +20,12 @@ Análisis: [README](../../../analysis/use-cases/openSchemas/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `pages/dashboard.php` | página | `pages/dashboard.php:31` |
-| `dashboard_page` | clase | `classes/output/dashboard_page.php:45` |
+| `dashboard_page` | clase | `classes/output/dashboard_page.php:46` |
 | `ws_status::describe` | método | `classes/output/ws_status.php:44` |
-| `manager::service_states` | método | `classes/schema/manager.php:211` |
+| `validation_store::worst` | método | `classes/schema/validation_store.php:135` |
+| `manager::service_states` | método | `classes/schema/manager.php:224` |
 | `get_schemas::execute` | servicio web | `classes/external/get_schemas.php:55` |
-| `render` | módulo AMD | `amd/src/dashboard.js:228` |
+| `render` | módulo AMD | `amd/src/dashboard.js:248` |
 
 ## Secuencia
 
@@ -41,5 +42,5 @@ Análisis: [README](../../../analysis/use-cases/openSchemas/README.md)
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_servicemanager_schemas`, `external_services` | lectura |
+| `local_servicemanager_schemas`, `external_services`, `local_servicemanager_results` | lectura |
 | ajustes `enablewebservices` y `webserviceprotocols` | lectura |

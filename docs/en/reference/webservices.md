@@ -25,6 +25,6 @@ The pages of the plugin call these functions themselves. They are not part of th
 | `local_servicemanager_get_version` | The YAML of one past version of a schema. | `local/servicemanager:view` or `local/servicemanager:manage` |
 | `local_servicemanager_set_enabled` | Enables or disables a schema. | `local/servicemanager:manage` |
 | `local_servicemanager_rollback_schema` | Brings a schema back to a version. | `local/servicemanager:manage` |
-| `local_servicemanager_regenerate_token` | Makes the token of a schema, or a new one. | `local/servicemanager:manage` |
+| `local_servicemanager_regenerate_token` | Makes the token of a schema, or a new one. Answers `id`, `token`, `validuntil` (0 when it does not expire) and `expires` (the date as the page says it, empty when it does not). | `local/servicemanager:manage` |
 | `local_servicemanager_get_suggestions` | The suggestions of the fields of the guided form. | `local/servicemanager:manage` |
 | `local_servicemanager_set_web_services` | Turns the web services of the site, or a protocol, on or off. | `moodle/site:config` |

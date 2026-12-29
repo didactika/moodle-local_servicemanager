@@ -9,8 +9,8 @@ Once a day, at 07:00 unless you change the scheduled task, the plugin checks eve
 | Status | When |
 |---|---|
 | **Healthy** | Everything is there and works. |
-| **Warning** | An optional function is missing, the service user is suspended, the external service is disabled or the token has expired. |
-| **Critical** | A required function is missing, or the service user, the service or the token has been deleted. |
+| **Warning** | An optional function is missing, the service user is suspended, the external service is disabled or the token expires within 14 days. |
+| **Critical** | A required function is missing, the token has expired, or the service user, the service or the token has been deleted. |
 
 A schema without a token is not a problem. A disabled schema is not checked and keeps its last status. The task also follows a service that was enabled or disabled from the administration of Moodle: the schema takes the same state.
 

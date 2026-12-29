@@ -34,7 +34,7 @@ interface: screens
 
 ## Context
 
-The page shows the information of the schema, its functions with the capabilities each one needs, what it created with a link to Moodle, its access, its role and its latest check. An integration reads one schema, YAML included, with `local_servicemanager_get_schema`.
+The page shows the information of the schema, its functions with the capabilities each one needs, what it created with a link to Moodle, its access, its role its latest check and, when the nightly validation found something, its messages; next to the token, the day it expires. An integration reads one schema, YAML included, with `local_servicemanager_get_schema`.
 
 How it is done: [The page of a schema](page:guides/schema-page).
 

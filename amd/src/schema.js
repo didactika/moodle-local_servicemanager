@@ -147,7 +147,12 @@ export const init = () => {
         enabled: root.dataset.enabled !== '1',
     }).then(toggled));
 
-    const showToken = (token) => {
+    const showToken = ({token, expires}) => {
+        const expiry = root.querySelector('[data-region="token-expiry"]');
+        expiry.textContent = expires;
+        expiry.hidden = expires === '';
+        expiry.classList.remove('text-danger');
+        expiry.classList.add('text-muted');
         const holder = root.querySelector('[data-region="fresh-token"]');
         root.querySelector('#lsm-fresh-token-value').textContent = token;
         holder.hidden = false;
@@ -159,7 +164,7 @@ export const init = () => {
         }).catch(() => null);
         const badge = root.querySelector('[data-region="token-badge"]');
         if (badge) {
-            badge.classList.remove('text-bg-secondary');
+            badge.classList.remove('text-bg-secondary', 'text-bg-danger');
             badge.classList.add('text-bg-success');
             text('token_active').then((label) => {
                 badge.textContent = label;
@@ -170,7 +175,7 @@ export const init = () => {
 
     const makeToken = () => run(() => call('local_servicemanager_regenerate_token', {id: Number(root.dataset.id)})
         .then((result) => {
-            showToken(result.token);
+            showToken(result);
             return text('token_regenerated');
         }));
 

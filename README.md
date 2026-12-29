@@ -123,6 +123,7 @@ The plugin has a section of its own, **Site administration → Server → Web Se
 | `notify_admins` | on | Also send the report to the site administrators. |
 | `notification_level` | Warning | When the report is mailed: with *All* after every run, with *Warning* when a schema is not healthy, and with *Critical* only when a schema is critical. |
 | `healthcheck_enabled` | on | Run the daily health check. With it off, no schema is checked and no report is mailed. |
+| `token_lifetime` | 0 | Days a token lasts, 0 being no expiry. It applies to the tokens created or replaced from then on. The page of a schema shows the expiry, and the health check warns 14 days before and is critical once the token has expired. |
 | `cleanup_enabled` | on | Delete old health logs. |
 | `cleanup_retention_days` | 30 | Days a health log is kept. |
 | `version_retention_enabled` | on | Delete the oldest versions of a schema. |
@@ -145,9 +146,13 @@ Whoever can manage can also look: every page and function that asks to view acce
 | Task | Default schedule | Does |
 |---|---|---|
 | `health_check` | Daily at 07:00 | Checks the functions, user, service and token of every enabled schema, keeps the result and mails the report. It also takes the state of a web service that was changed in Moodle without an event, such as from a script. |
-| `scheduled_validation_task` | Daily at 03:00 | Validates every schema against this Moodle and writes the result to the log of the task. |
+| `scheduled_validation_task` | Daily at 03:00 | Validates every schema against this Moodle and keeps the result, which the dashboard and the page of a schema show. A failure that is new or different is mailed to the recipients of the health reports. |
 | `version_cleanup_task` | Daily at 02:00 | Keeps the newest versions of each schema, as the version retention settings say. |
 | `cleanup_logs` | Every minute | Deletes health logs older than the retention days, when log cleanup is on. |
+
+### Log
+
+Moodle's log records when a schema is created, updated, enabled, disabled, restored to an earlier version or deleted, and when a token is created or replaced, with who did it and the schema id and version. It never records a token nor an address.
 
 ## Web service API
 

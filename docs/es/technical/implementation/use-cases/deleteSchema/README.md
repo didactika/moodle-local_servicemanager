@@ -34,5 +34,6 @@ Diseño: [README](../../../design/use-cases/deleteSchema/README.md)
 | Se elimina el rol | flujo principal | `tests/role_manager_test.php:169` | pasa |
 | Se elimina el usuario | flujo principal | `tests/user_manager_test.php:118` | pasa |
 | Se elimina el servicio | flujo principal | `tests/service_manager_test.php:131` | pasa |
-| Eliminar los esquemas elegidos pregunta antes | A1, A2 | `tests/behat/dashboard.feature:80` | pasa |
+| Eliminar los esquemas elegidos pregunta antes | A1, A2 | `tests/behat/dashboard.feature:95` | pasa |
 | Se rechaza eliminar un esquema que no existe | A3 | `tests/external_crud_test.php:88` | pasa |
+| Cada cambio real se registra una vez | RN-021 | `tests/events_test.php:69` | pasa |

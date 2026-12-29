@@ -23,8 +23,8 @@ Diseño: [README](../../../design/use-cases/editSchema/README.md)
 | `pages/edit.php` | página | `pages/edit.php:33` | sí |
 | `guided_schema_form::values_from_yaml` | formulario | `classes/form/guided_schema_form.php:287` | sí |
 | `update_schema::execute` | servicio web | `classes/external/update_schema.php:58` | sí |
-| `manager::says_the_same` | método | `classes/schema/manager.php:402` | sí |
-| `manager::apply_update` | método | `classes/schema/manager.php:310` | sí |
+| `manager::says_the_same` | método | `classes/schema/manager.php:428` | sí |
+| `manager::apply_update` | método | `classes/schema/manager.php:329` | sí |
 | `version_resolver::resolve` | método | `classes/schema/version_resolver.php:94` | sí |
 | `provisioner::reconcile` | método | `classes/schema/provisioner.php:140` | sí |
 | `provisioner::deauthorize_removed_users` | método | `classes/schema/provisioner.php:179` | sí |

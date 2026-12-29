@@ -25,6 +25,6 @@ Las propias páginas del plugin llaman a estas funciones. No forman parte del se
 | `local_servicemanager_get_version` | El YAML de una versión anterior de un esquema. | `local/servicemanager:view` o `local/servicemanager:manage` |
 | `local_servicemanager_set_enabled` | Habilita o deshabilita un esquema. | `local/servicemanager:manage` |
 | `local_servicemanager_rollback_schema` | Vuelve un esquema a una versión. | `local/servicemanager:manage` |
-| `local_servicemanager_regenerate_token` | Crea el token de un esquema, o uno nuevo. | `local/servicemanager:manage` |
+| `local_servicemanager_regenerate_token` | Crea el token de un esquema, o uno nuevo. Responde `id`, `token`, `validuntil` (0 si no caduca) y `expires` (la fecha tal como la dice la página, vacía si no caduca). | `local/servicemanager:manage` |
 | `local_servicemanager_get_suggestions` | Las sugerencias de los campos del formulario guiado. | `local/servicemanager:manage` |
 | `local_servicemanager_set_web_services` | Habilita o deshabilita los servicios web del sitio, o un protocolo. | `moodle/site:config` |

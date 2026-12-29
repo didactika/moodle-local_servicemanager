@@ -32,6 +32,8 @@ Cada cambio se guarda como lo guarda la administración de Moodle y aparece en e
 
 1. Abra **Estado** y marque uno o varios. El número junto a cada uno cuenta los esquemas dentro de la búsqueda y la fecha.
 
+**Validación** reduce la lista a los esquemas cuya última validación nocturna encontró errores (**Con errores**) o solo advertencias (**Con advertencias**); esos esquemas llevan además la etiqueta **Validación con errores** o **Validación con advertencias** junto a su estado.
+
 **Última modificación** admite hoy, los últimos siete días, el mes actual, los últimos treinta días o dos fechas. Lo que pide queda en la dirección, así que un enlace compartido muestra la misma lista. El botón de recargar del final de la fila quita la búsqueda y todos los filtros. En una pantalla estrecha los menús se agrupan en **Filtros**.
 
 ## La lista

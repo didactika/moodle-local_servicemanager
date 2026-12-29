@@ -21,6 +21,8 @@ sourceOfTruth: code
 | DEC-008 | 2026-10-16 | Cambiar esquemas es solo para los administradores del sitio de forma predeterminada. | Un esquema crea un rol con cualquier capacidad, y el formulario busca a las personas del sitio. |
 | DEC-009 | 2026-11-23 | Los servicios web se activan y se desactivan como lo hace la administración de Moodle. | El cambio queda en el registro de la configuración. |
 | DEC-010 | 2026-12-28 | Quien se quita de los usuarios adicionales pierde la autorización; quien se autorizó a mano la conserva. | El esquema manda sobre lo que dio, no sobre lo que una persona decidió en Moodle. |
+| DEC-011 | 2026-12-29 | El resultado de la validación nocturna tiene su propia tabla, una fila por esquema. | El registro de comprobaciones es el historial del estado, que se pagina, se cuenta y se borra a los 30 días. |
+| DEC-012 | 2026-12-29 | Los tokens caducan solo cuando el sitio fija una duración, y los ya creados conservan la suya. | Un consumidor que hoy funciona no deja de hacerlo al actualizar. |
 
 ## Descartadas
 

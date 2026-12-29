@@ -26,15 +26,15 @@ interface: api
 | --- | --- |
 | Actor | Sistema |
 | Paquete | Estado |
-| Objetivo | Dejar en el registro de la tarea qué esquemas ya no se aceptarían en este sitio. |
+| Objetivo | Encontrar qué esquemas ya no se aceptarían en este sitio y avisar a quien es responsable. |
 | Tipo | Secundario, esencial |
 | Nivel | Subfunción |
 | Requisito | RF-013 |
-| Entidades del dominio | Schema, WebServiceFunction |
+| Entidades del dominio | Schema, WebServiceFunction, SiteSettings |
 
 ## Contexto
 
-Una tarea programada se ejecuta cada día a las 03:00 y pasa todos los esquemas guardados, también los desactivados, por las comprobaciones de uno nuevo. Su resultado solo está en el registro de la tarea: no cambia ningún estado ni avisa a nadie.
+Una tarea programada se ejecuta cada día a las 03:00 y pasa todos los esquemas guardados, también los desactivados, por las comprobaciones de uno nuevo. Guarda el último resultado de cada uno, que muestran el panel y la página del esquema, y envía un aviso cuando un esquema falla por primera vez o de una forma distinta. No cambia ningún estado.
 
 ## Precondiciones
 
@@ -42,7 +42,7 @@ Una tarea programada se ejecuta cada día a las 03:00 y pasa todos los esquemas 
 
 ## Postcondiciones
 
-- Éxito: el registro de la tarea tiene una línea por esquema: válido, con advertencias o con errores.
+- Éxito: el registro de la tarea tiene una línea por esquema: válido, con advertencias o con errores, y su resultado queda guardado.
 - Fallo: un esquema con errores se cuenta y la tarea sigue.
 
 ## Flujo principal
@@ -50,7 +50,8 @@ Una tarea programada se ejecuta cada día a las 03:00 y pasa todos los esquemas 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
 | 1 | Inicia la tarea a su hora. | Lee todos los esquemas y comprueba su YAML (RN-001, RN-002). |
-| 2 |  | Escribe el resultado de cada uno y cuántos tienen errores. |
+| 2 |  | Escribe el resultado de cada uno y cuántos tienen errores, y lo guarda (RN-023). |
+| 3 |  | Envía los fallos nuevos o distintos a quien recibe los informes del plugin (RN-023). |
 
 ## Flujos alternativos
 
@@ -58,6 +59,7 @@ Una tarea programada se ejecuta cada día a las 03:00 y pasa todos los esquemas 
 | --- | --- | --- | --- | --- |
 | A1 | 1 | Un esquema tiene errores. | Los enumera y lo cuenta. | Paso 2 |
 | A2 | 1 | Un esquema solo tiene advertencias. | Las enumera; no cuenta como error. | Paso 2 |
+| A3 | 3 | Ningún fallo es nuevo, o no hay quien lo reciba. | No envía nada. | Fin |
 
 ## Reglas de negocio
 
@@ -65,6 +67,7 @@ Una tarea programada se ejecuta cada día a las 03:00 y pasa todos los esquemas 
 | --- | --- |
 | RN-001 | El ID y el nombre de un esquema son únicos, porque de ellos salen los nombres de su usuario, su rol y su servicio. |
 | RN-002 | Una función crítica que el sitio no tiene, una función repetida y un rol que no existe son errores: el esquema no se guarda. Una función opcional, un plugin, una capacidad o un usuario adicional que no se encuentra solo avisa. |
+| RN-023 | La validación nocturna guarda el último resultado de cada esquema y envía un aviso cuando sus errores son nuevos o distintos, no mientras sigan igual. Guardar o eliminar el esquema borra el resultado. |
 
 ## Especificación
 

@@ -20,11 +20,12 @@ Diseño: [README](../../../design/use-cases/openSchemas/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `pages/dashboard.php` | página | `pages/dashboard.php:31` | sí |
-| `dashboard_page` | clase | `classes/output/dashboard_page.php:45` | sí |
+| `dashboard_page` | clase | `classes/output/dashboard_page.php:46` | sí |
 | `ws_status::describe` | método | `classes/output/ws_status.php:44` | sí |
-| `manager::service_states` | método | `classes/schema/manager.php:211` | sí |
+| `validation_store::worst` | método | `classes/schema/validation_store.php:135` | sí |
+| `manager::service_states` | método | `classes/schema/manager.php:224` | sí |
 | `get_schemas::execute` | servicio web | `classes/external/get_schemas.php:55` | sí |
-| `render` | módulo AMD | `amd/src/dashboard.js:228` | sí |
+| `render` | módulo AMD | `amd/src/dashboard.js:248` | sí |
 
 ## Pruebas
 
@@ -33,6 +34,7 @@ Diseño: [README](../../../design/use-cases/openSchemas/README.md)
 | El resumen indica el estado de los esquemas | flujo principal | `tests/behat/dashboard.feature:20` | pasa |
 | Escribir en la búsqueda deja los esquemas que coinciden | flujo principal, RN-011 | `tests/behat/dashboard.feature:37` | pasa |
 | El estado se elige en su menú | flujo principal, RN-011 | `tests/behat/dashboard.feature:48` | pasa |
+| Un esquema que falló se marca, se filtra y se explica | flujo principal | `tests/behat/dashboard.feature:58` | pasa |
 | El estado mostrado es el del servicio | RN-014 | `tests/service_state_test.php:62` | pasa |
 | Se leen todos los esquemas | flujo principal | `tests/manager_test.php:140` | pasa |
 | Un panel vacío | A1 | `tests/behat/dashboard.feature:12` | pasa |
