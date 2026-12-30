@@ -50,21 +50,18 @@ const stateQuery = /* @__PURE__ */ __name((state, perpage) => {
   const text = params.toString();
   return text ? "?" + text : "";
 }, "stateQuery");
-const dayTime = /* @__PURE__ */ __name((day, end) => {
-  if (!day) {
-    return null;
-  }
-  const start = (/* @__PURE__ */ new Date(day + "T00:00:00")).getTime() / 1e3;
-  return Number.isNaN(start) ? null : start + (end ? 86399 : 0);
-}, "dayTime");
-const matches = /* @__PURE__ */ __name((row, state) => {
+const boundDay = /* @__PURE__ */ __name((day) => /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) ? day : "", "boundDay");
+const matches = /* @__PURE__ */ __name((row, state, dayOf) => {
   if (state.status && !state.status.split(",").includes(row.status ?? "")) {
     return false;
   }
-  const from = dayTime(state.from, false);
-  const to = dayTime(state.to, true);
-  if (from !== null && row.at < from || to !== null && row.at > to) {
-    return false;
+  const from = boundDay(state.from);
+  const to = boundDay(state.to);
+  if (from || to) {
+    const day = dayOf(new Date(row.at * 1e3));
+    if (from && day < from || to && day > to) {
+      return false;
+    }
   }
   const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) {

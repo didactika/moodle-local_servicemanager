@@ -15,7 +15,7 @@
 import {useId, useLayoutEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {Icon, Menu} from './ui';
-import {datePresets} from './dates';
+import {datePresets, todayIn} from './dates';
 import type {Text} from '../types';
 
 /** A status that a list can be narrowed to, with its rows (-1 while they are not known). */
@@ -83,19 +83,20 @@ export const orderedDays = (from: string, to: string, changed: 'from' | 'to'): [
 /**
  * A date: a period among the usual ones, or the two days that bound it.
  *
- * @param props The period chosen and what to do when it changes.
+ * @param props The period chosen, the time zone of the person and what to do when the period changes.
  * @returns The menu.
  */
-export function DateMenu({label, from, to, text, onChange}: {
+export function DateMenu({label, from, to, timezone, text, onChange}: {
     label: string;
     from: string;
     to: string;
+    timezone: string;
     text: Text;
     onChange: (from: string, to: string) => void;
 }) {
     const fromId = useId();
     const toId = useId();
-    const presets = datePresets(new Date());
+    const presets = datePresets(todayIn(timezone));
     const preset = presets.find((item) => item.from === from && item.to === to);
     let button = label;
     if (preset) {

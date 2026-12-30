@@ -21,6 +21,7 @@ import Icon from './components/common/Icon';
 import PageHeader from './components/common/PageHeader';
 import {Empty, Pager as DsPager, SearchBox as DsSearch, TableBox} from './ds/ui';
 import {DateMenu, FilterGroup} from './ds/Filters';
+import {dayFormatter} from './ds/dates';
 import CompareBar from './components/history/CompareBar';
 import VersionList from './components/history/VersionList';
 import {createText} from './engine/text';
@@ -46,7 +47,10 @@ const History = (props: HistoryProps) => {
     const [chosen, setChosen] = useState<ReadonlySet<number>>(new Set());
     const [tooMany, setTooMany] = useState(false);
 
-    const found = useMemo(() => rows.filter((row) => matches(findable(row), list.state)), [rows, list.state.query, list.state.from, list.state.to]);
+    const found = useMemo(() => {
+        const dayOf = dayFormatter(props.timezone);
+        return rows.filter((row) => matches(findable(row), list.state, dayOf));
+    }, [rows, list.state.query, list.state.from, list.state.to]);
     const page = paginate(found, list.state.page, list.state.perpage);
     const asking = list.state.query !== '' || list.state.from !== '' || list.state.to !== '';
     // The button that clears the search and every filter: at the end of the row, or at the end of the group of filters.
@@ -105,7 +109,8 @@ const History = (props: HistoryProps) => {
                             <div className="d-flex align-items-center gap-2 flex-grow-1">
                                 <DsSearch value={list.state.query} onChange={(query) => list.set({query})} label={text('filter_version')} text={text} />
                                 <FilterGroup count={list.state.from || list.state.to ? 1 : 0} text={text} reset={resetButton}>
-                                    <DateMenu label={text('history_date')} from={list.state.from} to={list.state.to} text={text}
+                                    <DateMenu label={text('history_date')} from={list.state.from} to={list.state.to}
+                                        timezone={props.timezone} text={text}
                                         onChange={(from, to) => list.set({from, to})} />
                                 </FilterGroup>
                             </div>
