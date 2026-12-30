@@ -24,7 +24,7 @@ Diseño: [README](../../../design/use-cases/createSchema/README.md)
 | `create_schema_form::validation` | formulario | `classes/form/create_schema_form.php:67` | sí |
 | `create_schema::execute` | servicio web | `classes/external/create_schema.php:62` | sí |
 | `get_suggestions::execute` | servicio web | `classes/external/get_suggestions.php:58` | sí |
-| `manager::store_new_schema` | método | `classes/schema/manager.php:265` | sí |
+| `manager::store_new_schema` | método | `classes/schema/manager.php:278` | sí |
 | `validator::validate` | método | `classes/schema/validator.php:53` | sí |
 | `provisioner::provision` | método | `classes/schema/provisioner.php:81` | sí |
 | `history_manager::save_version` | método | `classes/schema/history_manager.php:40` | sí |

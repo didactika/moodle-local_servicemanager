@@ -44,11 +44,11 @@ sourceOfTruth: code
 | Check of a schema | class | `classes/health/inspector.php:40` | yes |
 | Report by mail | class | `classes/notification/manager.php:28` | yes |
 | Suggestions of the form | class | `classes/schema/suggester.php:29` | yes |
-| Personal data | class | `classes/privacy/provider.php:45` | yes |
+| Personal data | class | `classes/privacy/provider.php:50` | yes |
 | `local_servicemanager_schemas` | table | `db/install.xml:4` | yes |
 | `local_servicemanager_logs` | table | `db/install.xml:32` | yes |
-| `local_servicemanager_history` | table | `db/install.xml:49` | yes |
-| Dashboard, in the browser | module | `amd/src/dashboard.js:156` | yes |
+| `local_servicemanager_history` | table | `db/install.xml:62` | yes |
+| Dashboard, in the browser | module | `amd/src/dashboard.js:159` | yes |
 | Page of a schema, in the browser | module | `amd/src/schema.js:58` | yes |
 | History, in the browser | module | `amd/src/history.js:64` | yes |
 | Comparison, in the browser | module | `amd/src/compare.js:37` | yes |

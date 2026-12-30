@@ -12,6 +12,7 @@ A -> task : 03:00
 task -> db : todos los esquemas
 loop cada esquema
   task -> validator : validate_content(yaml, id)
+  task -> db : record(errors, warnings)
   alt válido
     task --> A : OK
   else A1 errores
@@ -19,6 +20,12 @@ loop cada esquema
   else A2 solo advertencias
     task --> A : WARNING
   end
+end
+
+alt fallos nuevos o distintos
+  task --> A : aviso
+else A3 nada nuevo, o no hay quien lo reciba
+    task --> A : no envía nada
 end
 
 @enduml

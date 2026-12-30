@@ -12,8 +12,8 @@ sourceOfTruth: code
 Web Service Manager es un plugin local de Moodle con tres capas:
 
 - **Puntos de entrada**: las páginas de `pages/`, once funciones de servicio web, tres formularios, cuatro tareas programadas, un observador de eventos, y los módulos AMD y las plantillas Mustache de las páginas.
-- **Servicios**: `schema\manager` cambia los esquemas y pide a `schema\provisioner` su usuario, su rol, su servicio y su token; `schema\history_manager` guarda sus versiones; `automation\*` tiene una clase para cada recurso de Moodle; `health\inspector` los comprueba y `notification\manager` envía el informe.
-- **Persistencia**: tres tablas, `local_servicemanager_schemas`, `local_servicemanager_history` y `local_servicemanager_logs`, una caché de sesión para los tokens nuevos, y los usuarios, los roles, los servicios externos y los tokens de Moodle.
+- **Servicios**: `schema\manager` cambia los esquemas y pide a `schema\provisioner` su usuario, su rol, su servicio y su token; `schema\history_manager` guarda sus versiones; `automation\*` tiene una clase para cada recurso de Moodle; `schema\validation_store` guarda el resultado nocturno; `schema\additional_users_eraser` quita direcciones de una definición; `event\*` son lo que se escribe en el registro del sitio; `health\inspector` los comprueba y `notification\manager` envía el informe.
+- **Persistencia**: cuatro tablas, `local_servicemanager_schemas`, `local_servicemanager_history` `local_servicemanager_logs` y `local_servicemanager_results`, una caché de sesión para los tokens nuevos, y los usuarios, los roles, los servicios externos y los tokens de Moodle.
 
 Tres decisiones dan forma al diseño: cada esquema tiene recursos propios (DEC-001), la versión sube sola (DEC-005) y un esquema está activado o desactivado como lo está su servicio en Moodle (DEC-007). Sus razones están en el [registro de decisiones](../quality/decision-log.md).
 

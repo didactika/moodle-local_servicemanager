@@ -21,7 +21,7 @@ Análisis: [README](../../../analysis/use-cases/exportSchemas/README.md)
 | --- | --- | --- |
 | `pages/export.php` | página | `pages/export.php:57` |
 | `pages/bulk_action.php` | página | `pages/bulk_action.php:90` |
-| `manager::get_all_schemas` | método | `classes/schema/manager.php:156` |
+| `manager::get_all_schemas` | método | `classes/schema/manager.php:158` |
 
 ## Secuencia
 

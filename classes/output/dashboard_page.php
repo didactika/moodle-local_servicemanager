@@ -17,6 +17,7 @@
 namespace local_servicemanager\output;
 
 use local_servicemanager\schema\manager;
+use local_servicemanager\schema\validation_store;
 
 /**
  * The dashboard: the schemas, the state of the web services of the site and the tools to filter and act on them.
@@ -62,11 +63,13 @@ class dashboard_page implements \renderable, \templatable {
         $count = $status['healthy'] + $status['warning'] + $status['critical'];
         // What is shown is whether each service can be called, which Moodle decides, and not what the plugin stored.
         $states = (new manager())->service_states();
+        $validations = (new validation_store())->worst();
         $rows = [];
         foreach (array_values($records) as $index => $record) {
             $record->enabled = $states[$record->id] ?? (bool) $record->enabled;
-            $rows[] = $this->schema_row($record, $index >= self::PERPAGE_OPTIONS[0], $canmanage);
+            $rows[] = $this->schema_row($record, $index >= self::PERPAGE_OPTIONS[0], $canmanage, $validations[$record->id] ?? '');
         }
+        $invalid = array_count_values(array_column($rows, 'validation'));
 
         return [
             'canmanage' => $canmanage,
@@ -84,6 +87,11 @@ class dashboard_page implements \renderable, \templatable {
                 'count' => $status[$key],
                 'share' => $count > 0 ? round(100 * $status[$key] / $count, 2) : 0,
             ], ['healthy', 'warning', 'critical'], ['success', 'warning', 'danger']),
+            'validations' => array_map(static fn(string $key) => [
+                'key' => $key,
+                'label' => get_string('validation_filter_' . $key, 'local_servicemanager'),
+                'count' => $invalid[$key] ?? 0,
+            ], ['errors', 'warnings']),
             'datelabel' => get_string('schema_modified', 'local_servicemanager'),
             'total' => $count,
             'totallabel' => get_string($count === 1 ? 'tile_schema' : 'tile_schemas', 'local_servicemanager'),
@@ -121,9 +129,10 @@ class dashboard_page implements \renderable, \templatable {
      * @param \stdClass $schema Record of the schema.
      * @param bool $hidden Whether the row is out of the first page.
      * @param bool $canmanage Whether the person can change schemas.
+     * @param string $validation What the last validation found: errors, warnings or an empty text.
      * @return array The row.
      */
-    private function schema_row(\stdClass $schema, bool $hidden, bool $canmanage): array {
+    private function schema_row(\stdClass $schema, bool $hidden, bool $canmanage, string $validation): array {
         $params = ['id' => $schema->id];
         return [
             'id' => (int) $schema->id,
@@ -133,6 +142,9 @@ class dashboard_page implements \renderable, \templatable {
             'status' => $schema->status,
             'tone' => ['healthy' => 'success', 'warning' => 'warning', 'critical' => 'danger'][$schema->status] ?? 'secondary',
             'statuslabel' => get_string('status_' . $schema->status, 'local_servicemanager'),
+            'validation' => $validation,
+            'validationtone' => $validation === 'errors' ? 'danger' : 'warning',
+            'validationlabel' => $validation === '' ? '' : get_string('validation_badge_' . $validation, 'local_servicemanager'),
             'enabled' => (bool) $schema->enabled,
             'enabledvalue' => $schema->enabled ? '1' : '0',
             'toggleicon' => $schema->enabled ? 'toggle-off' : 'toggle-on',

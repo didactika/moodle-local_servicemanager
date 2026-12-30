@@ -23,7 +23,9 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_servicemanager\schema\additional_users_eraser;
 use local_servicemanager\schema\schema_extractor;
+use local_servicemanager\schema\validation_store;
 use local_servicemanager\schema\yaml_parser;
 
 /**
@@ -32,9 +34,12 @@ use local_servicemanager\schema\yaml_parser;
  * The plugin keeps a version history of every service schema change. Each history
  * record stores the id of the user who made the change ("changedby"), and each schema
  * the id of its web service account. The definitions of the schemas and of their
- * versions can list email addresses of users in "additional_users": those are declared
- * and exported, but not deleted, as that would rewrite the schema and its history.
- * Health logs are site-level configuration data.
+ * versions can list email addresses of users in "additional_users": those are declared,
+ * exported and deleted. Deleting takes the address out of the definition of the schema
+ * and of its versions, out of the validation results, and takes the person off the
+ * users of the web service of the schema. Health logs are site-level configuration
+ * data and hold no address. The link of a schema to its web service account is never removed: the account belongs to no
+ * person, and saving or restoring the schema needs it.
  *
  * @package    local_servicemanager
  * @author     Eduardo Estrada <me@e2rd0.com>
@@ -72,6 +77,15 @@ class provider implements
                 'yaml_content' => 'privacy:metadata:local_servicemanager_schemas:yaml_content',
             ],
             'privacy:metadata:local_servicemanager_schemas'
+        );
+
+        $collection->add_database_table(
+            validation_store::TABLE,
+            [
+                'errors' => 'privacy:metadata:local_servicemanager_results:errors',
+                'warnings' => 'privacy:metadata:local_servicemanager_results:warnings',
+            ],
+            'privacy:metadata:local_servicemanager_results'
         );
 
         return $collection;
@@ -214,8 +228,8 @@ class provider implements
      * Delete all data for all users in the specified context.
      *
      * The version history snapshots themselves are site data about the schemas, so they
-     * are retained; only the personal "changedby" author reference is anonymised. The
-     * addresses listed in the definitions are not removed.
+     * are retained: the "changedby" author reference is anonymised and every list of
+     * additional users is emptied.
      *
      * @param \context $context The specific context to delete data for.
      */
@@ -226,14 +240,19 @@ class provider implements
             return;
         }
 
+        $addresses = self::all_listed_addresses();
+        $userids = [];
+        foreach (array_chunk($addresses, 100) as $chunk) {
+            [$insql, $inparams] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED);
+            $userids = array_merge($userids, $DB->get_fieldset_select('user', 'id', "LOWER(email) {$insql}", $inparams));
+        }
+        self::erase_addresses(null, $addresses, $userids);
+
         $DB->set_field('local_servicemanager_history', 'changedby', 0);
-        $DB->set_field('local_servicemanager_schemas', 'userid', null);
     }
 
     /**
      * Delete all user data for the specified user, in the specified contexts.
-     *
-     * The addresses listed in the definitions are not removed.
      *
      * @param approved_contextlist $contextlist The approved contexts and user information to delete information for.
      */
@@ -247,8 +266,12 @@ class provider implements
                 continue;
             }
 
+            $email = \core_text::strtolower((string) $DB->get_field('user', 'email', ['id' => $user->id]));
+            if ($email !== '') {
+                self::erase_addresses([$email], [$email], [(int) $user->id]);
+            }
+
             $DB->set_field('local_servicemanager_history', 'changedby', 0, ['changedby' => $user->id]);
-            $DB->set_field('local_servicemanager_schemas', 'userid', null, ['userid' => $user->id]);
         }
     }
 
@@ -271,10 +294,70 @@ class provider implements
         }
 
         [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
-        $DB->set_field_select('local_servicemanager_history', 'changedby', 0, "changedby {$insql}", $inparams);
+        $emails = $DB->get_fieldset_select('user', 'email', "id {$insql}", $inparams);
+        $emails = array_values(array_filter(array_map([\core_text::class, 'strtolower'], $emails)));
+        if ($emails) {
+            self::erase_addresses($emails, $emails, $userids);
+        }
 
         [$insql, $inparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
-        $DB->set_field_select('local_servicemanager_schemas', 'userid', null, "userid {$insql}", $inparams);
+        $DB->set_field_select('local_servicemanager_history', 'changedby', 0, "changedby {$insql}", $inparams);
+    }
+
+    /**
+     * Take addresses out of every definition and result, and the people who have them off the web services of the schemas
+     * that listed them.
+     *
+     * A definition that cannot be rewritten is left as it is and reported to the developers; the rest is still done.
+     *
+     * @param string[]|null $addresses The addresses to take out of the lists, in lower case, or null for all of them.
+     * @param string[] $named Those addresses one by one, which the validation results are searched for.
+     * @param array $userids Ids of the users who have them.
+     */
+    private static function erase_addresses(?array $addresses, array $named, array $userids): void {
+        global $CFG, $DB;
+
+        require_once($CFG->dirroot . '/webservice/lib.php');
+
+        $webservice = new \webservice();
+        $eraser = new additional_users_eraser();
+        $parser = new yaml_parser();
+        $schemas = $DB->get_records('local_servicemanager_schemas', null, 'id', 'id, schema_id, serviceid, userid, yaml_content');
+        $listed = [];
+
+        foreach (['local_servicemanager_schemas' => 'id', 'local_servicemanager_history' => 'schemaid'] as $table => $owner) {
+            $fields = $owner === 'id' ? 'id, yaml_content' : 'id, schemaid, yaml_content';
+            foreach ($DB->get_records($table, null, 'id', $fields) as $record) {
+                $schema = $schemas[$record->{$owner}] ?? null;
+                if (array_intersect(self::listed_addresses($record->yaml_content), $named) && $schema) {
+                    $listed[$schema->id] = $schema;
+                }
+                $yaml = $eraser->erase($record->yaml_content, $addresses);
+                if ($yaml === null) {
+                    debugging(
+                        "local_servicemanager: an address could not be taken out of the definition in {$table} {$record->id}",
+                        DEBUG_DEVELOPER
+                    );
+                } else if ($yaml !== $record->yaml_content) {
+                    $DB->update_record($table, (object) [
+                        'id' => $record->id,
+                        'yaml_content' => $yaml,
+                        'yaml_hash' => $parser->get_hash($yaml),
+                    ]);
+                }
+            }
+        }
+
+        foreach ($listed as $schema) {
+            foreach ($userids as $userid) {
+                // The account of the service itself stays on it.
+                if ($schema->serviceid && (int) $userid !== (int) $schema->userid) {
+                    $webservice->remove_ws_authorised_user((object) ['id' => (int) $userid], $schema->serviceid);
+                }
+            }
+        }
+
+        (new validation_store())->forget_addresses($named);
     }
 
     /**

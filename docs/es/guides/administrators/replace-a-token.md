@@ -14,4 +14,6 @@ Abra la [página del esquema](page:guides/schema-page). **Acceso y requisitos** 
 
 1. Confirme. El token nuevo aparece en la misma página, con un botón para copiarlo.
 
+Cuando **Duración de los tokens** está definida en los [ajustes](page:reference/settings), el token nuevo caduca pasados esos días y la página muestra la fecha. Al sustituirlo se vuelven a contar. Moodle elimina un token caducado la primera vez que se usa.
+
 El token se muestra **una sola vez**. Un token nuevo anula el anterior de inmediato, así que entrégueselo enseguida al consumidor. Envíelo por un canal seguro y no lo escriba en una incidencia, un chat ni un repositorio.

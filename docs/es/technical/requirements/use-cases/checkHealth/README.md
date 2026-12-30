@@ -73,6 +73,7 @@ Cómo se hace: [Comprobaciones de estado](page:guides/health-checks).
 | RN-009 | Desactivar un esquema desactiva su servicio y suspende su usuario; no se elimina nada, y el esquema no se comprueba mientras está desactivado. |
 | RN-014 | Un esquema está activado o desactivado como lo está su servicio en Moodle. |
 | RN-015 | Con el nivel **Crítico** el informe solo se envía cuando un esquema es crítico, con todo lo encontrado; con **Advertencia**, cuando hay algo que decir; con **Todos**, siempre. |
+| RN-022 | Un token caduca solo cuando el sitio fija una duración, que se aplica a los que se crean desde entonces. La comprobación avisa en sus últimos 14 días y es crítica una vez caducado. |
 
 ## Especificación
 

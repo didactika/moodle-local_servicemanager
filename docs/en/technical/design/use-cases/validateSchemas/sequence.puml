@@ -12,6 +12,7 @@ A -> task : 03:00
 task -> db : every schema
 loop each schema
   task -> validator : validate_content(yaml, id)
+  task -> db : record(errors, warnings)
   alt valid
     task --> A : OK
   else A1 errors
@@ -19,6 +20,12 @@ loop each schema
   else A2 only warnings
     task --> A : WARNING
   end
+end
+
+alt new or different failures
+  task --> A : notice
+else A3 nothing new, or nobody to receive it
+    task --> A : sends nothing
 end
 
 @enduml

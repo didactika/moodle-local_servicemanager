@@ -21,7 +21,7 @@ Diseño: [README](../../../design/use-cases/changeSchemaStatus/README.md)
 | --- | --- | --- | --- |
 | `set_enabled::execute` | servicio web | `classes/external/set_enabled.php:57` | sí |
 | `pages/bulk_action.php` | página | `pages/bulk_action.php:30` | sí |
-| `manager::set_enabled` | método | `classes/schema/manager.php:191` | sí |
+| `manager::set_enabled` | método | `classes/schema/manager.php:193` | sí |
 | `provisioner::set_enabled` | método | `classes/schema/provisioner.php:242` | sí |
 | `toggleSchema` | módulo AMD | `amd/src/schema.js:145` | sí |
 
@@ -32,5 +32,5 @@ Diseño: [README](../../../design/use-cases/changeSchemaStatus/README.md)
 | Un esquema se desactiva y se activa con su servicio web | flujo principal | `tests/external_actions_test.php:52` | pasa |
 | Desactivar un esquema actualiza su página | flujo principal | `tests/behat/schema_actions.feature:12` | pasa |
 | El servicio y el usuario siguen al esquema | RN-009 | `tests/manager_test.php:179` | pasa |
-| Elegir un esquema muestra las acciones sobre él | A1 | `tests/behat/dashboard.feature:58` | pasa |
+| Elegir un esquema muestra las acciones sobre él | A1 | `tests/behat/dashboard.feature:73` | pasa |
 | Se rechaza a quien no puede gestionar esquemas | A2 | `tests/external_actions_test.php:120` | pasa |

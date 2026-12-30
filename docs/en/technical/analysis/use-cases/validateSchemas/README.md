@@ -31,6 +31,7 @@ Requirements: [README](../../../requirements/use-cases/validateSchemas/README.md
 | --- | --- |
 | A1 | `ValidateSchemasController` counts the schema. |
 | A2 | `ValidateSchemasController` writes the warnings. |
+| A3 | `ValidateSchemasController` sends nothing. |
 
 ## Collaboration
 

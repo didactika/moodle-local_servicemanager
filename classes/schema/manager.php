@@ -121,7 +121,9 @@ class manager {
 
         $DB->delete_records('local_servicemanager_logs', ['schemaid' => $id]);
         $DB->delete_records('local_servicemanager_history', ['schemaid' => $id]);
+        (new validation_store())->clear($id);
         $DB->delete_records('local_servicemanager_schemas', ['id' => $id]);
+        \local_servicemanager\event\schema_deleted::trigger_for($schema);
 
         return true;
     }
@@ -196,9 +198,20 @@ class manager {
             return false;
         }
 
+        // It changes when what the schema stored differs, or when its service was in another state.
+        $changes = (bool) $schema->enabled !== $enabled || $this->is_enabled($schema) !== $enabled;
+
         $this->provisioner->set_enabled($schema, $enabled);
 
-        return $DB->set_field('local_servicemanager_schemas', 'enabled', $enabled ? 1 : 0, ['id' => $id]);
+        $stored = $DB->set_field('local_servicemanager_schemas', 'enabled', $enabled ? 1 : 0, ['id' => $id]);
+        if ($changes) {
+            $event = $enabled
+                ? \local_servicemanager\event\schema_enabled::class
+                : \local_servicemanager\event\schema_disabled::class;
+            $event::trigger_for($schema);
+        }
+
+        return $stored;
     }
 
     /**
@@ -291,6 +304,12 @@ class manager {
             throw $e;
         }
 
+        $record->id = $id;
+        \local_servicemanager\event\schema_created::trigger_for($record);
+        if ($record->tokenid) {
+            \local_servicemanager\event\token_created::trigger_for($record);
+        }
+
         return [
             'id' => $id,
             'token' => $provisioned['token'],
@@ -345,8 +364,15 @@ class manager {
         $record->timemodified = time();
         $DB->update_record('local_servicemanager_schemas', $record);
 
+        // A definition that was saved has passed validation, so what the nightly one found no longer stands.
+        (new validation_store())->clear($id);
+
         if ($record->yaml_hash !== $existing->yaml_hash || $definition->get_version() !== $existing->version) {
             $this->record_version($id, $definition, $yamlcontent, 'schema_updated_success');
+            $event = $isrollback
+                ? \local_servicemanager\event\schema_restored::class
+                : \local_servicemanager\event\schema_updated::class;
+            $event::trigger_for($record);
         }
 
         return [

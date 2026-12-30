@@ -16,7 +16,9 @@
 
 namespace local_servicemanager\output;
 
+use local_servicemanager\automation\token_manager;
 use local_servicemanager\schema\manager;
+use local_servicemanager\schema\validation_store;
 use local_servicemanager\schema\yaml_parser;
 use local_servicemanager\schema\schema_extractor;
 
@@ -117,6 +119,8 @@ class schema_page implements \renderable, \templatable {
         ]));
         $functions = schema_panels::functions(schema_extractor::functions($data));
         $missing = count(array_filter($functions, static fn(array $function) => !$function['exists']));
+        $expiry = (new token_manager())->describe_expiry($schema->tokenid ? (int) $schema->tokenid : null);
+        $tokenstate = empty($schema->tokenid) ? 'none' : ($expiry['expired'] ? 'expired' : 'active');
 
         return [
             'ishistory' => false,
@@ -141,9 +145,11 @@ class schema_page implements \renderable, \templatable {
             'hastoken' => !empty($schema->tokenid),
             'tokenbutton' => $this->token_button(!empty($schema->tokenid)),
             'tokenbadge' => [
-                'tone' => !empty($schema->tokenid) ? 'success' : 'secondary',
-                'label' => get_string(!empty($schema->tokenid) ? 'token_active' : 'token_none', 'local_servicemanager'),
+                'tone' => ['none' => 'secondary', 'expired' => 'danger', 'active' => 'success'][$tokenstate],
+                'label' => get_string('token_' . $tokenstate, 'local_servicemanager'),
             ],
+            'expiry' => $expiry,
+            'validation' => (new validation_store())->describe($id),
             'toggle' => $this->toggle_button($enabled),
             'hasfunctions' => !empty($functions),
             'functions' => $functions,
@@ -210,6 +216,8 @@ class schema_page implements \renderable, \templatable {
             'hastoken' => false,
             'tokenbutton' => $this->token_button(false),
             'tokenbadge' => ['tone' => 'secondary', 'label' => get_string('token_none', 'local_servicemanager')],
+            'expiry' => ['text' => '', 'expired' => false],
+            'validation' => ['hasany' => false],
             'toggle' => $this->toggle_button(false),
             'hasfunctions' => !empty($functions),
             'functions' => $functions,

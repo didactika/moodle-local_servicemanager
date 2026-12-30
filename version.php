@@ -27,8 +27,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_servicemanager';
-$plugin->version = 2026101308;
+$plugin->version = 2026101309;
 $plugin->requires = 2022041900; // Moodle 4.0.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.2.6-m400';
+$plugin->release = '1.3.0-m400';
 $plugin->supported = [400, 502]; // Moodle 4.0 to 5.2.

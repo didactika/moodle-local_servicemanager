@@ -38,6 +38,8 @@ La página muestra la información del esquema, sus funciones con las capacidade
 
 Cómo se hace: [La página del esquema](page:guides/schema-page).
 
+Cuando la validación nocturna encontró algo, la página muestra además sus mensajes; junto al token, el día en que caduca.
+
 ## Precondiciones
 
 - La persona tiene `local/servicemanager:view` o `local/servicemanager:manage`; la cuenta de la integración tiene `local/servicemanager:view`.

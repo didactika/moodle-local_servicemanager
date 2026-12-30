@@ -23,13 +23,13 @@ Design: [README](../../../design/use-cases/changeWebServicesStatus/README.md)
 | `pages/web_services.php` | page | `pages/web_services.php:33` | yes |
 | `web_services::apply` | method | `classes/local/web_services.php:38` | yes |
 | `ws_status::describe` | method | `classes/output/ws_status.php:44` | yes |
-| `sendWebServices` | AMD module | `amd/src/dashboard.js:85` | yes |
+| `sendWebServices` | AMD module | `amd/src/dashboard.js:88` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| The web services and a protocol are turned on and off | main flow, A1 | `tests/behat/dashboard.feature:90` | passing |
+| The web services and a protocol are turned on and off | main flow, A1 | `tests/behat/dashboard.feature:105` | passing |
 | The state is shown on the dashboard only | main flow | `tests/behat/schema_actions.feature:21` | passing |
 | There is no link when it cannot be used or is not needed | A3 | `tests/ws_status_test.php:48` | passing |
 | No automated test | A2 |  | not run |

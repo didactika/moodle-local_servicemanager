@@ -21,9 +21,12 @@ Analysis: [README](../../../analysis/use-cases/replaceToken/README.md)
 | --- | --- | --- |
 | `regenerate_token::execute` | web service | `classes/external/regenerate_token.php:56` |
 | `pages/regenerate_token.php` | page | `pages/regenerate_token.php:59` |
-| `token_manager::regenerate_token` | method | `classes/automation/token_manager.php:72` |
+| `token_manager::regenerate_token` | method | `classes/automation/token_manager.php:73` |
 | `token_manager::generate_token` | method | `classes/automation/token_manager.php:39` |
-| `askForToken` | AMD module | `amd/src/schema.js:177` |
+| `token_manager::describe_expiry` | method | `classes/automation/token_manager.php:113` |
+| `token_created` | event | `classes/event/token_created.php:27` |
+| `token_replaced` | event | `classes/event/token_replaced.php:27` |
+| `askForToken` | AMD module | `amd/src/schema.js:182` |
 
 ## Sequence
 
@@ -33,7 +36,7 @@ Analysis: [README](../../../analysis/use-cases/replaceToken/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_servicemanager_regenerate_token` | `id` | `id`, `token` | `schema_not_found`; no capability |
+| `local_servicemanager_regenerate_token` | `id` | `id`, `token`, `validuntil` (0 when it does not expire), `expires` | `schema_not_found`; no capability |
 | `pages/regenerate_token.php` | `id`, `confirm`, `sesskey` | the page of the schema, with the token once; it is the way without scripts | `schema_not_found` |
 
 ## Data touched
@@ -42,3 +45,5 @@ Analysis: [README](../../../analysis/use-cases/replaceToken/README.md)
 | --- | --- |
 | `external_tokens` | create and delete |
 | `local_servicemanager_schemas` | update |
+| setting `token_lifetime` | read |
+| Log of the site | create (`token_created`, `token_replaced`) |

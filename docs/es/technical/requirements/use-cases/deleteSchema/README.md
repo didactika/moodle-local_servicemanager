@@ -44,7 +44,7 @@ Cómo se hace: [Desactivar o eliminar un esquema](page:guides/administrators/dis
 
 ## Postcondiciones
 
-- Éxito: el esquema, sus versiones, sus comprobaciones, su token, su servicio, su rol y su usuario ya no existen.
+- Éxito: el esquema, sus versiones, sus comprobaciones, el resultado de su validación, su token, su servicio, su rol y su usuario ya no existen.
 - Fallo: no se elimina nada y se muestra el motivo.
 
 ## Flujo principal
@@ -52,7 +52,7 @@ Cómo se hace: [Desactivar o eliminar un esquema](page:guides/administrators/dis
 | Paso | Actor | Sistema |
 | --- | --- | --- |
 | 1 | Selecciona **Eliminar** en un esquema. | Pide confirmación. |
-| 2 | Confirma. | Elimina el token, el servicio, el rol y el usuario, y después las comprobaciones, las versiones y el esquema. |
+| 2 | Confirma. Lo escribe en el registro del sitio (RN-021). | Elimina el token, el servicio, el rol y el usuario, y después el resultado de la validación, las comprobaciones, las versiones y el esquema. |
 | 3 |  | Abre el panel y lo indica. |
 
 ## Flujos alternativos
@@ -62,6 +62,12 @@ Cómo se hace: [Desactivar o eliminar un esquema](page:guides/administrators/dis
 | A1 | 2 | El responsable cancela. | No elimina nada. | Fin |
 | A2 | 1 | El responsable elige varios esquemas en el panel. | Pregunta una vez y los elimina uno a uno; uno que falla no detiene a los demás. | Paso 3 |
 | A3 | 1 | El esquema no existe. | Indica que no se encontró. | Fin |
+
+## Reglas de negocio
+
+| ID | Regla |
+| --- | --- |
+| RN-021 | Lo que se hace con un esquema y con su token se escribe en el registro del sitio, una vez por cada cambio real, con quién lo hizo, el ID del esquema y su versión; nunca un token ni una dirección. |
 
 ## Especificación
 

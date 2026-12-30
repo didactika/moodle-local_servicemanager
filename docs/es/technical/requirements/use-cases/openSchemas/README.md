@@ -34,6 +34,8 @@ interface: screens
 
 ## Contexto
 
+Un esquema que la validación nocturna encontró mal lleva una insignia, y la lista se puede filtrar por ese resultado.
+
 El panel dice cuántos esquemas están en buen estado y cómo están los servicios web del sitio, y enumera los esquemas. Su búsqueda y sus filtros funcionan en el navegador sobre los primeros 1.000 esquemas. Una integración lee la lista con `local_servicemanager_get_schemas`.
 
 Cómo se hace: [El panel](page:guides/dashboard).

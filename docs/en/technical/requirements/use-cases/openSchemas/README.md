@@ -34,6 +34,8 @@ interface: screens
 
 ## Context
 
+A schema that the nightly validation found wrong carries a badge, and the list can be filtered by that result.
+
 The dashboard says how many schemas are healthy, how the web services of the site are, and lists the schemas. Its search and its filters work in the browser over the first 1,000 schemas. An integration reads the list with `local_servicemanager_get_schemas`.
 
 How it is done: [The dashboard](page:guides/dashboard).

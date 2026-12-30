@@ -21,10 +21,10 @@ Análisis: [README](../../../analysis/use-cases/checkHealth/README.md)
 | --- | --- | --- |
 | `health_check::execute` | tarea programada | `classes/task/health_check.php:48` |
 | `health_check::report` | método | `classes/task/health_check.php:114` |
-| `inspector::inspect` | método | `classes/health/inspector.php:76` |
+| `inspector::inspect` | método | `classes/health/inspector.php:79` |
 | `status_summary::describe` | método | `classes/health/status_summary.php:39` |
 | `manager::send_daily_report` | método | `classes/notification/manager.php:41` |
-| `manager::adopt_service_state` | método | `classes/schema/manager.php:245` |
+| `manager::adopt_service_state` | método | `classes/schema/manager.php:258` |
 
 ## Secuencia
 

@@ -44,7 +44,7 @@ How it is done: [Disable or delete a schema](page:guides/administrators/disable-
 
 ## Postconditions
 
-- Success: the schema, its versions, its checks, its token, its service, its role and its user no longer exist.
+- Success: the schema, its versions, its checks, its validation result, its token, its service, its role and its user no longer exist.
 - Failure: nothing is deleted and the reason is shown.
 
 ## Main flow
@@ -52,7 +52,7 @@ How it is done: [Disable or delete a schema](page:guides/administrators/disable-
 | Step | Actor | System |
 | --- | --- | --- |
 | 1 | Selects **Delete** on a schema. | Asks for confirmation. |
-| 2 | Confirms. | Deletes the token, the service, the role and the user, and then the checks, the versions and the schema. |
+| 2 | Confirms. Writes it to the log of the site (RN-021). | Deletes the token, the service, the role and the user, and then the validation result, the checks, the versions and the schema. |
 | 3 |  | Opens the dashboard and says so. |
 
 ## Alternative flows
@@ -62,6 +62,12 @@ How it is done: [Disable or delete a schema](page:guides/administrators/disable-
 | A1 | 2 | The maintainer cancels. | Deletes nothing. | End |
 | A2 | 1 | The maintainer chooses several schemas in the dashboard. | Asks once and deletes them one by one; one that fails does not stop the others. | Step 3 |
 | A3 | 1 | The schema does not exist. | Says that it was not found. | End |
+
+## Business rules
+
+| ID | Rule |
+| --- | --- |
+| RN-021 | What is done to a schema and to its token is written to the log of the site, once for each real change, with who did it, the ID of the schema and its version; never a token or an address. |
 
 ## Specification
 

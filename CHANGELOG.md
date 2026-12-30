@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0-m400] - 2026-12-29
+
+### Added
+
+- Moodle's log records when a schema is created, updated, enabled, disabled, restored to an earlier version or deleted, and when a token is created or replaced. Each entry names who did it and the schema id and version, never a token nor an address.
+- A setting, **Token lifetime**, gives tokens an optional expiry in days. It is 0, no expiry, by default, and applies to the tokens created or replaced from then on. The page of a schema shows when its token expires, and the health check warns 14 days before.
+- The last result of the nightly validation of each schema is kept: the dashboard marks and filters the schemas that failed it, and the page of a schema lists what was found. A failure that is new, or different, is mailed to the recipients of the health reports.
+
+### Changed
+
+- The health check of an expired token is critical instead of a warning.
+- `local_servicemanager_regenerate_token` also returns `validuntil` and `expires`.
+
+### Fixed
+
+- Deleting personal data takes the addresses of the person out of `additional_users` in every schema and every version, and takes the person off the users of those web services. Before, the addresses were kept.
+- An address in `additional_users` written in another case than the account has authorises that person, and no longer warns that the user was not found.
+- Deleting the data of everyone no longer unlinks a schema from its web service account, after which restoring a version failed.
+- Deleting the data of the web service account of a schema no longer unlinks it, after which the schema could not be updated or restored.
+
+### Security
+
+- Tokens are made with `random_bytes`.
+
 ## [1.2.6-m400] - 2026-12-28
 
 ### Fixed

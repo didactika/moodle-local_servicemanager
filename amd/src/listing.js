@@ -136,6 +136,7 @@ export const readState = (sizes) => {
     return {
         query: params.get('q') || '',
         status: params.get('status') || '',
+        validation: params.get('validation') || '',
         from: params.get('from') || '',
         to: params.get('to') || '',
         perpage: sizes.includes(asked) ? asked : sizes[0],
@@ -155,7 +156,7 @@ export const addressKeeper = (firstSize) => {
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
             const next = new URLSearchParams();
-            ['query:q', 'status:status', 'from:from', 'to:to'].forEach((pair) => {
+            ['query:q', 'status:status', 'validation:validation', 'from:from', 'to:to'].forEach((pair) => {
                 const [key, name] = pair.split(':');
                 if (state[key]) {
                     next.set(name, state[key]);

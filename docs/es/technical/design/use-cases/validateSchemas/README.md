@@ -20,7 +20,9 @@ Análisis: [README](../../../analysis/use-cases/validateSchemas/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `scheduled_validation_task::execute` | tarea programada | `classes/task/scheduled_validation_task.php:41` |
-| `validator::validate_content` | método | `classes/schema/validator.php:248` |
+| `validator::validate_content` | método | `classes/schema/validator.php:252` |
+| `validation_store::record` | método | `classes/schema/validation_store.php:39` |
+| `manager::send_validation_report` | método | `classes/notification/manager.php:73` |
 | Programación | tarea programada | `db/tasks.php:62` |
 
 ## Secuencia
@@ -31,10 +33,11 @@ Análisis: [README](../../../analysis/use-cases/validateSchemas/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `scheduled_validation_task::execute` | ninguna | líneas en el registro de la tarea | ninguno |
+| `scheduled_validation_task::execute` | `notification_level`, `notification_emails`, `notify_admins` | líneas en el registro de la tarea, un resultado por esquema y, si un fallo es nuevo, un aviso | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
 | `local_servicemanager_schemas`, `external_functions`, `role`, `user` | lectura |
+| `local_servicemanager_results` | creación y actualización |

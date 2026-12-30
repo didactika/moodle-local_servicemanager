@@ -31,6 +31,7 @@ Requisitos: [README](../../../requirements/use-cases/validateSchemas/README.md)
 | --- | --- |
 | A1 | `ValidateSchemasController` cuenta el esquema. |
 | A2 | `ValidateSchemasController` escribe las advertencias. |
+| A3 | `ValidateSchemasController` no envía nada. |
 
 ## Colaboración
 

@@ -24,6 +24,8 @@
     * schema - What the schema is
     * functions, resources, access, role - The panels
     * health - A summary of the health checks: the latest one, the count of each status and where all of them are
+    * expiry - When the token expires: text (empty when it does not) and expired
+    * validation - The last nightly validation: hasany, time, passed and the groups of what it found
     * urls - Where the actions lead
 
     Example context (json):
@@ -38,6 +40,8 @@
         "functions": [],
         "hasresources": false,
         "resources": [],
+        "expiry": {"text": "Expires Tuesday, 5 January 2027, 10:00 AM", "expired": false},
+        "validation": {"hasany": true, "time": "Last validated today", "passed": false, "groups": [{"label": "Errors", "tone": "danger", "icon": "circle-xmark", "findings": [{"text": "A function is missing"}]}]},
         "access": {"showfiles": true, "files": [], "hasplugins": false, "plugins": [], "hascapabilities": false, "capabilities": []},
         "role": {"visible": false, "rows": []},
         "health": {
@@ -184,6 +188,26 @@
                 </section>
             {{/hasresources}}
 
+            {{#validation.hasany}}
+                <section class="card mb-3" data-region="validation">
+                    <header class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <h3 class="h6 mb-0 d-flex align-items-center gap-2"><span class="text-muted">{{#pix}}i/checked, core{{/pix}} </span>{{#str}}validation_title, local_servicemanager{{/str}}</h3>
+                        <span class="small text-muted">{{validation.time}}</span>
+                    </header>
+                    <div class="card-body">
+                        {{#validation.passed}}<p class="mb-0"><span class="badge rounded-pill text-bg-success">{{#str}}validation_passed, local_servicemanager{{/str}}</span></p>{{/validation.passed}}
+                        {{#validation.groups}}
+                            <h4 class="h6 text-uppercase small text-muted mb-2">{{label}}</h4>
+                            <ul class="list-unstyled d-grid gap-1 mb-3">
+                                {{#findings}}
+                                    <li class="d-flex gap-2"><span class="text-{{tone}}">{{{iconhtml}}}</span><span class="text-break">{{text}}</span></li>
+                                {{/findings}}
+                            </ul>
+                        {{/validation.groups}}
+                    </div>
+                </section>
+            {{/validation.hasany}}
+
             {{#health.hasany}}
                 <section class="card mb-3" data-region="health">
                     <header class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
@@ -227,6 +251,7 @@
                                         {{{tokenbutton.iconhtml}}}<span class="sr-only visually-hidden">{{tokenbutton.label}}</span>
                                     </button>
                                 {{/canmanage}}
+                                <div class="small {{#expiry.expired}}text-danger{{/expiry.expired}}{{^expiry.expired}}text-muted{{/expiry.expired}}" data-region="token-expiry"{{^expiry.text}} hidden{{/expiry.text}}>{{expiry.text}}</div>
                                 <div class="alert alert-success mb-0" data-region="fresh-token" hidden>
                                     <code class="font-monospace text-break" id="lsm-fresh-token-value"></code>
                                     <button type="button" class="btn btn-link btn-icon btn-sm" data-copy-target="#lsm-fresh-token-value" title="{{#str}}copy, local_servicemanager{{/str}}">

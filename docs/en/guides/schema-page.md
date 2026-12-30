@@ -13,12 +13,14 @@ Press the name of a schema, or **View**, in the [dashboard](page:guides/dashboar
 3. **Functions**: what the service can call, with **Read** or **Write** and **Critical** for the required ones. A function that this Moodle does not have is marked.
 4. **Provisioned Resources**: the service user, the role and the external service, each with a link to its page in Moodle.
 5. The health check: the last result and **View all health checks**.
-6. **Access and requirements**: the token, the file access, the required plugins and the extra capabilities.
+6. **Access and requirements**: the token, with the date it expires when it has one, the file access, the required plugins and the extra capabilities.
 7. **Role**: where the role can be assigned, what it is kept from or forbidden and which roles it may assign, override, switch to and see. It appears when the schema says something about the role.
 
 In **File Access**, a grey label means that the service **cannot** do what it names, and a green one that it can. Point at it to read it.
 
 A long list of labels shows the first ones and a `+N` button that opens all of them.
+
+When the nightly validation has checked the schema, a **Validation** section says when and lists its **Errors** and **Warnings**, or **No errors or warnings**. Saving a definition that passes validation clears it.
 
 ## The capabilities of a function
 

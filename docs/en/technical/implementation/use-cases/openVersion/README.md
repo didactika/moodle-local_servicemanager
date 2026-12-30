@@ -20,7 +20,7 @@ Design: [README](../../../design/use-cases/openVersion/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `pages/view_history.php` | page | `pages/view_history.php:42` | yes |
-| `schema_page::for_history` | method | `classes/output/schema_page.php:81` | yes |
+| `schema_page::for_history` | method | `classes/output/schema_page.php:83` | yes |
 | `history_manager::get_version` | method | `classes/schema/history_manager.php:115` | yes |
 | `yaml_parser::parse_stored` | method | `classes/schema/yaml_parser.php:55` | yes |
 

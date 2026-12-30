@@ -20,7 +20,7 @@ Análisis: [README](../../../analysis/use-cases/openVersion/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `pages/view_history.php` | página | `pages/view_history.php:42` |
-| `schema_page::for_history` | método | `classes/output/schema_page.php:81` |
+| `schema_page::for_history` | método | `classes/output/schema_page.php:83` |
 | `history_manager::get_version` | método | `classes/schema/history_manager.php:115` |
 | `yaml_parser::parse_stored` | método | `classes/schema/yaml_parser.php:55` |
 

@@ -16,7 +16,8 @@ alt confirms
   ws -> tokens : regenerate_token(id)
   tokens -> db : deletes the old one
   tokens -> db : creates the new one
-  ws --> js : token
+  tokens -> tokens : logs token_created or token_replaced
+  ws --> js : token and its expiry
   js --> A : the token, once
 else A2 not made
   ws --> js : error

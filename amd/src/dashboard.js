@@ -41,6 +41,9 @@ import {init as initSearchClear} from 'local_servicemanager/search_clear';
 /** The statuses, in the order of the menu. */
 const STATUSES = ['healthy', 'warning', 'critical'];
 
+/** What a validation can have found, in the order of the menu. */
+const VALIDATIONS = ['errors', 'warnings'];
+
 /**
  * Keeps the columns of a table still: the width the browser gives each column is measured and kept, so a filter never moves them.
  * They are measured again only when the box of the table changes width.
@@ -173,6 +176,7 @@ export const init = () => {
     const rows = [...root.querySelectorAll('[data-region="schema-row"]')];
     const search = root.querySelector('#lsm-search');
     const statusMenu = filters.menu('status');
+    const validationMenu = filters.menu('validation');
     const dateMenu = filters.menu('date');
     const from = dateMenu.querySelector('[data-date="from"]');
     const to = dateMenu.querySelector('[data-date="to"]');
@@ -183,12 +187,14 @@ export const init = () => {
     const chosen = new Set();
     const state = readState(PAGE_SIZES);
     state.status = (state.status || '').split(',').filter((key) => STATUSES.includes(key)).join(',');
+    state.validation = state.validation.split(',').filter((key) => VALIDATIONS.includes(key)).join(',');
     [state.from, state.to] = [state.from, state.to].sort((a, b) => (a && b ? a.localeCompare(b) : 0));
     const keepAddress = addressKeeper(PAGE_SIZES[0]);
     let strings = {range: '', since: '', until: '', selected: '', deleteTitle: '', deleteBody: '', wsOff: '', wsOffBody: ''};
     let pager = {};
 
     const statuses = () => (state.status ? state.status.split(',') : []);
+    const validations = () => (state.validation ? state.validation.split(',') : []);
 
     const drawSelection = () => {
         if (!bar) {
@@ -202,25 +208,39 @@ export const init = () => {
         root.style.paddingBottom = picked.length ? '5.5rem' : '';
     };
 
+    /**
+     * Tick the boxes of a menu of several choices and say what it is narrowed to.
+     *
+     * @param {String} name The menu.
+     * @param {HTMLElement} menu Its element.
+     * @param {String[]} picked The values chosen.
+     */
+    const drawChoices = (name, menu, picked) => {
+        menu.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+            box.checked = picked.includes(box.value);
+        });
+        const title = menu.querySelector('[data-region="menu-label"]').dataset.label;
+        let label = '';
+        if (picked.length === 1) {
+            label = menu.querySelector(`input[value="${picked[0]}"]`).dataset.label;
+        } else if (picked.length > 1) {
+            label = `${title}: ${picked.length}`;
+        }
+        filters.paint(name, label || title, label !== '');
+    };
+
     const drawFilters = () => {
         const chosenStatuses = statuses();
-        statusMenu.querySelectorAll('input[type="checkbox"]').forEach((box) => {
-            box.checked = chosenStatuses.includes(box.value);
-        });
-        let label = '';
-        if (chosenStatuses.length === 1) {
-            label = statusMenu.querySelector(`input[value="${chosenStatuses[0]}"]`).dataset.label;
-        } else if (chosenStatuses.length > 1) {
-            label = `${statusMenu.querySelector('[data-region="menu-label"]').dataset.label}: ${chosenStatuses.length}`;
-        }
-        filters.paint('status', label || statusMenu.querySelector('[data-region="menu-label"]').dataset.label, label !== '');
+        const chosenValidations = validations();
+        drawChoices('status', statusMenu, chosenStatuses);
+        drawChoices('validation', validationMenu, chosenValidations);
         const dates = dateLabel(dateMenu, state, strings, root.dataset.timezone);
         filters.paint('date', dates || dateMenu.querySelector('[data-region="menu-label"]').dataset.label, dates !== '');
         from.value = state.from;
         to.value = state.to;
         from.max = state.to;
         to.min = state.from;
-        const applied = (chosenStatuses.length ? 1 : 0) + (state.from || state.to ? 1 : 0);
+        const applied = (chosenStatuses.length ? 1 : 0) + (chosenValidations.length ? 1 : 0) + (state.from || state.to ? 1 : 0);
         toolbar.dataset.applied = String(applied);
         filters.fit(applied);
         root.querySelector('[data-action="reset-all"]').disabled = applied === 0 && state.query === '';
@@ -228,13 +248,23 @@ export const init = () => {
 
     const render = () => {
         const counts = {healthy: 0, warning: 0, critical: 0};
+        const invalid = {errors: 0, warnings: 0};
         const found = [];
         const chosenStatuses = statuses();
+        const chosenValidations = validations();
         const inDates = dateFilter(state, root.dataset.timezone);
         rows.forEach((row) => {
             if (inDates(Number(row.dataset.modified)) && hasWords(row.dataset.text.toLowerCase(), state.query)) {
-                counts[row.dataset.status] = (counts[row.dataset.status] || 0) + 1;
-                if (!chosenStatuses.length || chosenStatuses.includes(row.dataset.status)) {
+                const validated = !chosenValidations.length || chosenValidations.includes(row.dataset.validation);
+                const inStatus = !chosenStatuses.length || chosenStatuses.includes(row.dataset.status);
+                // Each menu counts the rows that the others leave, so each choice says what it would show.
+                if (validated) {
+                    counts[row.dataset.status] = (counts[row.dataset.status] || 0) + 1;
+                }
+                if (inStatus && row.dataset.validation) {
+                    invalid[row.dataset.validation]++;
+                }
+                if (validated && inStatus) {
                     found.push(row);
                 }
             }
@@ -248,6 +278,9 @@ export const init = () => {
         });
         STATUSES.forEach((status) => {
             statusMenu.querySelector(`[data-status-count="${status}"]`).textContent = String(counts[status]);
+        });
+        VALIDATIONS.forEach((key) => {
+            validationMenu.querySelector(`[data-validation-count="${key}"]`).textContent = String(invalid[key]);
         });
         table.hidden = found.length === 0;
         empty.hidden = found.length !== 0;
@@ -290,6 +323,11 @@ export const init = () => {
         set({status: [...statusMenu.querySelectorAll('input[type="checkbox"]:checked')].map((box) => box.value).join(',')});
     });
     statusMenu.querySelector('[data-menu-clear]').addEventListener('click', () => set({status: ''}));
+    validationMenu.addEventListener('change', () => {
+        const boxes = [...validationMenu.querySelectorAll('input[type="checkbox"]:checked')];
+        set({validation: boxes.map((box) => box.value).join(',')});
+    });
+    validationMenu.querySelector('[data-menu-clear]').addEventListener('click', () => set({validation: ''}));
     dateMenu.addEventListener('click', (event) => {
         const preset = event.target.closest('[data-preset]');
         if (preset) {
@@ -341,7 +379,7 @@ export const init = () => {
             render();
         } else if (action?.dataset.action === 'reset-all') {
             search.value = '';
-            set({query: '', status: '', from: '', to: ''});
+            set({query: '', status: '', validation: '', from: '', to: ''});
         } else if (action?.dataset.action === 'clear-selection') {
             chosen.clear();
             render();

@@ -21,10 +21,10 @@ Design: [README](../../../design/use-cases/checkHealth/README.md)
 | --- | --- | --- | --- |
 | `health_check::execute` | scheduled task | `classes/task/health_check.php:48` | yes |
 | `health_check::report` | method | `classes/task/health_check.php:114` | yes |
-| `inspector::inspect` | method | `classes/health/inspector.php:76` | yes |
+| `inspector::inspect` | method | `classes/health/inspector.php:79` | yes |
 | `status_summary::describe` | method | `classes/health/status_summary.php:39` | yes |
 | `manager::send_daily_report` | method | `classes/notification/manager.php:41` | yes |
-| `manager::adopt_service_state` | method | `classes/schema/manager.php:245` | yes |
+| `manager::adopt_service_state` | method | `classes/schema/manager.php:258` | yes |
 
 ## Tests
 
@@ -37,4 +37,5 @@ Design: [README](../../../design/use-cases/checkHealth/README.md)
 | The report is titled with the site | main flow | `tests/notification_manager_test.php:35` | passing |
 | The level says when the report is sent | A3, RN-015 | `tests/notification_manager_test.php:81` | passing |
 | With the check off nothing is checked | A1 | `tests/service_state_test.php:158` | passing |
+| The check follows the expiry of a token | RN-022 | `tests/token_expiry_test.php:101` | passing |
 | No automated test | A2, A4 |  | not run |

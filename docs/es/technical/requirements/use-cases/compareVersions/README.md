@@ -24,7 +24,7 @@ interface: screens
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Responsable |
+| Actor | Lector, Responsable |
 | Paquete | Versiones |
 | Objetivo | Saber qué cambió entre dos versiones de un esquema. |
 | Tipo | Primario, esencial |

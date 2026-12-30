@@ -9,8 +9,8 @@ Una vez al día, a las 07:00 salvo que cambie la tarea programada, el plugin com
 | Estado | Cuándo |
 |---|---|
 | **Correcto** | Todo está ahí y funciona. |
-| **Advertencia** | Falta una función opcional, el usuario de servicio está suspendido, el servicio externo está deshabilitado o el token ha caducado. |
-| **Crítico** | Falta una función requerida, o se ha eliminado el usuario de servicio, el servicio o el token. |
+| **Advertencia** | Falta una función opcional, el usuario de servicio está suspendido, el servicio externo está deshabilitado o el token caduca en 14 días o menos. |
+| **Crítico** | Falta una función requerida, el token ha caducado, o se ha eliminado el usuario de servicio, el servicio o el token. |
 
 Que un esquema no tenga token no es un problema. Un esquema deshabilitado no se comprueba y conserva su último estado. La tarea también sigue a un servicio habilitado o deshabilitado desde la administración de Moodle: el esquema adopta el mismo estado.
 

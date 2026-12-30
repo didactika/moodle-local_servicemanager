@@ -24,10 +24,11 @@ sourceOfTruth: code
 | `notify_admins` | Activado | Envía también el informe a los administradores del sitio. | `settings.php:77` |
 | `notification_level` | **Advertencia** | Cuándo se envía el informe (RN-015). | `settings.php:85` |
 | `healthcheck_enabled` | Activado | Comprueba los esquemas cada día. | `settings.php:105` |
-| `cleanup_enabled` | Activado | Elimina las comprobaciones antiguas. | `settings.php:120` |
-| `cleanup_retention_days` | 30 | Los días que se conserva una comprobación. | `settings.php:128` |
-| `version_retention_enabled` | Activado | Elimina las versiones antiguas. | `settings.php:144` |
-| `version_retention_max` | 10 | Las versiones que conserva cada esquema. | `settings.php:152` |
+| `cleanup_enabled` | Activado | Elimina las comprobaciones antiguas. | `settings.php:136` |
+| `cleanup_retention_days` | 30 | Los días que se conserva una comprobación. | `settings.php:144` |
+| `version_retention_enabled` | Activado | Elimina las versiones antiguas. | `settings.php:160` |
+| `version_retention_max` | 10 | Las versiones que conserva cada esquema. | `settings.php:168` |
+| `token_lifetime` | 0 | Los días que dura un token nuevo; con 0 no caduca (RN-022). | `settings.php:120` |
 
 Se explican en [Ajustes](page:reference/settings).
 
