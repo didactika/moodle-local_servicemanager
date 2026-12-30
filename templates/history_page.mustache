@@ -21,6 +21,7 @@
 
     Context variables required for this template:
     * schemaid, schemaname, currentlabel - What schema it is
+    * timezone - Time zone of the person, which the days of the date filter are counted in
     * hasrows, rows, count - The versions
     * perpage - Sizes of page
     * compareurl - Where the comparison leads
@@ -28,6 +29,7 @@
     Example context (json):
     {
         "schemaid": 1,
+        "timezone": "Europe/Madrid",
         "schemaname": "A service",
         "currentlabel": "Current: 1.0.0",
         "hasrows": true,
@@ -37,7 +39,8 @@
         "compareurl": "#"
     }
 }}
-<div class="lsm servicemanager-history-page" data-region="servicemanager-history" data-schemaid="{{schemaid}}" data-yaml-failed="{{#str}}version_yaml_failed, local_servicemanager{{/str}}">
+<div class="lsm servicemanager-history-page" data-region="servicemanager-history" data-schemaid="{{schemaid}}" data-timezone="{{timezone}}"
+    data-yaml-failed="{{#str}}version_yaml_failed, local_servicemanager{{/str}}">
     <header class="d-grid gap-3 pb-3 border-bottom mb-3">
         <div>
             <h2 class="h5 fw-bold mb-0">{{#str}}version_history, local_servicemanager{{/str}}</h2>

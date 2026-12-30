@@ -34,7 +34,7 @@ import {confirm} from 'local_servicemanager/dialogue';
 import {init as initMenus, close as closeMenus} from 'local_servicemanager/menu';
 import {init as initFilters, orderedDays, presets} from 'local_servicemanager/filters';
 import {init as fitTables} from 'local_servicemanager/fit_tables';
-import {addressKeeper, drawPager, hasWords, inDates, loadPagerStrings, postForm, readState, PAGE_SIZES, pageOf} from
+import {addressKeeper, dateFilter, drawPager, hasWords, loadPagerStrings, postForm, readState, PAGE_SIZES, pageOf} from
     'local_servicemanager/listing';
 import {init as initSearchClear} from 'local_servicemanager/search_clear';
 
@@ -134,10 +134,11 @@ const initWebServices = (root, strings) => {
  * @param {HTMLElement} menu The menu of the date.
  * @param {Object} state What was asked.
  * @param {Object} strings The texts of a range.
+ * @param {string} timezone The time zone of the person.
  * @returns {string} The label.
  */
-const dateLabel = (menu, state, strings) => {
-    const found = Object.entries(presets()).find(([, days]) => days[0] === state.from && days[1] === state.to);
+const dateLabel = (menu, state, strings, timezone) => {
+    const found = Object.entries(presets(timezone)).find(([, days]) => days[0] === state.from && days[1] === state.to);
     if (found) {
         return menu.querySelector(`[data-preset="${found[0]}"]`).textContent.trim();
     }
@@ -213,7 +214,7 @@ export const init = () => {
             label = `${statusMenu.querySelector('[data-region="menu-label"]').dataset.label}: ${chosenStatuses.length}`;
         }
         filters.paint('status', label || statusMenu.querySelector('[data-region="menu-label"]').dataset.label, label !== '');
-        const dates = dateLabel(dateMenu, state, strings);
+        const dates = dateLabel(dateMenu, state, strings, root.dataset.timezone);
         filters.paint('date', dates || dateMenu.querySelector('[data-region="menu-label"]').dataset.label, dates !== '');
         from.value = state.from;
         to.value = state.to;
@@ -229,8 +230,9 @@ export const init = () => {
         const counts = {healthy: 0, warning: 0, critical: 0};
         const found = [];
         const chosenStatuses = statuses();
+        const inDates = dateFilter(state, root.dataset.timezone);
         rows.forEach((row) => {
-            if (inDates(Number(row.dataset.modified), state) && hasWords(row.dataset.text.toLowerCase(), state.query)) {
+            if (inDates(Number(row.dataset.modified)) && hasWords(row.dataset.text.toLowerCase(), state.query)) {
                 counts[row.dataset.status] = (counts[row.dataset.status] || 0) + 1;
                 if (!chosenStatuses.length || chosenStatuses.includes(row.dataset.status)) {
                     found.push(row);
@@ -291,7 +293,7 @@ export const init = () => {
     dateMenu.addEventListener('click', (event) => {
         const preset = event.target.closest('[data-preset]');
         if (preset) {
-            const [first, last] = presets()[preset.dataset.preset];
+            const [first, last] = presets(root.dataset.timezone)[preset.dataset.preset];
             filters.open(null, false);
             set({from: first, to: last});
         }

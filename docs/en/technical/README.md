@@ -1,6 +1,6 @@
 # Technical documentation
 
-How Web Service Manager is built: what it models, what it must do, how it is analysed and designed, and where each part lives in the code. It was written from the code, and what the code cannot answer is kept in the open questions.
+How Web Service Manager is built: what it models, what it must do, how it is analysed and designed, and where each part lives in the code.
 
 To use the plugin, start with the [quick start](page:getting-started/quick-start).
 
@@ -11,4 +11,4 @@ To use the plugin, start with the [quick start](page:getting-started/quick-start
 | [Analysis](./analysis/README.md) | Analysis classes and how they collaborate in each use case. |
 | [Design](./design/README.md) | Design classes, components, data model, deployment and sequences. |
 | [Implementation](./implementation/README.md) | The code map, and the code and tests of each use case. |
-| [Quality](./quality/README.md) | Decisions, risks, traceability and open questions. |
+| [Quality](./quality/README.md) | Decisions, risks and traceability. |

@@ -24,8 +24,6 @@ Un sitio Moodle da servicios web a los sistemas que lo rodean. A mano, cada uno 
 - Quien responde de un servicio sabe que se ha roto antes de que lo diga su consumidor.
 - Un esquema pasa de un sitio a otro con un fichero.
 
-Aún no se sabe cómo se mide el éxito: Q-001.
-
 ## Fuera del alcance
 
 - Escribir funciones de servicio web: un esquema usa las de Moodle y las de los plugins instalados.

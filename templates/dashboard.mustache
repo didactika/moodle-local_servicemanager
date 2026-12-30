@@ -24,6 +24,7 @@
     Context variables required for this template:
     * canmanage - Whether the person can change schemas
     * sesskey - Session key for the bulk actions
+    * timezone - Time zone of the person, which the days of the date filter are counted in
     * hasschemas - Whether there is any schema
     * schemas - The schemas
     * statuses - The statuses a schema can have
@@ -35,6 +36,7 @@
     {
         "canmanage": true,
         "sesskey": "abc",
+        "timezone": "Europe/Madrid",
         "hasschemas": false,
         "schemas": [],
         "statuses": [{"key": "healthy", "label": "Healthy", "tone": "success", "count": 0, "share": 0}],
@@ -45,7 +47,8 @@
         "urls": {"create": "#", "import": "#", "exportall": "#", "bulk": "#", "documentation": "#", "manual": "#", "moodledocs": "#"}
     }
 }}
-<div class="lsm servicemanager-dashboard" data-region="servicemanager-dashboard" data-bulk-url="{{urls.bulk}}" data-sesskey="{{sesskey}}">
+<div class="lsm servicemanager-dashboard" data-region="servicemanager-dashboard" data-bulk-url="{{urls.bulk}}" data-sesskey="{{sesskey}}"
+    data-timezone="{{timezone}}">
     <header class="d-grid gap-3 pb-3 border-bottom mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">

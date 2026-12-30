@@ -57,6 +57,7 @@ class history_page implements \renderable, \templatable {
 
         return [
             'schemaid' => $id,
+            'timezone' => \core_date::get_user_timezone(),
             'schemaname' => $this->schema->name,
             'currentlabel' => get_string('history_current', 'local_servicemanager', $this->schema->version),
             'datelabel' => get_string('history_date', 'local_servicemanager'),
