@@ -40,7 +40,8 @@ class token_manager {
         global $DB, $USER;
 
         // Generate unique token.
-        $token = md5(uniqid(rand(), true));
+        $token = bin2hex(random_bytes(16));
+        $lifetime = (int) get_config('local_servicemanager', 'token_lifetime');
 
         $record = new \stdClass();
         $record->token = $token;
@@ -50,7 +51,7 @@ class token_manager {
         $record->contextid = \context_system::instance()->id;
         $record->creatorid = $USER->id ?? 0;
         $record->timecreated = time();
-        $record->validuntil = 0; // No expiry.
+        $record->validuntil = $lifetime > 0 ? time() + $lifetime * DAYSECS : 0; // Zero is no expiry.
         $record->iprestriction = null;
         $record->name = 'Token - ' . $metaname;
         $record->privatetoken = random_string(64);
@@ -94,7 +95,34 @@ class token_manager {
         $DB->set_field('local_servicemanager_schemas', 'tokenid', $result['tokenid'], ['id' => $schemaid]);
         $DB->set_field('local_servicemanager_schemas', 'timemodified', time(), ['id' => $schemaid]);
 
+        $event = $schema->tokenid
+            ? \local_servicemanager\event\token_replaced::class
+            : \local_servicemanager\event\token_created::class;
+        $event::trigger_for($schema);
+
         return $result;
+    }
+
+    /**
+     * When a token expires, as a page says it.
+     *
+     * @param int|null $tokenid Token ID, or null when there is none.
+     * @return array validuntil (int, 0 when it does not expire), expired (bool) and text (the date in the time zone of the
+     *     person, empty when it does not expire).
+     */
+    public function describe_expiry(?int $tokenid): array {
+        $token = $tokenid ? $this->get_token($tokenid) : null;
+        $validuntil = $token ? (int) $token->validuntil : 0;
+        if (!$validuntil) {
+            return ['validuntil' => 0, 'expired' => false, 'text' => ''];
+        }
+        $expired = $validuntil < time();
+
+        return [
+            'validuntil' => $validuntil,
+            'expired' => $expired,
+            'text' => get_string($expired ? 'token_expired_on' : 'token_expires_on', 'local_servicemanager', userdate($validuntil)),
+        ];
     }
 
     /**

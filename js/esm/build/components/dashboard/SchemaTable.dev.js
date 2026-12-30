@@ -159,22 +159,36 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
         lineNumber: 69,
         columnNumber: 17
       }),
-      /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV("span", { className: `badge rounded-pill text-bg-${TONES[row.status] ?? "secondary"}`, children: row.statusLabel }, void 0, false, {
-        fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-        lineNumber: 71,
-        columnNumber: 21
-      }) }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("td", { children: [
+        /* @__PURE__ */ jsxDEV("span", { className: `badge rounded-pill text-bg-${TONES[row.status] ?? "secondary"}`, children: row.statusLabel }, void 0, false, {
+          fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
+          lineNumber: 71,
+          columnNumber: 21
+        }),
+        row.validation && /* @__PURE__ */ jsxDEV(Fragment, { children: [
+          " ",
+          /* @__PURE__ */ jsxDEV("span", { className: `badge rounded-pill text-bg-${row.validation === "errors" ? "danger" : "warning"}`, children: text(`validation_badge_${row.validation}`) }, void 0, false, {
+            fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
+            lineNumber: 76,
+            columnNumber: 25
+          })
+        ] }, void 0, true, {
+          fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
+          lineNumber: 74,
+          columnNumber: 40
+        })
+      ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
         lineNumber: 70,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("td", { className: "d-none d-md-table-cell", children: /* @__PURE__ */ jsxDEV("small", { className: "text-muted", children: row.modified }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-        lineNumber: 75,
+        lineNumber: 81,
         columnNumber: 56
       }) }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-        lineNumber: 75,
+        lineNumber: 81,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("td", { className: "text-end text-nowrap", "data-column": "actions", children: [
@@ -187,7 +201,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
             "aria-label": `${text("action_view")}: ${row.name}`,
             children: /* @__PURE__ */ jsxDEV(Icon, { name: "view", text }, void 0, false, {
               fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-              lineNumber: 78,
+              lineNumber: 84,
               columnNumber: 76
             })
           },
@@ -195,7 +209,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
           false,
           {
             fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-            lineNumber: 77,
+            lineNumber: 83,
             columnNumber: 21
           }
         ),
@@ -208,7 +222,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
             "aria-label": `${text("action_edit")}: ${row.name}`,
             children: /* @__PURE__ */ jsxDEV(Icon, { name: "t/edit", text }, void 0, false, {
               fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-              lineNumber: 80,
+              lineNumber: 86,
               columnNumber: 76
             })
           },
@@ -216,7 +230,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
           false,
           {
             fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-            lineNumber: 79,
+            lineNumber: 85,
             columnNumber: 35
           }
         ),
@@ -229,7 +243,7 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
             "aria-label": `${text("version_history")}: ${row.name}`,
             children: /* @__PURE__ */ jsxDEV(Icon, { name: "history", text }, void 0, false, {
               fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-              lineNumber: 83,
+              lineNumber: 89,
               columnNumber: 25
             })
           },
@@ -237,18 +251,18 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
           false,
           {
             fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-            lineNumber: 81,
+            lineNumber: 87,
             columnNumber: 21
           }
         ),
         /* @__PURE__ */ jsxDEV(RowMenu, { row, canManage, onToggle, text }, void 0, false, {
           fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-          lineNumber: 85,
+          lineNumber: 91,
           columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-        lineNumber: 76,
+        lineNumber: 82,
         columnNumber: 17
       })
     ] }, row.id, true, {
@@ -268,20 +282,20 @@ const SchemaTable = /* @__PURE__ */ __name(({ rows, canManage, selection, onTogg
 }, "SchemaTable");
 const RowMenu = /* @__PURE__ */ __name(({ row, canManage, onToggle, text }) => /* @__PURE__ */ jsxDEV(Menu, { button: /* @__PURE__ */ jsxDEV(Icon, { name: "i/moremenu", text }, void 0, false, {
   fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-  lineNumber: 99,
+  lineNumber: 105,
   columnNumber: 19
 }), label: `${text("row_more")}: ${row.name}`, place: "end", icon: true, children: (close) => /* @__PURE__ */ jsxDEV(Fragment, { children: [
   /* @__PURE__ */ jsxDEV("a", { className: "dropdown-item", href: row.exportUrl, children: [
     /* @__PURE__ */ jsxDEV(Icon, { name: "t/download", text }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-      lineNumber: 101,
+      lineNumber: 107,
       columnNumber: 63
     }),
     " ",
     text("action_export")
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-    lineNumber: 101,
+    lineNumber: 107,
     columnNumber: 13
   }),
   canManage && /* @__PURE__ */ jsxDEV("button", { type: "button", className: "dropdown-item", onClick: () => {
@@ -290,47 +304,47 @@ const RowMenu = /* @__PURE__ */ __name(({ row, canManage, onToggle, text }) => /
   }, children: [
     /* @__PURE__ */ jsxDEV(Icon, { name: row.enabled ? "t/hide" : "t/show", text }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-      lineNumber: 106,
+      lineNumber: 112,
       columnNumber: 17
     }),
     " ",
     text(row.enabled ? "bulk_disable" : "bulk_enable")
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-    lineNumber: 102,
+    lineNumber: 108,
     columnNumber: 27
   }),
   canManage && /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV("hr", { className: "dropdown-divider" }, void 0, false, {
       fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-      lineNumber: 109,
+      lineNumber: 115,
       columnNumber: 17
     }),
     /* @__PURE__ */ jsxDEV("a", { className: "dropdown-item text-danger", href: row.deleteUrl, children: [
       /* @__PURE__ */ jsxDEV(Icon, { name: "t/delete", text }, void 0, false, {
         fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-        lineNumber: 110,
+        lineNumber: 116,
         columnNumber: 79
       }),
       " ",
       text("action_delete")
     ] }, void 0, true, {
       fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-      lineNumber: 110,
+      lineNumber: 116,
       columnNumber: 17
     })
   ] }, void 0, true, {
     fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-    lineNumber: 108,
+    lineNumber: 114,
     columnNumber: 27
   })
 ] }, void 0, true, {
   fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-  lineNumber: 100,
+  lineNumber: 106,
   columnNumber: 21
 }) }, void 0, false, {
   fileName: "public/local/servicemanager/js/esm/src/components/dashboard/SchemaTable.tsx",
-  lineNumber: 99,
+  lineNumber: 105,
   columnNumber: 5
 }), "RowMenu");
 var SchemaTable_default = SchemaTable;

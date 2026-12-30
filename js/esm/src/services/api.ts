@@ -90,9 +90,7 @@ export const rollbackSchema = async(id: number, historyid: number): Promise<{ver
  * Make the token of a schema, or a new one when it has one.
  *
  * @param id Id of the schema.
- * @returns The token, which is not shown again.
+ * @returns The token, which is not shown again, and when it expires as the page says it.
  */
-export const regenerateToken = async(id: number): Promise<string> => {
-    const result = await call<{id: number; token: string}>('local_servicemanager_regenerate_token', {id});
-    return result.token;
-};
+export const regenerateToken = (id: number): Promise<{token: string; expires: string}> =>
+    call<{id: number; token: string; validuntil: number; expires: string}>('local_servicemanager_regenerate_token', {id});

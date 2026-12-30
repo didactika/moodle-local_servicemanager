@@ -185,4 +185,26 @@ final class service_manager_test extends \advanced_testcase {
         $authorised = $DB->get_fieldset_select('external_services_users', 'userid', 'externalserviceid = ?', [$serviceid]);
         $this->assertSame([(int) $kept->id], array_map('intval', $authorised));
     }
+
+    /**
+     * An address written in another case than the account has still names that person, to authorise and to withdraw.
+     */
+    public function test_additional_users_are_found_whatever_the_case_of_the_address(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user(['email' => 'Ops@Example.com']);
+        $manager = new \local_servicemanager\automation\service_manager();
+        $serviceid = $manager->create_external_service('test.service', 'Test Service', service_settings::none());
+
+        $warnings = $manager->authorize_additional_users($serviceid, ['ops@EXAMPLE.com']);
+
+        $this->assertSame([], $warnings);
+        $this->assertSame([(int) $user->id], $manager->get_user_ids(['OPS@example.com']));
+        $record = ['externalserviceid' => $serviceid, 'userid' => $user->id];
+        $this->assertTrue($DB->record_exists('external_services_users', $record));
+
+        $manager->deauthorize_users($serviceid, ['OPS@EXAMPLE.COM'], []);
+
+        $this->assertFalse($DB->record_exists('external_services_users', $record));
+    }
 }

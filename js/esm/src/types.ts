@@ -18,6 +18,8 @@ export type SchemaStatus = 'healthy' | 'warning' | 'critical';
 
 /** One schema in the list of the dashboard. */
 export interface SchemaRow {
+    /** The worst thing the last validation found, or an empty text. */
+    validation: '' | 'errors' | 'warnings';
     id: number;
     schemaId: string;
     name: string;
@@ -98,6 +100,30 @@ export interface Resource {
 }
 
 /** Properties of the page of one schema or one past version of it. */
+/** When the token of a schema expires. */
+export interface TokenExpiry {
+    /** The date as the page says it, empty when the token does not expire. */
+    text: string;
+    expired: boolean;
+}
+
+/** The errors or the warnings of a validation. */
+export interface ValidationGroup {
+    label: string;
+    tone: string;
+    icon: string;
+    findings: Array<{text: string; label?: string}>;
+}
+
+/** The last nightly validation of a schema. */
+export interface ValidationSummary {
+    hasany: boolean;
+    /** When it was validated, as a sentence. */
+    time?: string;
+    passed?: boolean;
+    groups?: ValidationGroup[];
+}
+
 export interface SchemaDetailProps {
     strings: Record<string, string>;
     canManage: boolean;
@@ -118,6 +144,8 @@ export interface SchemaDetailProps {
         hasToken: boolean;
     };
     newToken: string | null;
+    expiry: TokenExpiry;
+    validation: ValidationSummary;
     functions: SchemaFunction[];
     resources: {user: Resource | null; role: Resource | null; service: Resource | null};
     requirements: {

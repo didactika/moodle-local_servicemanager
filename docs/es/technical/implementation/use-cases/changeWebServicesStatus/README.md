@@ -29,7 +29,7 @@ Diseño: [README](../../../design/use-cases/changeWebServicesStatus/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| Los servicios web y un protocolo se activan y se desactivan | flujo principal, A1 | `tests/behat/dashboard.feature:90` | pasa |
+| Los servicios web y un protocolo se activan y se desactivan | flujo principal, A1 | `tests/behat/dashboard.feature:105` | pasa |
 | El estado solo se muestra en el panel | flujo principal | `tests/behat/schema_actions.feature:21` | pasa |
 | No hay enlace cuando no se puede usar o no hace falta | A3 | `tests/ws_status_test.php:48` | pasa |
 | Sin prueba automática | A2 |  | sin ejecutar |

@@ -12,8 +12,8 @@ sourceOfTruth: code
 Web Service Manager is a Moodle local plugin with three layers:
 
 - **Entry points**: the pages of `pages/`, eleven web service functions, three forms, four scheduled tasks, one event observer, and the React components of the pages, with one AMD module for the suggestions of the forms.
-- **Services**: `schema\manager` changes schemas and asks `schema\provisioner` for their user, role, service and token; `schema\history_manager` keeps their versions; `automation\*` has one class for each resource of Moodle; `health\inspector` checks them and `notification\manager` sends the report.
-- **Persistence**: three tables, `local_servicemanager_schemas`, `local_servicemanager_history` and `local_servicemanager_logs`, a session cache for new tokens, and the users, roles, external services and tokens of Moodle.
+- **Services**: `schema\manager` changes schemas and asks `schema\provisioner` for their user, role, service and token; `schema\history_manager` keeps their versions; `automation\*` has one class for each resource of Moodle; `schema\validation_store` keeps the nightly result; `schema\additional_users_eraser` takes addresses out of a definition; `event\*` are what is written to the log of the site; `health\inspector` checks them and `notification\manager` sends the report.
+- **Persistence**: four tables, `local_servicemanager_schemas`, `local_servicemanager_history` `local_servicemanager_logs` and `local_servicemanager_results`, a session cache for new tokens, and the users, roles, external services and tokens of Moodle.
 
 Three decisions shape the design: each schema has resources of its own (DEC-001), the version rises by itself (DEC-005) and a schema is enabled or disabled as its service is in Moodle (DEC-007). Their reasons are in the [decision log](../quality/decision-log.md).
 

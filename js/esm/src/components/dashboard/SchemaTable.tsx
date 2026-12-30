@@ -71,6 +71,12 @@ const SchemaTable = ({rows, canManage, selection, onToggle, text}: {
                     <span className={`badge rounded-pill text-bg-${TONES[row.status] ?? 'secondary'}`}>
                         {row.statusLabel}
                     </span>
+                    {row.validation && <>
+                        {' '}
+                        <span className={`badge rounded-pill text-bg-${row.validation === 'errors' ? 'danger' : 'warning'}`}>
+                            {text(`validation_badge_${row.validation}`)}
+                        </span>
+                    </>}
                 </td>
                 <td className="d-none d-md-table-cell"><small className="text-muted">{row.modified}</small></td>
                 <td className="text-end text-nowrap" data-column="actions">

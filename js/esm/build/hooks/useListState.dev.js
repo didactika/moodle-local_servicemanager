@@ -31,7 +31,7 @@ const useListState = /* @__PURE__ */ __name((perpage, options) => {
     setState((before) => ({ ...before, page: 0, ...changes }));
   }, []);
   const reset = useCallback(() => {
-    setState({ query: "", status: "", from: "", to: "", perpage, page: 0 });
+    setState({ query: "", status: "", validation: "", from: "", to: "", perpage, page: 0 });
   }, [perpage]);
   const extras = (state.from ? 1 : 0) + (state.to ? 1 : 0);
   return { state, set, reset, extras };

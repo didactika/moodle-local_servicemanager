@@ -17,7 +17,9 @@
 namespace local_servicemanager\output;
 
 use core\output\react_component_renderable;
+use local_servicemanager\automation\token_manager;
 use local_servicemanager\schema\manager;
+use local_servicemanager\schema\validation_store;
 use local_servicemanager\schema\yaml_parser;
 use local_servicemanager\schema\schema_extractor;
 
@@ -111,6 +113,7 @@ class schema_page implements react_component_renderable, \renderable {
 
         $service = $this->service($schema);
         $params = ['id' => $id];
+        $expiry = (new token_manager())->describe_expiry($schema->tokenid ? (int) $schema->tokenid : null);
         $canmanage = has_capability('local/servicemanager:manage', \context_system::instance());
         return (object) [
             'strings' => page_text::strings(),
@@ -132,6 +135,8 @@ class schema_page implements react_component_renderable, \renderable {
                 'modified' => userdate($schema->timemodified),
                 'hasToken' => !empty($schema->tokenid),
             ],
+            'expiry' => ['text' => $expiry['text'], 'expired' => $expiry['expired']],
+            'validation' => (new validation_store())->describe($id),
             'newToken' => $this->newtoken,
             'functions' => $this->functions(schema_extractor::functions($data)),
             'resources' => [
@@ -191,6 +196,8 @@ class schema_page implements react_component_renderable, \renderable {
                 'modified' => userdate($history->timecreated),
                 'hasToken' => false,
             ],
+            'expiry' => ['text' => '', 'expired' => false],
+            'validation' => ['hasany' => false],
             'newToken' => null,
             'functions' => $this->functions(schema_extractor::functions($data)),
             'resources' => ['user' => null, 'role' => null, 'service' => null],

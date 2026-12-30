@@ -21,6 +21,7 @@ const parseState = /* @__PURE__ */ __name((search, perpage, options) => {
   return {
     query: params.get("q") ?? "",
     status: params.get("status") ?? "",
+    validation: params.get("validation") ?? "",
     from,
     to,
     perpage: params.has("perpage") && options.includes(asked) ? asked : perpage,
@@ -34,6 +35,9 @@ const stateQuery = /* @__PURE__ */ __name((state, perpage) => {
   }
   if (state.status) {
     params.set("status", state.status);
+  }
+  if (state.validation) {
+    params.set("validation", state.validation);
   }
   if (state.from) {
     params.set("from", state.from);
@@ -53,6 +57,9 @@ const stateQuery = /* @__PURE__ */ __name((state, perpage) => {
 const boundDay = /* @__PURE__ */ __name((day) => /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) ? day : "", "boundDay");
 const matches = /* @__PURE__ */ __name((row, state, dayOf) => {
   if (state.status && !state.status.split(",").includes(row.status ?? "")) {
+    return false;
+  }
+  if (state.validation && !state.validation.split(",").includes(row.validation ?? "")) {
     return false;
   }
   const from = boundDay(state.from);

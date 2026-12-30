@@ -27,6 +27,6 @@ Diseño: [README](../../../design/use-cases/openFormatReference/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| La referencia se abre desde el menú de documentación | flujo principal | `tests/behat/dashboard.feature:72` | pasa |
+| La referencia se abre desde el menú de documentación | flujo principal | `tests/behat/dashboard.feature:87` | pasa |
 | El esquema de ejemplo es válido | flujo principal | `tests/yaml_parser_test.php:145` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

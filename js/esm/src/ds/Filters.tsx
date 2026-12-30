@@ -31,8 +31,10 @@ export interface StatusCount {
  * @param props The statuses, their counts, the ones chosen and what to do when they change.
  * @returns The menu.
  */
-export function StatusMenu({label, statuses, chosen, text, onChange}: {
+export function StatusMenu({label, name = 'status', statuses, chosen, text, onChange}: {
     label: string;
+    /** Name of the menu, when the choices are not the statuses. */
+    name?: string;
     statuses: StatusCount[];
     chosen: string[];
     text: Text;
@@ -47,7 +49,7 @@ export function StatusMenu({label, statuses, chosen, text, onChange}: {
         button = `${label}: ${chosen.length}`;
     }
 
-    return <Menu button={button} label={label} name="status" active={chosen.length > 0} text={text} onClear={() => onChange([])}>
+    return <Menu button={button} label={label} name={name} active={chosen.length > 0} text={text} onClear={() => onChange([])}>
         {() => options.map((option) => <label key={option.key} className="dropdown-item" htmlFor={`${id}-${option.key}`}>
             <input
                 type="checkbox"

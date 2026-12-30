@@ -64,6 +64,41 @@ class manager {
     }
 
     /**
+     * Send the report of the schemas that started to fail validation, or fail in another way.
+     *
+     * An error of validation is as severe as a critical check, so every notification level asks for it.
+     *
+     * @param array $issues Array of issues with 'schema' and 'result', whose status is critical
+     */
+    public function send_validation_report(array $issues): void {
+        global $OUTPUT;
+
+        $recipients = $this->get_notification_recipients();
+        if (empty($recipients)) {
+            return;
+        }
+
+        $site = get_site();
+        $subject = get_string('validationreport_subject', 'local_servicemanager');
+        $context = array_merge(
+            $this->report_context($site, $issues, []),
+            $this->branding_context(),
+            $this->status_context($issues),
+            [
+                'report_title' => $subject,
+                'status_text' => get_string('validationreport_failed', 'local_servicemanager', count($issues)),
+                'summary_text' => get_string('validationreport_summary', 'local_servicemanager'),
+                'issues' => $this->describe_issues($issues),
+                'healthy_schemas' => [],
+            ]
+        );
+
+        $htmlbody = $OUTPUT->render_from_template('local_servicemanager/email_health_report', $context);
+
+        $this->deliver($recipients, $site->shortname . ': ' . $subject, strip_tags($htmlbody), $htmlbody);
+    }
+
+    /**
      * Site-level part of the report template context.
      *
      * @param \stdClass $site Site record from get_site()
@@ -78,6 +113,7 @@ class manager {
             // Underscores to hyphens, the way core's get_html_lang() builds it:
             // Moodle names packs es_mx, the lang attribute wants es-mx.
             'lang' => str_replace('_', '-', current_language()),
+            'report_title' => get_string('healthcheck_report_subject', 'local_servicemanager'),
             'site_name' => $site->fullname,
             'site_url' => $CFG->wwwroot,
             'report_date' => userdate(time()),

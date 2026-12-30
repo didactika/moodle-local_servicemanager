@@ -108,6 +108,22 @@ if ($hassiteconfig) {
             1
         ));
 
+        // TAB: Tokens.
+        $settings->add(new admin_setting_heading(
+            'local_servicemanager/tokens_heading',
+            get_string('settings_tokens', 'local_servicemanager'),
+            get_string('settings_tokens_desc', 'local_servicemanager')
+        ));
+
+        // Token lifetime in days.
+        $settings->add(new admin_setting_configtext(
+            'local_servicemanager/token_lifetime',
+            get_string('token_lifetime', 'local_servicemanager'),
+            get_string('token_lifetime_desc', 'local_servicemanager'),
+            0,
+            PARAM_INT
+        ));
+
         // TAB: Log Cleanup.
         $settings->add(new admin_setting_heading(
             'local_servicemanager/cleanup_heading',

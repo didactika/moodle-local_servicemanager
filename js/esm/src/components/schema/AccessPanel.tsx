@@ -26,7 +26,12 @@ interface AccessPanelProps {
 }
 
 const AccessPanel = ({props, freshToken, busy, onMakeToken, text}: AccessPanelProps) => {
-    const {requirements, extraCapabilities, schema, isHistory, canManage} = props;
+    const {requirements, extraCapabilities, schema, expiry, isHistory, canManage} = props;
+    let tokenState: 'none' | 'expired' | 'active' = 'none';
+    if (schema.hasToken) {
+        tokenState = expiry.expired ? 'expired' : 'active';
+    }
+    const tokenTone = {none: 'secondary', expired: 'danger', active: 'success'}[tokenState];
     const file = (on: boolean, icon: string, label: string, title: string) => <span className={`badge rounded-pill text-bg-${on ? 'success' : 'secondary'}`} title={title}>
         <Icon name={icon} gap />{label}
     </span>;
@@ -36,7 +41,7 @@ const AccessPanel = ({props, freshToken, busy, onMakeToken, text}: AccessPanelPr
             {!isHistory && <>
                 <dt className="col-sm-4 fw-normal text-muted px-0 py-2 mb-0 border-bottom">{text('tile_token')}</dt>
                 <dd className="col-sm-8 px-0 py-2 mb-0 border-bottom">
-                    <span className={`badge rounded-pill text-bg-${schema.hasToken ? 'success' : 'secondary'}`}>{text(schema.hasToken ? 'token_active' : 'token_none')}</span>
+                    <span className={`badge rounded-pill text-bg-${tokenTone}`}>{text(`token_${tokenState}`)}</span>
                     {canManage && <span className="ms-2">
                         <IconButton
                             icon={schema.hasToken ? 'rotate' : 'key'}
@@ -45,6 +50,12 @@ const AccessPanel = ({props, freshToken, busy, onMakeToken, text}: AccessPanelPr
                             disabled={busy}
                         />
                     </span>}
+                    {expiry.text && <div
+                        className={`small ${expiry.expired ? 'text-danger' : 'text-body-secondary'}`}
+                        data-region="token-expiry"
+                    >
+                        {expiry.text}
+                    </div>}
                     {freshToken && <div className="alert alert-success mb-0 d-grid gap-2" data-region="fresh-token">
                         <code className="font-monospace text-break">{freshToken}</code>
                         <CopyButton value={freshToken} text={text} compact />
